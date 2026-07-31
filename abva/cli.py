@@ -255,3 +255,10 @@ def doctor_cmd(
 
 @app.command("runtime")
 def runtime_cmd() -> None:
+    """Print recommended deploy runtime and invocation hint for this host."""
+    from abva.platform import deploy_matrix, detect_platform
+
+    info = detect_platform()
+    console.print_json(data={"platform": deploy_matrix(info), "hint": info.invoke_hint})
+
+
