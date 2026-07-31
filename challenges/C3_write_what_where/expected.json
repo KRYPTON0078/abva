@@ -1,0 +1,7 @@
+{
+  "name": "C3_write_what_where",
+  "sink_types": ["write_what_where", "crash"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Constrained WWW toy for educational classification."
+}
