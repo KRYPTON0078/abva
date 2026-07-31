@@ -12,3 +12,10 @@ void vulnerable(void) {
     fwrite(buf, 1, 16, stdout);
     puts("");
     gets(buf);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
