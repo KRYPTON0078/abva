@@ -53,3 +53,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
         )
         if hit:
             detected += 1
+        if analysis.repro_ok:
+            repro_ok += 1
+        elif expected.get("repro_optional", False):
+            repro_ok += 1
+
+        results.append(
+            {
