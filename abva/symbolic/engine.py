@@ -86,3 +86,10 @@ class SymbolicEngine:
         self.binary_path = Path(binary_path).resolve()
         self.preset = preset or preset_for_binary(self.binary_path)
         self.max_steps = max_steps if max_steps is not None else self.preset.max_steps
+        self.timeout_sec = (
+            timeout_sec if timeout_sec is not None else self.preset.timeout_sec
+        )
+        self.stdin_size = (
+            stdin_size if stdin_size is not None else self.preset.stdin_size
+        )
+
