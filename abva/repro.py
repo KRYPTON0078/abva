@@ -19,3 +19,9 @@ class ReproResult:
     signal_num: int | None
     signal_name: str | None
     stdout: str
+    stderr: str
+    duration_sec: float
+    attempt: int = 1
+    timed_out: bool = False
+
+    def to_dict(self) -> dict:
