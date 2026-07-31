@@ -41,3 +41,10 @@ def validate_finding_dict(data: dict[str, Any]) -> dict[str, Any]:
             raise SchemaError("crash_input_hex is not valid hex") from exc
     return data
 
+
+def validate_triage_dict(data: dict[str, Any]) -> dict[str, Any]:
+    missing = [k for k in REQUIRED_TRIAGE if k not in data]
+    if missing:
+        raise SchemaError(f"triage missing keys: {missing}")
+    if not isinstance(data.get("protections"), dict):
+        raise SchemaError("protections must be an object")
