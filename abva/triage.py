@@ -18,3 +18,9 @@ def _detect_relro(elf: ELFFile) -> str:
         if seg["p_type"] == "PT_GNU_RELRO":
             has_relro = True
             break
+    bind_now = False
+    dynamic = elf.get_section_by_name(".dynamic")
+    if dynamic is not None:
+        for tag in dynamic.iter_tags():
+            if tag.entry.d_tag in ("DT_BIND_NOW", "DT_FLAGS"):
+                if tag.entry.d_tag == "DT_BIND_NOW":
