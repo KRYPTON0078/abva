@@ -12,3 +12,10 @@ void gate(void) {
     puts("Gate: enter token A");
     if (!fgets(a, sizeof(a), stdin)) return;
     puts("Gate: enter token B");
+    if (!fgets(b, sizeof(b), stdin)) return;
+    if (strncmp(a, "OPEN", 4) == 0 && strncmp(b, "SESAME", 6) == 0) {
+        unlocked = 1;
+        puts("VULN unlocked");
+    } else {
+        puts("Denied");
+    }
