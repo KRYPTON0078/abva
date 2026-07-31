@@ -64,3 +64,10 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
     uniq: list[dict[str, Any]] = []
     for fn in funcs:
         if fn["name"] in seen:
+            continue
+        seen.add(fn["name"])
+        uniq.append(fn)
+    return {
+        "functions": uniq[:64],
+        "node_count": len(uniq),
+        "edge_count": max(0, len(uniq) - 1),
