@@ -37,3 +37,10 @@ int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
     while (1) {
         puts("=== Multi Menu ===");
+        puts("1) stage1");
+        puts("2) stage2");
+        puts("3) vuln");
+        puts("4) quit");
+        printf("Choice: ");
+        if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '1') stage1();
