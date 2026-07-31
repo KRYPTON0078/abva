@@ -18,3 +18,9 @@ int main(void) {
         puts("3) quit");
         printf("Choice: ");
         if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '1') {
+            puts("data A:");
+            fgets(g1, sizeof(g1), stdin);
+        } else if (line[0] == '2') {
+            puts("VULN data B:");
+            gets(g2); /* may smash adjacent g1 */
