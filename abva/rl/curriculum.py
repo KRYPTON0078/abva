@@ -18,3 +18,9 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
     name = Path(binary_path).resolve().parent.name.lower()
     if "deep_fsm" in name:
         return [
+            CurriculumStage("s1", (b"STATE1",), 0.4, ("1\n",)),
+            CurriculumStage("s2", (b"STATE2",), 0.6, ("2\n",)),
+            CurriculumStage("s3", (b"STATE3",), 0.8, ("3\n",)),
+            CurriculumStage("s4", (b"STATE4",), 1.0, ("4\n",)),
+            CurriculumStage("vuln", (b"VULN", b"STATE5"), 2.5, ("5\n", "F" * 64 + "\n")),
+        ]
