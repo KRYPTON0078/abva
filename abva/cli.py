@@ -228,3 +228,10 @@ def corpus_cmd(
 def compare_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
 ) -> None:
+    """Compare ABVA confidence against simple educational baselines."""
+    from abva.baselines import compare_baselines
+    from abva.pipeline import analyze_challenge
+
+    result = analyze_challenge(challenge, skip_repro=True)
+    scores = result.baseline_scores or compare_baselines(
+        result.challenge, result.triage, result.findings
