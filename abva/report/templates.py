@@ -57,3 +57,10 @@ def expected_compare(result: AnalysisResult, expected_sinks: list[str] | None) -
 
 - **Expected sinks:** {', '.join(expected_sinks) or '(none)'}
 - **Detected sinks:** {', '.join(got) or '(none)'}
+- **Hits:** {', '.join(hit) or '(none)'}
+- **Misses:** {', '.join(miss) or '(none)'}
+"""
+
+
+def cfg_section(result: AnalysisResult) -> str:
+    cfg = result.cfg_summary or {}
