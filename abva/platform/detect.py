@@ -133,3 +133,9 @@ def deploy_matrix(info: PlatformInfo | None = None) -> dict[str, Any]:
         },
         "capabilities": {
             "docker": info.has_docker,
+            "podman": info.has_podman,
+            "gcc": info.has_gcc,
+            "make": info.has_make,
+            "elf_native": info.can_exec_elf_natively,
+        },
+        "host": {
