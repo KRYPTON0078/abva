@@ -121,3 +121,9 @@ class BinaryIOEnv(gym.Env):
         self, *, seed: int | None = None, options: dict[str, Any] | None = None
     ) -> tuple[np.ndarray, dict[str, Any]]:
         super().reset(seed=seed)
+        self._terminate_proc()
+        self._step_count = 0
+        self._transcript = bytearray()
+        self._last_rc = 0.0
+
+        try:
