@@ -33,3 +33,10 @@ def train_menu_agent(
         env = BinaryIOEnv(
             binary_path,
             log_episodes=True,
+            log_path=model_dir / f"episodes_{binary_path.parent.name}_s{s}.json",
+        )
+        logger.info(
+            "Training PPO on %s (seed=%s, timesteps=%d)",
+            binary_path,
+            s,
+            total_timesteps,
