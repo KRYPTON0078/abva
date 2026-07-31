@@ -1,0 +1,7 @@
+{
+  "name": "C8_off_by_one",
+  "sink_types": ["off_by_one", "crash"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Off-by-one write past 64-byte buffer into adjacent field."
+}
