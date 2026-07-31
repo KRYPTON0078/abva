@@ -167,3 +167,10 @@ def analyze_challenge(
             logger.warning("Repro issue: %s", repro.stderr[:200])
             metrics.errors.append(repro.stderr[:200])
 
+    out_dir = out_root / name
+    if (build_corpus or cfg.enable_corpus) and findings and findings[0].crash_input_hex:
+        seed = bytes.fromhex(findings[0].crash_input_hex)
+        mutants = mutate_seed(seed, n=cfg.corpus_mutations)
+        write_corpus(mutants, out_dir / "corpus")
+        result.corpus_size = len(mutants)
+
