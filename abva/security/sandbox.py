@@ -12,3 +12,9 @@ class SandboxError(ValueError):
 def repo_root(start: Path | None = None) -> Path:
     """Locate repository root by walking up for pyproject.toml / challenges/."""
     cur = (start or Path.cwd()).resolve()
+    for candidate in [cur, *cur.parents]:
+        if (candidate / "challenges").is_dir() and (candidate / "pyproject.toml").is_file():
+            return candidate
+    return cur
+
+
