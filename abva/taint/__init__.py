@@ -19,3 +19,10 @@ def annotate_taint(
     sources = ["stdin"]
     if any(x in (challenge or "").lower() for x in ("protocol", "length")):
         sources.append("length_prefix")
+
+    for f in findings:
+        sinks = [label_for(f.sink_type), f.sink_type.value]
+        for imp in triage.dangerous_imports:
+            sinks.append(imp)
+        notes.append(
+            {
