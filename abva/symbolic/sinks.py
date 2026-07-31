@@ -58,3 +58,10 @@ def severity_for(sink: SinkType, confidence: float) -> Severity:
         return Severity.MEDIUM
     return base
 
+
+def parse_sink(name: str) -> SinkType:
+    key = name.strip().lower().replace("-", "_")
+    try:
+        return SinkType(key)
+    except ValueError:
+        return SinkType.UNKNOWN
