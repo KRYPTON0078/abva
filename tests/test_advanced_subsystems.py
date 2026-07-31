@@ -11,3 +11,10 @@ from abva.config import default_config, load_config
 from abva.corpus import bitflip, mutate_seed, write_corpus
 from abva.models import SinkType, TriageResult, VulnFinding
 from abva.symbolic.engine import _heuristic_overflow_candidates
+from abva.taint import annotate_taint
+
+
+def test_config_defaults(tmp_path: Path):
+    cfg = default_config()
+    assert cfg.max_steps == 50_000
+    p = tmp_path / "abva.toml"
