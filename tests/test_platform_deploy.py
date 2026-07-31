@@ -18,3 +18,10 @@ def test_detect_platform_fields():
         "unavailable",
     }
     assert isinstance(info.invoke_hint, str) and len(info.invoke_hint) > 5
+
+
+def test_deploy_matrix_keys():
+    matrix = deploy_matrix()
+    assert "recommended_runtime" in matrix
+    assert "capabilities" in matrix
+    assert "paths" in matrix
