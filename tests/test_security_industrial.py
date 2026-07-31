@@ -25,3 +25,10 @@ def test_sandbox_allows_challenges():
 
 
 def test_sandbox_blocks_escape(tmp_path: Path):
+    with pytest.raises(SandboxError):
+        assert_challenge_path(tmp_path)
+
+
+def test_audit_log(tmp_path: Path):
+    log = AuditLog(tmp_path / "a.jsonl")
+    log.emit("test_event", ok=True)
