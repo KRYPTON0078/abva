@@ -60,3 +60,10 @@ def test_write_reports(tmp_path: Path):
         triage=TriageResult(path="x", arch="x64", bits=64),
         findings=[
             VulnFinding(
+                sink_type=SinkType.IP_OVERWRITE,
+                description="demo",
+                crash_input_hex="410a",
+                confidence=0.4,
+            )
+        ],
+        repro_ok=False,
