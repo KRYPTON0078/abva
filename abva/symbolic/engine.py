@@ -141,3 +141,10 @@ def explore_for_crashes(
                     claripy.And(byte >= 0x20, byte <= 0x7E),
                     byte == 0x00,
                 )
+            )
+
+    simgr = project.factory.simulation_manager(state)
+    findings: list[VulnFinding] = []
+
+    try:
+        simgr.run(n=max_steps)
