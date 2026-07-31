@@ -229,3 +229,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         payloads.append(
             (
                 SinkType.IP_OVERWRITE,
+                b"2\n" + b"B" * 80 + b"\n",
+                "Menu path + oversized input heuristic (educational).",
+                0.45,
+            )
+        )
+    elif "write_what_where" in name:
+        payloads.append(
