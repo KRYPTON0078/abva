@@ -208,3 +208,10 @@ def batch_analyze(
     def _one(d: Path) -> AnalysisResult:
         try:
             return analyze_challenge(
+                d,
+                output_root=output_root,
+                use_rl=use_rl,
+                skip_repro=skip_repro,
+                triage_only=triage_only,
+                cfg=cfg,
+            )
