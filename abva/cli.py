@@ -248,3 +248,10 @@ def doctor_cmd(
     """Industrial readiness / environment health checks."""
     from abva.health import doctor
 
+    report = doctor(include_deploy=deploy)
+    console.print_json(data=report)
+    raise typer.Exit(code=0 if report.get("ok") else 1)
+
+
+@app.command("runtime")
+def runtime_cmd() -> None:
