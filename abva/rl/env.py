@@ -93,3 +93,10 @@ class BinaryIOEnv(gym.Env):
                 self._proc.wait(timeout=1)
             except subprocess.TimeoutExpired:
                 pass
+        self._proc = None
+
+    def _obs(self, stdout_chunk: bytes = b"") -> np.ndarray:
+        self._transcript.extend(stdout_chunk)
+        marker_seen = 1.0 if self.marker in self._transcript else 0.0
+        length = min(len(self._transcript), 4096) / 4096.0
+        if self._transcript:
