@@ -168,3 +168,10 @@ class BinaryIOEnv(gym.Env):
                 import select
 
                 r, _, _ = select.select([self._proc.stdout], [], [], 0.05)
+                if r:
+                    chunk = self._proc.stdout.read(1024) or b""
+            except Exception:  # noqa: BLE001
+                chunk = b""
+
+        reward += reward_for_transcript(
+            self.binary_path, bytes(self._transcript) + chunk
