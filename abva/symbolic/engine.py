@@ -93,3 +93,10 @@ class SymbolicEngine:
             stdin_size if stdin_size is not None else self.preset.stdin_size
         )
 
+    def explore(self) -> list[VulnFinding]:
+        return explore_for_crashes(
+            self.binary_path,
+            max_steps=self.max_steps,
+            timeout_sec=self.timeout_sec,
+            stdin_size=self.stdin_size,
+            preset=self.preset,
