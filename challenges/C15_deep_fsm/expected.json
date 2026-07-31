@@ -1,0 +1,7 @@
+{
+  "name": "C15_deep_fsm",
+  "sink_types": ["ip_overwrite", "crash"],
+  "accept_any_finding": false,
+  "repro_optional": true,
+  "notes": "Five-state FSM then overflow; RL curriculum stress."
+}
