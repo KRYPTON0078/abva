@@ -215,3 +215,9 @@ def batch_analyze(
                 triage_only=triage_only,
                 cfg=cfg,
             )
+        except (FileNotFoundError, SandboxError) as exc:
+            logger.warning("%s", exc)
+            return AnalysisResult(
+                challenge=d.name,
+                triage=TriageResult(path=str(d / "vuln")),
+                findings=[],
