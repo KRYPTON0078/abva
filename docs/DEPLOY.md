@@ -24,3 +24,9 @@ abva doctor --deploy
 ./scripts/run_docker.sh analyze challenges/C1_stack_overflow
 # Windows PowerShell
 .\scripts\run_docker.ps1 analyze challenges/C1_stack_overflow
+
+# Podman
+./scripts/run_podman.sh eval
+
+# Host bootstrap (no ELF exec required for unit tests)
+./scripts/bootstrap.sh          # Unix/WSL
