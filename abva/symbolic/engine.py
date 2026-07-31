@@ -12,3 +12,9 @@ from pathlib import Path
 from abva.models import SinkType, VulnFinding
 from abva.symbolic.presets import ExplorePreset, preset_for_binary
 from abva.symbolic.sinks import label_for, severity_for
+
+logger = logging.getLogger(__name__)
+
+
+def _classify_sink(state) -> SinkType:
+    """Heuristic sink classification from an angr crash / unconstrained state."""
