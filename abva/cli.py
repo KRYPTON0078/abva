@@ -147,3 +147,10 @@ def train_rl_cmd(
 def report_cmd(
     finding_json: Path = typer.Argument(..., help="Path to finding.json to re-render"),
     output: Optional[Path] = typer.Option(None, "--output", "-o"),
+) -> None:
+    """Re-render REPORT.md from an existing finding.json."""
+    from abva.models import AnalysisResult
+    from abva.report.writer import write_reports
+
+    data = json.loads(finding_json.read_text(encoding="utf-8"))
+    result = AnalysisResult.model_validate(data)
