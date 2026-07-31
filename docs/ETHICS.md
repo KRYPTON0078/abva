@@ -17,3 +17,9 @@ ABVA is an **educational** cybersecurity portfolio project.
 - Circumventing sandbox controls to attack the host
 
 ## Responsible disclosure mindset
+
+If you adapt ABVA techniques to authorized research on other software, follow applicable law, program rules, and coordinated disclosure practices. Prefer fixing bugs and documenting defenses over demonstrating code execution.
+
+## Ransomware / destructive crypto
+
+ABVA is unrelated to file-encrypting “DR test” or ransomware-style tooling. Do not combine this project with destructive encryption utilities.
