@@ -26,3 +26,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
     add("gcc", shutil.which("gcc") is not None, shutil.which("gcc") or "missing")
     add("make", shutil.which("make") is not None, shutil.which("make") or "missing")
     add("docker", shutil.which("docker") is not None, shutil.which("docker") or "missing")
+    add("podman", shutil.which("podman") is not None, shutil.which("podman") or "missing")
+
+    for mod in ("pydantic", "typer", "rich", "elftools", "gymnasium", "numpy"):
+        try:
+            importlib.import_module(mod if mod != "elftools" else "elftools.elf.elffile")
+            add(f"import:{mod}", True, "ok")
+        except Exception as exc:  # noqa: BLE001
