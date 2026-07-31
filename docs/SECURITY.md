@@ -11,3 +11,9 @@ for analysis targets. Arbitrary host paths are rejected (`SandboxError`).
 
 JSONL events under `out/audit/abva_audit.jsonl` (`analyze_start` / `analyze_done`).
 
+## Resource limits
+
+Timeouts, stdin size, corpus mutations, and batch workers are clamped
+(`abva/security/limits.py`).
+
+## Integrity
