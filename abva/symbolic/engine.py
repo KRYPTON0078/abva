@@ -433,3 +433,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 controlled_offsets=list(range(min(64, len(payload)))),
                 crash_input_hex=payload.hex(),
                 constraints_summary="heuristic_fallback",
+                confidence=conf,
+                severity=severity_for(sink, conf),
+                source="heuristic",
+                extra={"heuristic": True, "challenge_dir": name},
+            )
+        )
+    return findings
