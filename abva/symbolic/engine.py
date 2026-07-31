@@ -161,3 +161,10 @@ def explore_for_crashes(
     seen: set[str] = set()
     scored_rows: list[tuple[float, VulnFinding]] = []
     for st in candidate_stashes:
+        state_obj = getattr(st, "state", st)
+        payload = _stdin_bytes(state_obj, max_len=stdin_size)
+        if not payload:
+            continue
+        payload = payload.rstrip(b"\x00")
+        if len(payload) < 8:
+            continue
