@@ -338,3 +338,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 "Double-free path heuristic (educational).",
                 0.42,
             )
+        )
+    elif "canary_contrast" in name:
+        payloads.append(
+            (
+                SinkType.CRASH,
+                b"A" * 100 + b"\n",
+                "Canary-contrast overflow heuristic (may abort via canary).",
