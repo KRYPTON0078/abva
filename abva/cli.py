@@ -140,3 +140,10 @@ def train_rl_cmd(
 
     _, binary = resolve_challenge(challenge)
     path = train_menu_agent(binary, total_timesteps=timesteps, model_dir=model_dir)
+    console.print(f"[green]Saved model:[/green] {path}")
+
+
+@app.command("report")
+def report_cmd(
+    finding_json: Path = typer.Argument(..., help="Path to finding.json to re-render"),
+    output: Optional[Path] = typer.Option(None, "--output", "-o"),
