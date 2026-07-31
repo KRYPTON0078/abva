@@ -59,3 +59,10 @@ def test_schema_finding():
 def test_manifest_roundtrip(tmp_path: Path):
     chal = tmp_path / "challenges" / "C1"
     chal.mkdir(parents=True)
+    (chal / "vuln.c").write_text("int main(){return 0;}\n", encoding="utf-8")
+    (chal / "expected.json").write_text("{}", encoding="utf-8")
+    man = write_manifest(tmp_path / "challenges", tmp_path / "MANIFEST.json")
+    result = verify_manifest(tmp_path / "challenges", man)
+    assert result["ok"] is True
+    assert build_manifest(tmp_path / "challenges")["count"] >= 2
+
