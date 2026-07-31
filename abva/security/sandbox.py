@@ -52,3 +52,10 @@ def assert_challenge_path(path: Path) -> Path:
     base = repo_root()
     challenges = (base / "challenges").resolve()
     resolved = path.resolve()
+    try:
+        resolved.relative_to(challenges)
+    except ValueError as exc:
+        raise SandboxError(
+            f"Challenge path must live under {challenges}: got {resolved}"
+        ) from exc
+    return resolved
