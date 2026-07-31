@@ -13,3 +13,10 @@ void vulnerable(void) {
     puts("VULN signedness — enter count:");
     if (!fgets(tmp, sizeof(tmp), stdin)) return;
     n = atoi(tmp);
+    /* negative becomes large when cast to size_t in some paths */
+    puts("enter payload:");
+    if (n < 0) {
+        gets(buf); /* unbounded when negative */
+    } else {
+        fgets(buf, (n > 31 ? 31 : n) + 1, stdin);
+    }
