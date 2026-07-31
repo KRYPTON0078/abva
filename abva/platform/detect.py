@@ -92,3 +92,10 @@ def detect_platform() -> PlatformInfo:
             hint = "./scripts/run_podman.sh analyze challenges/C1_stack_overflow"
         elif is_wsl:
             runtime = "wsl2"
+            hint = "Inside WSL2: install docker or build challenges with make"
+        else:
+            runtime = "unavailable"
+            hint = "Install gcc/make for native or Docker/Podman for sandbox"
+
+    return PlatformInfo(
+        system=system,
