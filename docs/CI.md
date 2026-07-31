@@ -13,3 +13,11 @@ abva doctor --deploy || python -c "from abva.health import doctor; print(doctor(
 docker compose build
 ./scripts/run_docker.sh eval   # or scripts/run_docker.ps1 on Windows
 
+# Podman
+./scripts/run_podman.sh version
+```
+
+Suggested Actions jobs when credentials allow:
+
+- OS matrix: `ubuntu-latest`, `windows-latest`, `macos-latest` → pytest only
+- `ubuntu-latest` → `docker compose build` + smoke `abva version`
