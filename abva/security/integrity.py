@@ -19,3 +19,10 @@ def sha256_file(path: Path) -> str:
 def build_manifest(challenges_root: str | Path) -> dict[str, Any]:
     root = Path(challenges_root)
     entries: dict[str, str] = {}
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.name in ("vuln", "vuln.c", "expected.json"):
+            rel = path.relative_to(root).as_posix()
+            entries[rel] = sha256_file(path)
+    return {
