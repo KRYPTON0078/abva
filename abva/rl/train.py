@@ -61,3 +61,10 @@ def train_menu_agent(
     canonical = model_dir / f"ppo_{binary_path.parent.name}.zip"
     if last_out != canonical and last_out.exists():
         canonical.write_bytes(last_out.read_bytes())
+
+    metrics_path = model_dir / f"metrics_{binary_path.parent.name}.json"
+    metrics_path.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+    logger.info("Saved RL model to %s", last_out)
+    return canonical if canonical.exists() else last_out
+
+
