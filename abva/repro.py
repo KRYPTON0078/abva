@@ -156,3 +156,9 @@ CRASH = Path(__file__).resolve().parent / {crash_path!r}
 
 
 def main() -> int:
+    data = CRASH.read_bytes()
+    print(f"[demo] binary={{BINARY}}")
+    print(f"[demo] crash_input_bytes={{len(data)}}")
+    try:
+        p = subprocess.run([str(BINARY)], input=data, capture_output=True, timeout=5)
+    except OSError as e:
