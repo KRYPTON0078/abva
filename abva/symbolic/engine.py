@@ -270,3 +270,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 0.42,
             )
         )
+    elif "integer_wrap" in name:
+        payloads.append(
+            (
+                SinkType.INTEGER_WRAP,
+                b"65535\n" + b"W" * 80 + b"\n",
+                "Integer wrap length confusion heuristic (educational).",
+                0.42,
