@@ -1,0 +1,7 @@
+{
+  "name": "C17_type_confusion",
+  "sink_types": ["crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Union type-confusion educational toy with gets."
+}
