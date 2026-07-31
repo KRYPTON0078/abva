@@ -129,3 +129,10 @@ def write_reports(
         render_markdown(result, expected_sinks=expected_sinks), encoding="utf-8"
     )
 
+    write_demo_crash_script(
+        out,
+        binary_rel=f"challenges/{result.challenge}/vuln",
+        crash_path="crash.bin",
+    )
+
+    return out
