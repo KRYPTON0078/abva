@@ -372,3 +372,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 SinkType.IP_OVERWRITE,
                 b"T" * 80 + b"\n",
                 "Type-confusion union overflow heuristic (educational).",
+                0.42,
+            )
+        )
+    elif "signedness" in name:
+        payloads.append(
+            (
+                SinkType.INTEGER_WRAP,
