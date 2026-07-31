@@ -25,3 +25,10 @@ SINK_LABELS: dict[SinkType, str] = {
     SinkType.HEAP_OVERFLOW: "Heap-adjacent overflow candidate",
     SinkType.INTEGER_WRAP: "Integer wrap / length confusion",
     SinkType.OFF_BY_ONE: "Off-by-one / partial overwrite",
+    SinkType.PROTOCOL: "Length-prefixed protocol parsing bug",
+    SinkType.USE_AFTER_FREE: "Use-after-free toy candidate",
+    SinkType.DOUBLE_FREE: "Double-free educational candidate",
+    SinkType.CRASH: "Generic crash candidate",
+    SinkType.UNKNOWN: "Unclassified",
+}
+
