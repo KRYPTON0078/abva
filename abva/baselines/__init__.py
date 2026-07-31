@@ -26,3 +26,11 @@ def dangerous_import_score(triage: TriageResult) -> float:
 
 def menu_depth_score(challenge: str, findings: list[VulnFinding]) -> float:
     name = challenge.lower()
+    depth = 0.2
+    if "menu" in name:
+        depth = 0.5
+    if "multistage" in name or "fsm" in name or "guarded" in name:
+        depth = 0.75
+    if any(f.source == "rl" for f in findings):
+        depth = min(1.0, depth + 0.2)
+    return round(depth, 3)
