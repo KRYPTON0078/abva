@@ -23,3 +23,10 @@ void vulnerable(void) {
         char src[80];
         size_t i;
         memset(src, 'O', sizeof(src));
+        src[79] = '\0';
+        for (i = 0; i <= 64; i++) { /* off-by-one */
+            f.buf[i] = src[i];
+        }
+    }
+    printf("guard=%c\n", f.guard);
+}
