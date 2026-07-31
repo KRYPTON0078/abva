@@ -46,3 +46,9 @@ def test_schema_finding():
     validate_finding_dict(
         {
             "sink_type": "crash",
+            "description": "x",
+            "confidence": 0.5,
+            "source": "heuristic",
+            "crash_input_hex": "410a",
+        }
+    )
