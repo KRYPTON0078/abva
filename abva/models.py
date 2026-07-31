@@ -77,3 +77,10 @@ class AnalysisResult(BaseModel):
     repro_signal: int | None = None
     repro_exit_code: int | None = None
     repro_records: list[dict[str, Any]] = Field(default_factory=list)
+    metrics: dict[str, Any] = Field(default_factory=dict)
+    cfg_summary: dict[str, Any] = Field(default_factory=dict)
+    taint_notes: list[dict[str, Any]] = Field(default_factory=list)
+    baseline_scores: dict[str, Any] = Field(default_factory=dict)
+    corpus_size: int = 0
+    output_dir: str | None = None
+    triage_only: bool = False
