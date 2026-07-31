@@ -120,3 +120,10 @@ def explore_for_crashes(
 
     project = angr.Project(str(binary_path), auto_load_libs=False)
     argv = [project.filename]
+    stdin = claripy.BVS("stdin", stdin_size * 8)
+
+    state = project.factory.entry_state(
+        args=argv,
+        stdin=stdin,
+        add_options={
+            angr.options.ZERO_FILL_UNCONSTRAINED_MEMORY,
