@@ -392,3 +392,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 "Recursion depth + overflow heuristic (educational).",
                 0.42,
             )
+        )
+    elif "overlap_buffers" in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
+                b"2\n" + b"O" * 100 + b"\n",
+                "Overlapping buffer smash heuristic (educational).",
