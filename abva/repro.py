@@ -67,3 +67,9 @@ def reproduce_crash(
 def _once(
     binary: Path,
     crash_input: bytes,
+    timeout_sec: float,
+    cwd: str | Path | None,
+    attempt: int,
+) -> ReproResult:
+    start = time.monotonic()
+    try:
