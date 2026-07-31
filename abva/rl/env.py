@@ -100,3 +100,10 @@ class BinaryIOEnv(gym.Env):
         marker_seen = 1.0 if self.marker in self._transcript else 0.0
         length = min(len(self._transcript), 4096) / 4096.0
         if self._transcript:
+            arr = np.frombuffer(bytes(self._transcript[-512:]), dtype=np.uint8)
+            probs = np.bincount(arr, minlength=256).astype(np.float64)
+            probs = probs / probs.sum()
+            ent = float(-(probs[probs > 0] * np.log2(probs[probs > 0])).sum() / 8.0)
+        else:
+            ent = 0.0
+        return np.array(
