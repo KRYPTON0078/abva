@@ -19,3 +19,10 @@ def test_heuristic_c1():
 
 def test_heuristic_c2_menu():
     findings = _heuristic_overflow_candidates(Path("challenges/C2_menu_overflow/vuln"))
+    assert findings[0].sink_type == SinkType.IP_OVERWRITE
+    assert "320a" in findings[0].crash_input_hex  # '2\n'
+
+
+def test_heuristic_c6_heap():
+    findings = _heuristic_overflow_candidates(Path("challenges/C6_heap_overflow/vuln"))
+    assert findings[0].sink_type == SinkType.HEAP_OVERFLOW
