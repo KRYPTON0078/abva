@@ -24,3 +24,10 @@ PRESETS: dict[str, ExplorePreset] = {
     ),
     "c2_menu_overflow": ExplorePreset(
         "c2", max_steps=60_000, stdin_size=160, notes="menu gated"
+    ),
+    "c3_write_what_where": ExplorePreset(
+        "c3", max_steps=30_000, stdin_size=96, notes="www toy"
+    ),
+    "c4_format_string": ExplorePreset(
+        "c4", max_steps=30_000, stdin_size=64, notes="format string"
+    ),
