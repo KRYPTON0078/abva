@@ -51,3 +51,9 @@ def expected_compare(result: AnalysisResult, expected_sinks: list[str] | None) -
     if not expected_sinks:
         return ""
     got = sorted({f.sink_type.value for f in result.findings})
+    hit = sorted(set(expected_sinks) & set(got))
+    miss = sorted(set(expected_sinks) - set(got))
+    return f"""## Compare to expected.json
+
+- **Expected sinks:** {', '.join(expected_sinks) or '(none)'}
+- **Detected sinks:** {', '.join(got) or '(none)'}
