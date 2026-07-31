@@ -236,3 +236,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         )
     elif "write_what_where" in name:
         payloads.append(
+            (
+                SinkType.WRITE_WHAT_WHERE,
+                b"1\ndeadbeef\ncafebabe\n",
+                "Write-what-where interaction pattern (educational classification).",
+                0.4,
+            )
+        )
