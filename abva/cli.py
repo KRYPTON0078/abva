@@ -59,3 +59,10 @@ def triage_cmd(
 def analyze_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
     output: Path = typer.Option(Path("out"), "--output", "-o", help="Output root"),
+    use_rl: bool = typer.Option(False, "--rl", help="Enable RL assist for navigation"),
+    rl_timesteps: int = typer.Option(2000, "--rl-timesteps", help="PPO timesteps"),
+    skip_repro: bool = typer.Option(False, "--skip-repro", help="Skip crash replay"),
+    triage_only: bool = typer.Option(
+        False, "--triage-only", help="Skip symbolic/RL/repro; triage+report stub"
+    ),
+    build_corpus: bool = typer.Option(
