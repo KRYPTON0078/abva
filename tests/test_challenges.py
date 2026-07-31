@@ -12,3 +12,10 @@ EXPECTED = [f"C{i}_" for i in range(1, 21)]  # prefix check via full list below
 NAMES = [
     "C1_stack_overflow",
     "C2_menu_overflow",
+    "C3_write_what_where",
+    "C4_format_string",
+    "C5_guarded_path",
+    "C6_heap_overflow",
+    "C7_integer_wrap",
+    "C8_off_by_one",
+    "C9_multistage_menu",
