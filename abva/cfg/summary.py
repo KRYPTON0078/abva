@@ -31,3 +31,10 @@ def summarize_cfg(binary_path: str | Path) -> dict[str, Any]:
     return summary
 
 
+def _symbol_summary(path: Path) -> dict[str, Any]:
+    funcs: list[dict[str, Any]] = []
+    try:
+        with path.open("rb") as f:
+            elf = ELFFile(f)
+            for section in elf.iter_sections():
+                if not isinstance(section, SymbolTableSection):
