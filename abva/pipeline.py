@@ -12,3 +12,9 @@ from abva import plugins
 from abva.baselines import compare_baselines
 from abva.cfg import summarize_cfg
 from abva.config import AbvaConfig, load_config
+from abva.corpus import mutate_seed, write_corpus
+from abva.metrics import RunMetrics
+from abva.models import AnalysisResult, SinkType, TriageResult, VulnFinding
+from abva.report.writer import write_reports
+from abva.repro import reproduce_crash
+from abva.security.audit import get_audit
