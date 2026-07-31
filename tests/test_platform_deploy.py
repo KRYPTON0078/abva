@@ -31,3 +31,10 @@ def test_deploy_matrix_keys():
 
 
 def test_doctor_includes_deploy():
+    report = doctor(include_deploy=True)
+    assert "deploy" in report
+    assert "platform" in report
+    assert "recommended_runtime" in report["platform"]
+    names = {c["name"] for c in report["checks"]}
+    assert "deploy_runtime" in names
+    assert "docker" in names
