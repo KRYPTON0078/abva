@@ -26,3 +26,10 @@ docker compose run --rm abva eval
 | `abva train-rl` | PPO training |
 | `abva report` | Re-render Markdown |
 | `abva doctor` | Environment / readiness checks |
+| `abva doctor --deploy` | Include deploy matrix |
+| `abva runtime` | Recommended container/native invocation |
+| `abva manifest` | Write challenge SHA-256 manifest |
+| `abva verify-manifest` | Verify challenge integrity |
+| `abva eval` | Suite scorecard |
+
+Config: [`abva.toml`](../abva.toml). Deploy: [`docs/DEPLOY.md`](DEPLOY.md). Security: [`docs/SECURITY.md`](SECURITY.md).
