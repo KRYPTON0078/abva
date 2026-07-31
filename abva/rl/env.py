@@ -162,3 +162,9 @@ class BinaryIOEnv(gym.Env):
             terminated = True
 
         if self._proc.stdout and self._proc.poll() is not None:
+            chunk = self._proc.stdout.read() or b""
+        elif self._proc.stdout:
+            try:
+                import select
+
+                r, _, _ = select.select([self._proc.stdout], [], [], 0.05)
