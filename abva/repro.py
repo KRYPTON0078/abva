@@ -60,3 +60,10 @@ def reproduce_crash(
         # Retry on OSError-style failures already encoded as ok=False
         if last.ok:
             return last
+    assert last is not None
+    return last
+
+
+def _once(
+    binary: Path,
+    crash_input: bytes,
