@@ -101,3 +101,10 @@ def _once(
             duration_sec=duration,
             attempt=attempt,
             timed_out=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        duration = time.monotonic() - start
+        return ReproResult(
+            ok=False,
+            crashed=False,
+            exit_code=None,
