@@ -154,3 +154,9 @@ def report_cmd(
 
     data = json.loads(finding_json.read_text(encoding="utf-8"))
     result = AnalysisResult.model_validate(data)
+    out = output or finding_json.parent
+    write_reports(result, out)
+    console.print(f"[green]Wrote report to[/green] {out}")
+
+
+@app.command("eval")
