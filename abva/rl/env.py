@@ -18,3 +18,10 @@ from gymnasium import spaces
 from abva.rl.curriculum import reward_for_transcript, stages_for
 
 BASE_VOCAB = [
+    "0\n",
+    "1\n",
+    "2\n",
+    "3\n",
+    "4\n",
+    "5\n",
+    "OPEN\n",
