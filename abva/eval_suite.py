@@ -128,3 +128,10 @@ def _html_summary(summary: dict) -> str:
     rows = []
     for r in summary.get("results", []):
         rows.append(
+            "<tr>"
+            f"<td>{r.get('challenge','')}</td>"
+            f"<td>{r.get('detected')}</td>"
+            f"<td>{r.get('repro')}</td>"
+            f"<td>{', '.join(r.get('got_sinks', []))}</td>"
+            "</tr>"
+        )
