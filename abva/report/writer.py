@@ -122,3 +122,10 @@ def write_reports(
         encoding="utf-8",
     )
 
+    write_repro_json(out / "repro.json", result.repro_records)
+
+    report_path = out / "REPORT.md"
+    report_path.write_text(
+        render_markdown(result, expected_sinks=expected_sinks), encoding="utf-8"
+    )
+
