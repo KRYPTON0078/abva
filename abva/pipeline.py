@@ -79,3 +79,10 @@ def analyze_challenge(
 
     if not binary.is_file():
         audit.emit("analyze_error", challenge=name, error="missing_binary")
+        raise FileNotFoundError(
+            f"Challenge binary missing: {binary}. Build with `make -C challenges` "
+            "(inside Docker)."
+        )
+
+    logger.info("Analyzing %s (%s)", name, binary)
+    t0 = time.monotonic()
