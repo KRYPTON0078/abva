@@ -26,3 +26,10 @@ void vulnerable(void) {
     if (!unlocked) {
         puts("Still locked");
         return;
+    }
+    puts("Overflow zone:");
+    gets(buf); /* intentional */
+    printf("Data: %s\n", buf);
+}
+
+int main(void) {
