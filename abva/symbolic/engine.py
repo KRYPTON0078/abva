@@ -46,3 +46,9 @@ def _controlled_offsets(payload: bytes) -> list[int]:
     return [i for i, b in enumerate(payload) if b not in (0, 0x0A, 0x0D, 0x20)]
 
 
+def _score_candidate(payload: bytes, sink: SinkType) -> float:
+    """Simple stash scoring: longer controlled payloads + stronger sinks rank higher."""
+    base = {
+        SinkType.IP_OVERWRITE: 0.8,
+        SinkType.WRITE_WHAT_WHERE: 0.75,
+        SinkType.FORMAT_STRING: 0.65,
