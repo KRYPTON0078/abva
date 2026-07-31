@@ -18,3 +18,10 @@ def test_config_defaults(tmp_path: Path):
     cfg = default_config()
     assert cfg.max_steps == 50_000
     p = tmp_path / "abva.toml"
+    p.write_text('[abva]\ncorpus_mutations = 8\n', encoding="utf-8")
+    loaded = load_config(p)
+    assert loaded.corpus_mutations == 8
+
+
+def test_plugins_hooks():
+    plugins.clear_hooks()
