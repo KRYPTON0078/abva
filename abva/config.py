@@ -37,3 +37,10 @@ class AbvaConfig:
     audit_log: str = "out/audit/abva_audit.jsonl"
     require_challenge_tree: bool = True
 
+
+def default_config() -> AbvaConfig:
+    return AbvaConfig()
+
+
+def harden_config(cfg: AbvaConfig) -> AbvaConfig:
+    """Clamp budgets to industrial resource limits."""
