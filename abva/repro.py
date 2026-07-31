@@ -149,3 +149,10 @@ from __future__ import annotations
 
 import subprocess
 import sys
+from pathlib import Path
+
+BINARY = Path(__file__).resolve().parent.parent.parent / {binary_rel!r}
+CRASH = Path(__file__).resolve().parent / {crash_path!r}
+
+
+def main() -> int:
