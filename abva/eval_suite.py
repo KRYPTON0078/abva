@@ -80,3 +80,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
         )
 
     total = len(dirs) or 1
+    summary = {
+        "total": len(dirs),
+        "detected": detected,
+        "repro_ok": repro_ok,
+        "detect_rate": detected / total,
+        "repro_rate": repro_ok / total,
+        "sink_hit_rate": (sink_hits / sink_expected) if sink_expected else 0.0,
