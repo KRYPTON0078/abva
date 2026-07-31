@@ -19,3 +19,10 @@ docker compose run --rm abva eval
 | `abva triage` | Protections / imports |
 | `abva analyze` | Full pipeline |
 | `abva analyze --corpus` | Also write mutant corpus |
+| `abva cfg` | CFG / symbol summary |
+| `abva compare` | Baseline comparison JSON |
+| `abva corpus` | Mutant corpus builder |
+| `abva batch` | All challenges |
+| `abva train-rl` | PPO training |
+| `abva report` | Re-render Markdown |
+| `abva doctor` | Environment / readiness checks |
