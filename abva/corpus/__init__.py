@@ -40,3 +40,10 @@ def mutate_seed(seed_input: bytes, n: int = 32, salt: str = "abva") -> list[byte
     base = int.from_bytes(digest[:4], "little")
     for i in range(1, n):
         out.append(havoc(seed_input, base + i * 17, rounds=3 + (i % 3)))
+    # unique preserve order
+    seen: set[bytes] = set()
+    uniq: list[bytes] = []
+    for item in out:
+        if item in seen:
+            continue
+        seen.add(item)
