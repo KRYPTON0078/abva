@@ -87,3 +87,10 @@ def _once(
         if rc is not None and rc < 0:
             sig = -rc
         crashed = sig is not None or rc not in (0, None)
+        if sig in (getattr(signal, "SIGSEGV", 11), getattr(signal, "SIGABRT", 6), 11, 6):
+            crashed = True
+
+        return ReproResult(
+            ok=True,
+            crashed=crashed,
+            exit_code=rc,
