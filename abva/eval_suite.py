@@ -122,3 +122,9 @@ def _md_scorecard(summary: dict) -> str:
     lines.append("")
     lines.append("_Educational only — no weaponized exploits._")
     return "\n".join(lines) + "\n"
+
+
+def _html_summary(summary: dict) -> str:
+    rows = []
+    for r in summary.get("results", []):
+        rows.append(
