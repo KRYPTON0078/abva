@@ -5,3 +5,9 @@ from __future__ import annotations
 from abva.health import doctor
 from abva.platform.detect import deploy_matrix, detect_platform, platform_as_dict
 
+
+def test_detect_platform_fields():
+    info = detect_platform()
+    assert info.system
+    assert info.python
+    assert info.recommended_runtime in {
