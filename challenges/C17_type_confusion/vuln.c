@@ -11,3 +11,10 @@ union slot {
     uint64_t as_int;
 };
 
+void vulnerable(void) {
+    union slot s;
+    memset(&s, 0, sizeof(s));
+    puts("VULN type-confusion toy — enter data:");
+    gets(s.buf);
+    printf("as_int=0x%llx\n", (unsigned long long)s.as_int);
+}
