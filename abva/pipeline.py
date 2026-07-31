@@ -242,3 +242,9 @@ def _rl_assist(binary: Path, name: str, timesteps: int) -> list[VulnFinding]:
         from abva.rl.train import rollout_policy, train_menu_agent
 
         model_path = train_menu_agent(binary, total_timesteps=timesteps)
+        transcript = rollout_policy(binary, model_path)
+        if not transcript:
+            return []
+        return [
+            VulnFinding(
+                sink_type=SinkType.CRASH,
