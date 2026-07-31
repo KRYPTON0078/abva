@@ -44,3 +44,9 @@ int main(void) {
         printf("Choice: ");
         if (!fgets(line, sizeof(line), stdin)) break;
         if (line[0] == '1') stage1();
+        else if (line[0] == '2') stage2();
+        else if (line[0] == '3') vulnerable();
+        else if (line[0] == '4') break;
+    }
+    return 0;
+}
