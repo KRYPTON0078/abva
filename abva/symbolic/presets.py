@@ -37,3 +37,10 @@ PRESETS: dict[str, ExplorePreset] = {
     "c6_heap_overflow": ExplorePreset(
         "c6", max_steps=50_000, stdin_size=256, notes="heap-adjacent"
     ),
+    "c7_integer_wrap": ExplorePreset(
+        "c7", max_steps=40_000, stdin_size=128, notes="int wrap"
+    ),
+    "c8_off_by_one": ExplorePreset(
+        "c8", max_steps=40_000, stdin_size=96, notes="off-by-one"
+    ),
+    "c9_multistage_menu": ExplorePreset(
