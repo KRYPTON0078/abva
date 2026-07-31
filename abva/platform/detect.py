@@ -65,3 +65,10 @@ def detect_platform() -> PlatformInfo:
             runtime: RuntimeKind = "docker"
             hint = "docker compose run --rm abva analyze challenges/C1_stack_overflow"
         elif has_podman:
+            runtime = "podman"
+            hint = "podman compose -f docker-compose.yml -f compose.podman.yml run --rm abva --help"
+        else:
+            runtime = "unavailable"
+            hint = "Install Docker Desktop or use WSL2 Ubuntu + Docker/Podman"
+    elif is_macos:
+        if has_docker:
