@@ -113,3 +113,10 @@ def batch_cmd(
     from abva.pipeline import batch_analyze
 
     results = batch_analyze(
+        challenges,
+        output_root=output,
+        use_rl=use_rl,
+        skip_repro=skip_repro,
+        triage_only=triage_only,
+    )
+    table = Table(title="ABVA batch")
