@@ -48,3 +48,10 @@ def compare_baselines(
     }
     abva = round(
         max((f.confidence for f in findings), default=0.0),
+        3,
+    )
+    scores["abva_top_confidence"] = abva
+    scores["delta_vs_length"] = round(abva - scores["length_heuristic"], 3)
+    scores["winner"] = max(scores, key=lambda k: scores[k] if k != "winner" else -1)
+    return scores
+
