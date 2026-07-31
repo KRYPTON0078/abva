@@ -10,3 +10,10 @@ ABVA is an **educational** cybersecurity portfolio project.
 - Crash reproduction inputs that demonstrate a fault (SIGSEGV, etc.)
 
 ## Not allowed / not implemented
+
+- Generating ROP chains, shellcode, or weaponized exploit scripts
+- Targeting third-party systems or binaries without authorization
+- Using ABVA outputs to harm people, networks, or property
+- Circumventing sandbox controls to attack the host
+
+## Responsible disclosure mindset
