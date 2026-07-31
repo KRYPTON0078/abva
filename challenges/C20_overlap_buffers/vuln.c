@@ -11,3 +11,10 @@ static char g2[40];
 
 int main(void) {
     char line[16];
+    setvbuf(stdout, NULL, _IONBF, 0);
+    while (1) {
+        puts("1) write A");
+        puts("2) write B (VULN oversized)");
+        puts("3) quit");
+        printf("Choice: ");
+        if (!fgets(line, sizeof(line), stdin)) break;
