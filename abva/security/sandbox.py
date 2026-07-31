@@ -32,3 +32,10 @@ def assert_under(path: Path, roots: list[Path] | None = None) -> Path:
     resolved = path.resolve()
     roots = roots or allowed_roots()
     for root in roots:
+        try:
+            resolved.relative_to(root)
+            return resolved
+        except ValueError:
+            continue
+    # Also allow challenge path that is the challenges root itself
+    for root in roots:
