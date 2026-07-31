@@ -90,3 +90,10 @@ def _angr_cfg(path: Path) -> dict[str, Any] | None:
         return {
             "engine": "angr_cfgfast",
             "node_count": nodes,
+            "edge_count": edges,
+            "functions": funcs,
+            "notes": ["angr CFGFast summary (educational)."],
+        }
+    except Exception as exc:  # noqa: BLE001
+        logger.info("angr CFG unavailable: %s", exc)
+        return None
