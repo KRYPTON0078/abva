@@ -24,3 +24,9 @@ void stage2(void) {
 void vulnerable(void) {
     char buf[40];
     if (stage < 2) {
+        puts("need stage2");
+        return;
+    }
+    puts("VULN overflow zone:");
+    gets(buf);
+    printf("data=%s\n", buf);
