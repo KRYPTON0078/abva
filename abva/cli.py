@@ -187,3 +187,10 @@ def eval_cmd(
     console.print(
         f"detect_rate={summary.get('detect_rate')} "
         f"repro_rate={summary.get('repro_rate')} "
+        f"pass={summary.get('pass_threshold')}"
+    )
+
+
+@app.command("cfg")
+def cfg_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
