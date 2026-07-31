@@ -13,3 +13,10 @@ void boom(int depth) {
         gets(pad);
         return;
     }
+    boom(depth - 1);
+}
+
+int main(void) {
+    char line[16];
+    int d = 0;
+    setvbuf(stdout, NULL, _IONBF, 0);
