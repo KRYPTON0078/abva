@@ -45,3 +45,10 @@ def Path_read(path: str) -> str:
     from pathlib import Path
 
     return Path(path).read_text(encoding="utf-8", errors="ignore")
+
+
+def detect_platform() -> PlatformInfo:
+    system = platform.system()
+    is_windows = system == "Windows"
+    is_macos = system == "Darwin"
+    is_linux = system == "Linux"
