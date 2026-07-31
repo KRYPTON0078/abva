@@ -174,3 +174,10 @@ def eval_cmd(
     table = RTable(title="ABVA eval")
     table.add_column("Challenge")
     table.add_column("Detected")
+    table.add_column("Repro")
+    table.add_column("Sinks")
+    for row in summary.get("results", []):
+        table.add_row(
+            row.get("challenge", ""),
+            str(row.get("detected")),
+            str(row.get("repro")),
