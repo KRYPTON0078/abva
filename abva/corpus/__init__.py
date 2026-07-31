@@ -47,3 +47,10 @@ def mutate_seed(seed_input: bytes, n: int = 32, salt: str = "abva") -> list[byte
         if item in seen:
             continue
         seen.add(item)
+        uniq.append(item)
+    return uniq
+
+
+def write_corpus(entries: list[bytes], output_dir: str | Path) -> Path:
+    root = Path(output_dir)
+    root.mkdir(parents=True, exist_ok=True)
