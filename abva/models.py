@@ -31,3 +31,10 @@ class Severity(str, Enum):
 
 
 class Protections(BaseModel):
+    nx: bool = False
+    pie: bool = False
+    canary: bool = False
+    relro: str = "none"  # none | partial | full
+    aslr_note: str = "ASLR is a runtime OS setting; not encoded in the ELF"
+
+
