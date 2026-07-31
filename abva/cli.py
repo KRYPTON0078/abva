@@ -66,3 +66,9 @@ def analyze_cmd(
         False, "--triage-only", help="Skip symbolic/RL/repro; triage+report stub"
     ),
     build_corpus: bool = typer.Option(
+        False, "--corpus", help="Write educational input mutants under out/.../corpus"
+    ),
+) -> None:
+    """Triage + symbolic (optional RL) + crash repro + educational report."""
+    from abva.pipeline import analyze_challenge
+
