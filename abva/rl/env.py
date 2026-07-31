@@ -1,0 +1,7 @@
+"""Gymnasium environment wrapping a challenge binary's stdin/stdout.
+
+The agent learns to send menu choices / short tokens to reach a vulnerable
+state. Rewards crash or marker strings — never builds exploit payloads.
+"""
+
+from __future__ import annotations
