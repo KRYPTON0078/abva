@@ -24,3 +24,9 @@
 
 ## Data flow
 
+```text
+ELF → Triage → Symbolic → CFG/Taint/Baselines → optional RL/Corpus → Repro → Report
+         ↘ plugins hooks at triage / symbolic / cfg / before_report
+```
+
+## Sandbox / deploy
