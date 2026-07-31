@@ -11,3 +11,10 @@ int main(void) {
     int freed = 0;
     setvbuf(stdout, NULL, _IONBF, 0);
     puts("1) alloc+free (again = double free)");
+    puts("2) quit");
+    printf("Choice: ");
+    if (!fgets(line, sizeof(line), stdin)) return 0;
+    if (line[0] != '1') return 0;
+    p = malloc(64);
+    if (!p) return 1;
+    memset(p, 'D', 63);
