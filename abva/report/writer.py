@@ -102,3 +102,9 @@ def write_reports(
     out.mkdir(parents=True, exist_ok=True)
 
     primary = result.findings[0] if result.findings else None
+    crash_bytes = b""
+    if primary and primary.crash_input_hex:
+        crash_bytes = bytes.fromhex(primary.crash_input_hex)
+
+    crash_bin = out / "crash.bin"
+    crash_txt = out / "crash.txt"
