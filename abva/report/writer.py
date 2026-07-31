@@ -60,3 +60,10 @@ def render_markdown(
 ## Crash reproduction
 
 | Field | Value |
+| --- | --- |
+| Repro OK | {result.repro_ok} |
+| Signal | {result.repro_signal} |
+| Exit code | {result.repro_exit_code} |
+| Triage only | {result.triage_only} |
+
+Artifacts in this directory:
