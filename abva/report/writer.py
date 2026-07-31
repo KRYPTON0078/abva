@@ -39,3 +39,10 @@ def render_markdown(
 | --- | --- |
 | Path | `{result.triage.path}` |
 | Arch | {result.triage.arch} / {result.triage.bits}-bit |
+| Entry | {hex(result.triage.entry) if result.triage.entry else "n/a"} |
+| NX | {p.nx} |
+| PIE | {p.pie} |
+| Canary | {p.canary} |
+| RELRO | {p.relro} |
+| Symbols | {result.triage.has_symbols} |
+| Dangerous imports | {dangerous} |
