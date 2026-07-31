@@ -59,3 +59,10 @@ def _score_candidate(payload: bytes, sink: SinkType) -> float:
         SinkType.USE_AFTER_FREE: 0.72,
         SinkType.DOUBLE_FREE: 0.72,
         SinkType.CRASH: 0.45,
+        SinkType.UNKNOWN: 0.3,
+    }.get(sink, 0.3)
+    length_bonus = min(0.15, len(payload) / 1000.0)
+    return min(0.95, base + length_bonus)
+
+
+def _constraint_summary(preset: ExplorePreset, stash_n: int, scored: float) -> str:
