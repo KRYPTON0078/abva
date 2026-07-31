@@ -10,3 +10,10 @@ Industrial-minded **educational** pipeline with **multi-platform deploy** (Docke
 - Suite **C1–C20**
 - Concurrent batch workers (clamped)
 - Scripts: `run_docker.sh` / `.ps1`, `run_podman.sh`, `bootstrap.sh` / `.ps1`
+
+```bash
+abva runtime
+./scripts/run_docker.sh doctor
+./scripts/run_docker.sh analyze challenges/C1_stack_overflow
+# Windows: .\scripts\run_docker.ps1 analyze challenges/C1_stack_overflow
+```
