@@ -86,3 +86,10 @@ def test_heuristics_c16_c20():
         == SinkType.IP_OVERWRITE
     )
     assert (
+        _heuristic_overflow_candidates(Path("challenges/C18_signedness/vuln"))[0].sink_type
+        == SinkType.INTEGER_WRAP
+    )
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C20_overlap_buffers/vuln"))[0].sink_type
+        == SinkType.IP_OVERWRITE
+    )
