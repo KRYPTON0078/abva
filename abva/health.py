@@ -40,3 +40,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
         add("import:angr", True, "ok")
     except Exception as exc:  # noqa: BLE001
         add("import:angr", False, f"optional on host: {exc}")
+
+    challenges = sorted(
+        p.name for p in (root / "challenges").iterdir() if p.is_dir() and (p / "vuln.c").exists()
+    )
+    add("challenges", len(challenges) >= 20, f"count={len(challenges)}")
+
+    info = detect_platform()
