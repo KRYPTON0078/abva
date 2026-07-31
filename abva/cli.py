@@ -32,3 +32,10 @@ def _setup_logging(verbose: bool) -> None:
 @app.callback()
 def main(
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Debug logging"),
+) -> None:
+    _setup_logging(verbose)
+
+
+@app.command("version")
+def version_cmd() -> None:
+    """Print ABVA version."""
