@@ -19,3 +19,10 @@ def insert_byte(data: bytes, index: int, value: int = 0x41) -> bytes:
     i = index % (len(data) + 1)
     return data[:i] + bytes([value & 0xFF]) + data[i:]
 
+
+def havoc(data: bytes, seed: int, rounds: int = 4) -> bytes:
+    out = data or b"A"
+    for r in range(rounds):
+        choice = (seed + r) % 3
+        if choice == 0:
+            out = bitflip(out, seed + r * 3)
