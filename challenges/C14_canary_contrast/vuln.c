@@ -12,3 +12,10 @@ void vulnerable(void) {
     puts("VULN canary contrast — enter data:");
     gets(buf);
     printf("hi %s\n", buf);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
