@@ -19,3 +19,10 @@ def train_menu_agent(
     seeds: list[int] | None = None,
 ) -> Path:
     """Train PPO on BinaryIOEnv and save the model + metrics JSON."""
+    from stable_baselines3 import PPO
+
+    binary_path = Path(binary_path).resolve()
+    model_dir = Path(model_dir)
+    model_dir.mkdir(parents=True, exist_ok=True)
+
+    seed_list = seeds or [seed]
