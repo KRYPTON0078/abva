@@ -255,3 +255,10 @@ def _rl_assist(binary: Path, name: str, timesteps: int) -> list[VulnFinding]:
                 crash_input_hex=transcript.hex(),
                 constraints_summary=f"rl_timesteps={timesteps}",
                 confidence=0.35,
+                source="rl",
+                extra={"model": str(model_path)},
+            )
+        ]
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("RL assist skipped: %s", exc)
+        return []
