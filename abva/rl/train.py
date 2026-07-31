@@ -54,3 +54,10 @@ def train_menu_agent(
         out = model_dir / f"ppo_{binary_path.parent.name}_s{s}.zip"
         model.save(str(out.with_suffix("")))
         env.close()
+        metrics["seeds"].append({"seed": s, "model": str(out)})
+        last_out = out
+
+    # Canonical alias without seed suffix for pipeline
+    canonical = model_dir / f"ppo_{binary_path.parent.name}.zip"
+    if last_out != canonical and last_out.exists():
+        canonical.write_bytes(last_out.read_bytes())
