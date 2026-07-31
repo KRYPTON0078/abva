@@ -18,3 +18,9 @@ int main(void) {
     if (n != (ssize_t)sizeof(len)) return 1;
     /* trusts attacker-controlled length */
     if (len > 0) {
+        n = read(0, buf, len); /* may overflow buf */
+        (void)n;
+    }
+    puts("done");
+    return 0;
+}
