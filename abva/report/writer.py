@@ -108,3 +108,10 @@ def write_reports(
 
     crash_bin = out / "crash.bin"
     crash_txt = out / "crash.txt"
+    crash_bin.write_bytes(crash_bytes)
+    try:
+        crash_txt.write_text(crash_bytes.decode("utf-8"), encoding="utf-8")
+    except UnicodeDecodeError:
+        crash_txt.write_text(
+            crash_bytes.decode("latin-1", errors="replace"), encoding="utf-8"
+        )
