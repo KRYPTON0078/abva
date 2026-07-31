@@ -134,3 +134,10 @@ def explore_for_crashes(
     for i in range(stdin_size):
         byte = stdin.get_byte(i)
         if preset.prefer_printable:
+            # Allow newlines + printable-ish range for menu challenges
+            state.solver.add(
+                claripy.Or(
+                    byte == 0x0A,
+                    claripy.And(byte >= 0x20, byte <= 0x7E),
+                    byte == 0x00,
+                )
