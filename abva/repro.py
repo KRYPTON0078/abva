@@ -46,3 +46,10 @@ def reproduce_crash(
 ) -> ReproResult:
     """Run binary with crash_input on stdin; report crash/exit. Educational only."""
     binary = Path(binary).resolve()
+    if not binary.is_file():
+        raise FileNotFoundError(binary)
+
+    last: ReproResult | None = None
+    attempts = max(1, retries)
+    for attempt in range(1, attempts + 1):
+        last = _once(binary, crash_input, timeout_sec, cwd, attempt)
