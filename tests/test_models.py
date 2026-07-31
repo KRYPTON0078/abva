@@ -12,3 +12,11 @@ def test_vuln_finding_roundtrip():
         description="test",
         crash_input_hex="41414141",
         confidence=0.5,
+        severity=Severity.HIGH,
+    )
+    data = f.model_dump()
+    assert data["sink_type"] == "ip_overwrite"
+    assert VulnFinding.model_validate(data).crash_input_hex == "41414141"
+
+
+def test_protections_defaults():
