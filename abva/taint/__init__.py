@@ -26,3 +26,9 @@ def annotate_taint(
             sinks.append(imp)
         notes.append(
             {
+                "sources": sources,
+                "sinks": sorted(set(sinks)),
+                "finding_sink": f.sink_type.value,
+                "confidence": f.confidence,
+                "narrative": (
+                    f"Educational taint: attacker-controlled {', '.join(sources)} "
