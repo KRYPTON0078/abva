@@ -67,3 +67,10 @@ def render_markdown(
 | Triage only | {result.triage_only} |
 
 Artifacts in this directory:
+
+- `crash.bin` / `crash.txt` — input that attempts to trigger the crash
+- `finding.json` — machine-readable summary
+- `repro.json` — attempt records
+- `demo_crash.py` — safe helper that only feeds the crash input
+- `corpus/` — optional educational mutants (when enabled)
+
