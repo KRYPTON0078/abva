@@ -60,3 +60,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
 
         results.append(
             {
+                "challenge": challenge_dir.name,
+                "expected_sinks": sorted(want_sinks),
+                "got_sinks": sorted(got_sinks),
+                "sink_overlap": overlap,
+                "detected": hit,
+                "repro": analysis.repro_ok,
+                "baselines": analysis.baseline_scores,
