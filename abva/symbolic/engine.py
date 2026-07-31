@@ -243,3 +243,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 0.4,
             )
         )
+    elif "format_string" in name:
+        payloads.append(
+            (
+                SinkType.FORMAT_STRING,
+                b"%x.%x.%x.%n\n",
+                "Format-string style input candidate (educational).",
+                0.4,
