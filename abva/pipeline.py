@@ -59,3 +59,10 @@ def analyze_challenge(
     output_root: str | Path | None = None,
     use_rl: bool = False,
     rl_timesteps: int | None = None,
+    skip_repro: bool = False,
+    triage_only: bool = False,
+    cfg: AbvaConfig | None = None,
+    build_corpus: bool = False,
+) -> AnalysisResult:
+    """Run the educational analysis pipeline on one challenge binary."""
+    cfg = cfg or load_config()
