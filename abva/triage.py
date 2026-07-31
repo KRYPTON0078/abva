@@ -104,3 +104,9 @@ def triage_elf(path: str | Path) -> TriageResult:
             notes.append("PIE enabled — addresses are relative at load time")
         if canary:
             notes.append("Stack canary detected (__stack_chk_fail)")
+        if not nx:
+            notes.append("Executable stack (NX disabled) — educational only")
+        if dangerous:
+            notes.append("Dangerous imports/symbols: " + ", ".join(dangerous))
+        for sec in sections:
+            if sec.name == ".text" and sec.size:
