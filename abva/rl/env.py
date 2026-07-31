@@ -46,3 +46,9 @@ def build_vocab(binary_path: str | Path) -> list[str]:
     return vocab
 
 
+# Back-compat alias
+ACTION_VOCAB = BASE_VOCAB
+
+
+class BinaryIOEnv(gym.Env):
+    """Send vocabulary tokens to a binary; observe stdout hash features."""
