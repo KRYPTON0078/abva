@@ -235,3 +235,10 @@ def compare_cmd(
     result = analyze_challenge(challenge, skip_repro=True)
     scores = result.baseline_scores or compare_baselines(
         result.challenge, result.triage, result.findings
+    )
+    console.print_json(data=scores)
+
+
+@app.command("doctor")
+def doctor_cmd(
+    deploy: bool = typer.Option(
