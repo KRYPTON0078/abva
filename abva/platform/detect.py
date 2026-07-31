@@ -18,3 +18,10 @@ class PlatformInfo:
     release: str
     machine: str
     python: str
+    is_windows: bool
+    is_macos: bool
+    is_linux: bool
+    is_wsl: bool
+    has_docker: bool
+    has_podman: bool
+    has_gcc: bool
