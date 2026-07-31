@@ -11,3 +11,10 @@ from typing import Any, Literal
 
 RuntimeKind = Literal["docker", "podman", "native", "wsl2", "unavailable"]
 
+
+@dataclass(frozen=True)
+class PlatformInfo:
+    system: str
+    release: str
+    machine: str
+    python: str
