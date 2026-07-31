@@ -386,3 +386,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         )
     elif "recursion" in name:
         payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
+                b"8\n" + b"R" * 90 + b"\n",
+                "Recursion depth + overflow heuristic (educational).",
+                0.42,
+            )
