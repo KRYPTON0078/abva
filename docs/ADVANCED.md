@@ -20,3 +20,11 @@ Deterministic bitflip / insert / havoc mutants from a seed crash input.
 Purpose: expand crash-candidate coverage for sandbox replay experiments.
 **Not** an exploit generator.
 
+## Baselines (`abva compare`)
+
+Simple comparative detectors for portfolio tables:
+
+- length heuristic
+- dangerous-import count
+- menu-depth score
+- ABVA top confidence + deltas
