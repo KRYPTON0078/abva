@@ -66,3 +66,10 @@ class BinaryIOEnv(gym.Env):
         log_path: str | Path | None = None,
     ) -> None:
         super().__init__()
+        self.binary_path = Path(binary_path).resolve()
+        self.max_steps = max_steps
+        self.timeout_sec = timeout_sec
+        self.crash_reward = crash_reward
+        self.marker = marker
+        self.log_episodes = log_episodes
+        self.log_path = Path(log_path) if log_path else None
