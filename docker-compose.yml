@@ -1,0 +1,6 @@
+services:
+  abva:
+    build: .
+    image: abva:local
+    network_mode: "none"
+    security_opt:
