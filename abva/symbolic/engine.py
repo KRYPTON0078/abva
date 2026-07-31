@@ -202,3 +202,10 @@ def explore_for_crashes(
         scored_rows.append((score, finding))
 
     scored_rows.sort(key=lambda t: t[0], reverse=True)
+    findings = [f for _, f in scored_rows]
+
+    if not findings:
+        logger.info("No angr candidates; applying educational length heuristic")
+        findings.extend(_heuristic_overflow_candidates(binary_path))
+
+    return findings
