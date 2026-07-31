@@ -43,3 +43,9 @@ Podman: `-f docker-compose.yml -f compose.podman.yml`.
 
 ## Dev container
 
+Open the repo in Cursor/VS Code with [`.devcontainer/devcontainer.json`](../.devcontainer/devcontainer.json).
+
+## Security
+
+Sandbox: `network_mode: none`, dropped caps, read-only root, non-root user.
+See [SECURITY.md](SECURITY.md).
