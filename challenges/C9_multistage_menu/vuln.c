@@ -30,3 +30,10 @@ void vulnerable(void) {
     puts("VULN overflow zone:");
     gets(buf);
     printf("data=%s\n", buf);
+}
+
+int main(void) {
+    char line[16];
+    setvbuf(stdout, NULL, _IONBF, 0);
+    while (1) {
+        puts("=== Multi Menu ===");
