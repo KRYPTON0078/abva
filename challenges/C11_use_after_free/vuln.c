@@ -31,3 +31,10 @@ int main(void) {
             puts("VULN UAF path");
             if (p) {
                 printf("data=%s\n", p); /* use-after-free toy */
+            }
+        } else if (line[0] == '4') {
+            break;
+        }
+    }
+    return 0;
+}
