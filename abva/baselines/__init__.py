@@ -34,3 +34,10 @@ def menu_depth_score(challenge: str, findings: list[VulnFinding]) -> float:
     if any(f.source == "rl" for f in findings):
         depth = min(1.0, depth + 0.2)
     return round(depth, 3)
+
+
+def compare_baselines(
+    challenge: str,
+    triage: TriageResult,
+    findings: list[VulnFinding],
+) -> dict[str, Any]:
