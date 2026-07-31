@@ -18,3 +18,10 @@ logger = logging.getLogger(__name__)
 
 def _classify_sink(state) -> SinkType:
     """Heuristic sink classification from an angr crash / unconstrained state."""
+    try:
+        if getattr(state, "regs", None) is not None:
+            ip = state.regs.ip if hasattr(state.regs, "ip") else state.regs.rip
+            if state.solver.symbolic(ip):
+                return SinkType.IP_OVERWRITE
+    except Exception:  # noqa: BLE001
+        pass
