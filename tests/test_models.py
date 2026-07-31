@@ -20,3 +20,10 @@ def test_vuln_finding_roundtrip():
 
 
 def test_protections_defaults():
+    p = Protections()
+    assert p.relro == "none"
+    assert p.nx is False
+
+
+def test_sink_helpers():
+    assert "overwrite" in label_for(SinkType.IP_OVERWRITE).lower()
