@@ -27,3 +27,10 @@ def test_protections_defaults():
 
 def test_sink_helpers():
     assert "overwrite" in label_for(SinkType.IP_OVERWRITE).lower()
+    assert parse_sink("heap_overflow") == SinkType.HEAP_OVERFLOW
+    assert parse_sink("nope") == SinkType.UNKNOWN
+    assert severity_for(SinkType.IP_OVERWRITE, 0.9) in (
+        Severity.HIGH,
+        Severity.CRITICAL,
+        Severity.MEDIUM,
+    )
