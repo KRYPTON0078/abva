@@ -38,3 +38,10 @@ def _is_wsl() -> bool:
         text = Path_read("/proc/version").lower()
     except OSError:
         return "WSL_DISTRO_NAME" in os.environ
+    return "microsoft" in text or "wsl" in text
+
+
+def Path_read(path: str) -> str:
+    from pathlib import Path
+
+    return Path(path).read_text(encoding="utf-8", errors="ignore")
