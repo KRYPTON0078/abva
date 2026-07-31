@@ -169,3 +169,10 @@ def main() -> int:
         print("[demo] stdout:", p.stdout[:500])
     if p.stderr:
         print("[demo] stderr:", p.stderr[:500])
+    print("[demo] This script intentionally does NOT build exploits.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+''',
