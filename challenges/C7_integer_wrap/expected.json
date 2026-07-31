@@ -1,0 +1,7 @@
+{
+  "name": "C7_integer_wrap",
+  "sink_types": ["integer_wrap", "crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Integer wrap confusion plus unbounded gets."
+}
