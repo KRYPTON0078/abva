@@ -70,3 +70,10 @@ PRESETS: dict[str, ExplorePreset] = {
     "c17_type_confusion": ExplorePreset(
         "c17", max_steps=40_000, stdin_size=96, notes="type confusion"
     ),
+    "c18_signedness": ExplorePreset(
+        "c18", max_steps=40_000, stdin_size=128, notes="signedness"
+    ),
+    "c19_recursion": ExplorePreset(
+        "c19", max_steps=50_000, stdin_size=160, notes="recursion"
+    ),
+    "c20_overlap_buffers": ExplorePreset(
