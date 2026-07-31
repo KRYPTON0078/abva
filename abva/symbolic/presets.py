@@ -51,3 +51,9 @@ PRESETS: dict[str, ExplorePreset] = {
     ),
     "c11_use_after_free": ExplorePreset(
         "c11", max_steps=40_000, stdin_size=96, notes="uaf toy"
+    ),
+    "c12_double_free": ExplorePreset(
+        "c12", max_steps=40_000, stdin_size=64, notes="double free"
+    ),
+    "c13_nested_protocol": ExplorePreset(
+        "c13", max_steps=60_000, stdin_size=400, prefer_printable=False, notes="nested framing"
