@@ -59,3 +59,10 @@ class BinaryIOEnv(gym.Env):
         self,
         binary_path: str | Path,
         max_steps: int = 16,
+        timeout_sec: float = 1.0,
+        crash_reward: float = 10.0,
+        marker: bytes = b"VULN",
+        log_episodes: bool = False,
+        log_path: str | Path | None = None,
+    ) -> None:
+        super().__init__()
