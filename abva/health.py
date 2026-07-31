@@ -47,3 +47,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
     add("challenges", len(challenges) >= 20, f"count={len(challenges)}")
 
     info = detect_platform()
+    deploy_ok = info.recommended_runtime != "unavailable"
+    add("deploy_runtime", deploy_ok, info.recommended_runtime)
+
+    # Core ok ignores optional angr and optional container engines when native works
+    skip_prefixes = ("import:angr",)
+    optional_names = {"docker", "podman"}
+    if info.can_exec_elf_natively and info.has_gcc:
