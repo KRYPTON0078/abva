@@ -70,3 +70,9 @@ def load_config(path: str | Path | None = None) -> AbvaConfig:
         for key, value in section.items():
             if key in known:
                 setattr(cfg, key, value)
+        break
+    return harden_config(cfg)
+
+
+def config_as_dict(cfg: AbvaConfig) -> dict[str, Any]:
+    return asdict(cfg)
