@@ -38,3 +38,9 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
             elf = ELFFile(f)
             for section in elf.iter_sections():
                 if not isinstance(section, SymbolTableSection):
+                    continue
+                for sym in section.iter_symbols():
+                    if sym["st_info"]["type"] != "STT_FUNC":
+                        continue
+                    name = sym.name or ""
+                    if not name or name.startswith("$"):
