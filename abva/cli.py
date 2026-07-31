@@ -262,3 +262,10 @@ def runtime_cmd() -> None:
     console.print_json(data={"platform": deploy_matrix(info), "hint": info.invoke_hint})
 
 
+@app.command("manifest")
+def manifest_cmd(
+    challenges: Path = typer.Option(Path("challenges"), "--challenges"),
+    output: Path = typer.Option(Path("challenges/MANIFEST.sha256.json"), "--output", "-o"),
+) -> None:
+    """Write SHA-256 integrity manifest for challenge sources/binaries."""
+    from abva.security.integrity import write_manifest
