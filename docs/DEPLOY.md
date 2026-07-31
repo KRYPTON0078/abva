@@ -17,3 +17,10 @@ ABVA analyzes **Linux ELF** challenges. Deploy paths differ by host OS.
 
 ```bash
 # Detect recommended runtime
+abva runtime
+abva doctor --deploy
+
+# Docker
+./scripts/run_docker.sh analyze challenges/C1_stack_overflow
+# Windows PowerShell
+.\scripts\run_docker.ps1 analyze challenges/C1_stack_overflow
