@@ -17,3 +17,9 @@ Timeouts, stdin size, corpus mutations, and batch workers are clamped
 (`abva/security/limits.py`).
 
 ## Integrity
+
+```bash
+abva manifest
+abva verify-manifest
+```
+
