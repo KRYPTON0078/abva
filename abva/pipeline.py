@@ -154,3 +154,9 @@ def analyze_challenge(
         repro = reproduce_crash(
             binary,
             payload,
+            timeout_sec=cfg.repro_timeout_sec,
+            retries=cfg.repro_retries,
+        )
+        result.repro_ok = repro.ok and repro.crashed
+        result.repro_signal = repro.signal_num
+        result.repro_exit_code = repro.exit_code
