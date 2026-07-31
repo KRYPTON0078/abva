@@ -71,3 +71,10 @@ def test_cfg_symbol_summary_on_missing(tmp_path: Path):
 
 
 def test_heuristics_c11_c15():
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C11_use_after_free/vuln"))[0].sink_type
+        == SinkType.USE_AFTER_FREE
+    )
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C12_double_free/vuln"))[0].sink_type
+        == SinkType.DOUBLE_FREE
