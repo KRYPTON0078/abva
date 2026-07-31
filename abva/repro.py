@@ -142,3 +142,10 @@ def write_demo_crash_script(output_dir: Path, binary_rel: str, crash_path: str) 
     """Emit a safe demo script that only feeds crash input and prints status."""
     output_dir.mkdir(parents=True, exist_ok=True)
     script = output_dir / "demo_crash.py"
+    script.write_text(
+        f'''#!/usr/bin/env python3
+"""Safe educational crash demo — feeds crash input only. No ROP/shellcode."""
+from __future__ import annotations
+
+import subprocess
+import sys
