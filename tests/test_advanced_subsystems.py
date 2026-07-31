@@ -44,3 +44,10 @@ def test_corpus_mutators(tmp_path: Path):
     assert len(mutants) >= 1
     out = write_corpus(mutants, tmp_path / "corpus")
     assert (out / "manifest.txt").exists()
+
+
+def test_baselines_and_taint():
+    triage = TriageResult(path="x", dangerous_imports=["gets", "printf"])
+    findings = [
+        VulnFinding(
+            sink_type=SinkType.IP_OVERWRITE,
