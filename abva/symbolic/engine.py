@@ -379,3 +379,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         payloads.append(
             (
                 SinkType.INTEGER_WRAP,
+                b"-1\n" + b"S" * 80 + b"\n",
+                "Signedness negative-count path heuristic (educational).",
+                0.43,
+            )
+        )
+    elif "recursion" in name:
+        payloads.append(
