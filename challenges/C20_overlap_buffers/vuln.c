@@ -24,3 +24,10 @@ int main(void) {
         } else if (line[0] == '2') {
             puts("VULN data B:");
             gets(g2); /* may smash adjacent g1 */
+            printf("g1=%s\n", g1);
+        } else if (line[0] == '3') {
+            break;
+        }
+    }
+    return 0;
+}
