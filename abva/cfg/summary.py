@@ -18,3 +18,9 @@ def summarize_cfg(binary_path: str | Path) -> dict[str, Any]:
     summary: dict[str, Any] = {
         "binary": str(path),
         "engine": "symbols",
+        "functions": [],
+        "node_count": 0,
+        "edge_count": 0,
+        "notes": [],
+    }
+    summary.update(_symbol_summary(path))
