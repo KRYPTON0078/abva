@@ -54,3 +54,10 @@ def mutate_seed(seed_input: bytes, n: int = 32, salt: str = "abva") -> list[byte
 def write_corpus(entries: list[bytes], output_dir: str | Path) -> Path:
     root = Path(output_dir)
     root.mkdir(parents=True, exist_ok=True)
+    for i, blob in enumerate(entries):
+        (root / f"mut_{i:04d}.bin").write_bytes(blob)
+    (root / "manifest.txt").write_text(
+        "\n".join(f"mut_{i:04d}.bin\t{len(b)}" for i, b in enumerate(entries)),
+        encoding="utf-8",
+    )
+    return root
