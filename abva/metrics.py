@@ -33,3 +33,10 @@ class RunMetrics:
             "triage_ms": round(self.triage_ms, 2),
             "symbolic_ms": round(self.symbolic_ms, 2),
             "rl_ms": round(self.rl_ms, 2),
+            "repro_ms": round(self.repro_ms, 2),
+            "report_ms": round(self.report_ms, 2),
+            "total_ms": round(self.total_ms(), 2),
+            "findings": self.findings,
+            "repro_ok": self.repro_ok,
+            "errors": list(self.errors),
+        }
