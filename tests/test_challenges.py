@@ -32,3 +32,10 @@ NAMES = [
     "C20_overlap_buffers",
 ]
 
+
+def test_twenty_challenges_present():
+    for n in NAMES:
+        d = ROOT / n
+        assert (d / "vuln.c").is_file()
+        assert (d / "expected.json").is_file()
+        data = json.loads((d / "expected.json").read_text(encoding="utf-8"))
