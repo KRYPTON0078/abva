@@ -67,3 +67,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
                 "detected": hit,
                 "repro": analysis.repro_ok,
                 "baselines": analysis.baseline_scores,
+                "cfg_nodes": (analysis.cfg_summary or {}).get("node_count", 0),
+                "scorecard": {
+                    "detect": 1 if hit else 0,
+                    "repro": 1 if analysis.repro_ok else 0,
+                    "confidence": max((f.confidence for f in analysis.findings), default=0.0),
+                    "baseline_abva": (analysis.baseline_scores or {}).get(
+                        "abva_top_confidence", 0.0
