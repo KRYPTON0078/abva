@@ -1,0 +1,7 @@
+{
+  "name": "C12_double_free",
+  "sink_types": ["double_free", "crash"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Educational double-free path."
+}
