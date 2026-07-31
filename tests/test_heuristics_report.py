@@ -74,3 +74,10 @@ def test_write_reports(tmp_path: Path):
     )
     assert (out / "REPORT.md").exists()
     assert (out / "finding.json").exists()
+    assert (out / "repro.json").exists()
+    assert (out / "crash.bin").read_bytes() == b"A\n"
+    assert (out / "demo_crash.py").exists()
+    md = render_markdown(result, expected_sinks=["ip_overwrite"])
+    assert "Ethics" in md
+    assert "Mitigation" in md
+    assert "expected.json" in md.lower() or "Expected sinks" in md
