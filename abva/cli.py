@@ -269,3 +269,9 @@ def manifest_cmd(
 ) -> None:
     """Write SHA-256 integrity manifest for challenge sources/binaries."""
     from abva.security.integrity import write_manifest
+
+    path = write_manifest(challenges, output)
+    console.print(f"[green]Wrote manifest[/green] {path}")
+
+
+@app.command("verify-manifest")
