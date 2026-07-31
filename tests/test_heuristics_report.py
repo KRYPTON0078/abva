@@ -67,3 +67,10 @@ def test_write_reports(tmp_path: Path):
             )
         ],
         repro_ok=False,
+        repro_records=[{"ok": False}],
+    )
+    out = write_reports(
+        result, tmp_path / "C1_stack_overflow", expected_sinks=["ip_overwrite"]
+    )
+    assert (out / "REPORT.md").exists()
+    assert (out / "finding.json").exists()
