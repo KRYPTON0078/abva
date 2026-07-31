@@ -77,3 +77,10 @@ def _dangerous_imports(names: list[str]) -> list[str]:
     found = sorted({n for n in names if n in DANGEROUS_FUNCS})
     return found
 
+
+def triage_elf(path: str | Path) -> TriageResult:
+    """Inspect an ELF and return protection / metadata triage."""
+    path = Path(path).resolve()
+    notes: list[str] = []
+
+    if not path.is_file():
