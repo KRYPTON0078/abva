@@ -121,3 +121,10 @@ def _once(
         return ReproResult(
             ok=False,
             crashed=False,
+            exit_code=None,
+            signal_num=None,
+            signal_name=None,
+            stdout="",
+            stderr=f"OSError: {exc} (run inside Docker sandbox on Linux)",
+            duration_sec=duration,
+            attempt=attempt,
