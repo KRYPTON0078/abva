@@ -142,3 +142,10 @@ def _html_summary(summary: dict) -> str:
 <h1>ABVA evaluation</h1>
 <p>detect_rate={summary.get('detect_rate')} repro_rate={summary.get('repro_rate')}
 sink_hit_rate={summary.get('sink_hit_rate')} pass={summary.get('pass_threshold')}</p>
+<table border="1" cellpadding="6">
+<tr><th>Challenge</th><th>Detected</th><th>Repro</th><th>Sinks</th></tr>
+{body}
+</table>
+<p>Educational only — no weaponized exploits.</p>
+</body></html>
+"""
