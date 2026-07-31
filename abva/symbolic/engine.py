@@ -222,3 +222,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 SinkType.IP_OVERWRITE,
                 b"A" * 72 + b"\x42\x42\x42\x42\x42\x42\x42\x42",
                 "Classic stack buffer overflow length heuristic (educational).",
+                0.45,
+            )
+        )
+    elif "menu_overflow" in name and "multistage" not in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
