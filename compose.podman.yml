@@ -1,0 +1,6 @@
+# Podman / rootless-friendly overrides.
+# Usage: podman compose -f docker-compose.yml -f compose.podman.yml run --rm abva --help
+
+services:
+  abva:
+    # Prefer userns for rootless; ignore if unsupported
