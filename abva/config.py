@@ -18,3 +18,9 @@ from abva.security.limits import (
 
 
 @dataclass
+class AbvaConfig:
+    output_root: str = "out"
+    models_dir: str = "models"
+    max_steps: int = 50_000
+    symbolic_timeout_sec: int = 120
+    stdin_size: int = 256
