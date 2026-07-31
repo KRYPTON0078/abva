@@ -12,3 +12,10 @@ from pathlib import Path
 
 
 @dataclass
+class ReproResult:
+    ok: bool
+    crashed: bool
+    exit_code: int | None
+    signal_num: int | None
+    signal_name: str | None
+    stdout: str
