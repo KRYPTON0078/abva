@@ -32,3 +32,10 @@ def test_sandbox_blocks_escape(tmp_path: Path):
 def test_audit_log(tmp_path: Path):
     log = AuditLog(tmp_path / "a.jsonl")
     log.emit("test_event", ok=True)
+    lines = (tmp_path / "a.jsonl").read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1
+    assert json.loads(lines[0])["event"] == "test_event"
+
+
+def test_limits_clamp():
+    assert clamp_timeout(999) <= 10.0
