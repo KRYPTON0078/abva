@@ -12,3 +12,10 @@ from abva.report.templates import (
     ethics_banner,
     expected_compare,
     finding_block,
+    mitigation_matrix,
+    taint_section,
+)
+from abva.repro import write_demo_crash_script, write_repro_json
+
+
+def render_markdown(
