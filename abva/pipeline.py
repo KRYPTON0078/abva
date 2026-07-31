@@ -32,3 +32,10 @@ def resolve_challenge(
     challenge_path: str | Path, enforce_sandbox: bool = True
 ) -> tuple[str, Path]:
     """Return (challenge_name, binary_path) for a challenge dir or ELF path."""
+    path = Path(challenge_path).resolve()
+    if enforce_sandbox:
+        assert_challenge_path(path)
+    if path.is_dir():
+        binary = path / "vuln"
+        name = path.name
+    else:
