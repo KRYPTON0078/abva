@@ -17,3 +17,9 @@ void safe_echo(void) {
 void vulnerable(void) {
     char buf[32];
     puts("VULN path — enter overflow data:");
+    gets(buf); /* intentional */
+    printf("Got: %s\n", buf);
+}
+
+void show_menu(void) {
+    puts("=== Menu ===");
