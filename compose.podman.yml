@@ -4,3 +4,9 @@
 services:
   abva:
     # Prefer userns for rootless; ignore if unsupported
+    userns_mode: keep-id
+    security_opt:
+      - no-new-privileges:true
+    # network_mode none still applies from base compose
+    environment:
+      ABVA_CONTAINER_ENGINE: podman
