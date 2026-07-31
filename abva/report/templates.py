@@ -31,3 +31,10 @@ def mitigation_matrix(p: Protections) -> str:
     for name, present, why in rows:
         lines.append(f"| {name} | {present} | {why} |")
     return "\n".join(lines)
+
+
+def finding_block(f: VulnFinding, idx: int) -> str:
+    offsets = ", ".join(str(o) for o in f.controlled_offsets[:24]) or "(none listed)"
+    return f"""### Finding {idx}: `{f.sink_type.value}` — {label_for(f.sink_type)}
+
+- **Severity:** {f.severity.value}
