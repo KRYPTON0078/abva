@@ -106,3 +106,10 @@ def analyze_challenge(
         return result
 
     t0 = time.monotonic()
+    engine = SymbolicEngine(
+        binary,
+        max_steps=cfg.max_steps,
+        timeout_sec=cfg.symbolic_timeout_sec,
+        stdin_size=cfg.stdin_size,
+    )
+    findings = engine.explore()
