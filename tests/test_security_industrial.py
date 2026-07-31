@@ -39,3 +39,10 @@ def test_audit_log(tmp_path: Path):
 
 def test_limits_clamp():
     assert clamp_timeout(999) <= 10.0
+    assert clamp_mutations(9999) <= 256
+
+
+def test_schema_finding():
+    validate_finding_dict(
+        {
+            "sink_type": "crash",
