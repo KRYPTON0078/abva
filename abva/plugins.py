@@ -34,3 +34,10 @@ def run_hook(hook: str, *args: Any, **kwargs: Any) -> list[Any]:
     for fn in _HOOKS.get(hook, []):
         try:
             results.append(fn(*args, **kwargs))
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("plugin hook %s failed: %s", hook, exc)
+    return results
+
+
+def list_hooks() -> dict[str, int]:
+    return {k: len(v) for k, v in _HOOKS.items()}
