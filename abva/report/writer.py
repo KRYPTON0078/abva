@@ -95,3 +95,10 @@ baselines, and sandboxed crash replay.
 def write_reports(
     result: AnalysisResult,
     output_dir: str | Path,
+    expected_sinks: list[str] | None = None,
+) -> Path:
+    """Persist crash inputs, finding.json, REPORT.md, and demo_crash.py."""
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    primary = result.findings[0] if result.findings else None
