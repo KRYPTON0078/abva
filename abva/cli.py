@@ -39,3 +39,9 @@ def main(
 @app.command("version")
 def version_cmd() -> None:
     """Print ABVA version."""
+    console.print(f"abva {__version__}")
+
+
+@app.command("triage")
+def triage_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
