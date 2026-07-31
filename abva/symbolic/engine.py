@@ -25,3 +25,10 @@ def _classify_sink(state) -> SinkType:
                 return SinkType.IP_OVERWRITE
     except Exception:  # noqa: BLE001
         pass
+    return SinkType.CRASH
+
+
+def _stdin_bytes(state, max_len: int = 512) -> bytes | None:
+    """Concretize stdin content from the state if available."""
+    try:
+        stdin = state.posix.stdin
