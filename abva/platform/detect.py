@@ -59,3 +59,9 @@ def detect_platform() -> PlatformInfo:
     has_make = shutil.which("make") is not None
     # Challenge ELFs are Linux x86_64 — only true native on Linux (incl WSL)
     can_exec_elf = is_linux or is_wsl
+
+    if is_windows and not is_wsl:
+        if has_docker:
+            runtime: RuntimeKind = "docker"
+            hint = "docker compose run --rm abva analyze challenges/C1_stack_overflow"
+        elif has_podman:
