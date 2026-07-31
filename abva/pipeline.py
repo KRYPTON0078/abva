@@ -235,3 +235,10 @@ def batch_analyze(
             res = fut.result()
             by_name[res.challenge] = res
     return [by_name[d.name] for d in dirs if d.name in by_name]
+
+
+def _rl_assist(binary: Path, name: str, timesteps: int) -> list[VulnFinding]:
+    try:
+        from abva.rl.train import rollout_policy, train_menu_agent
+
+        model_path = train_menu_agent(binary, total_timesteps=timesteps)
