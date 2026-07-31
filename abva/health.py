@@ -54,3 +54,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
     skip_prefixes = ("import:angr",)
     optional_names = {"docker", "podman"}
     if info.can_exec_elf_natively and info.has_gcc:
+        optional_names |= {"docker", "podman"}
+    ok = all(
+        c["ok"]
+        for c in checks
+        if not c["name"].startswith(skip_prefixes) and c["name"] not in optional_names
+    )
+
