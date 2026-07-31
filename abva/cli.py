@@ -181,3 +181,9 @@ def eval_cmd(
             row.get("challenge", ""),
             str(row.get("detected")),
             str(row.get("repro")),
+            ",".join(row.get("got_sinks", [])),
+        )
+    console.print(table)
+    console.print(
+        f"detect_rate={summary.get('detect_rate')} "
+        f"repro_rate={summary.get('repro_rate')} "
