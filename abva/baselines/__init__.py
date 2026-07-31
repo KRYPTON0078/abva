@@ -41,3 +41,10 @@ def compare_baselines(
     triage: TriageResult,
     findings: list[VulnFinding],
 ) -> dict[str, Any]:
+    scores = {
+        "length_heuristic": length_heuristic_score(findings),
+        "dangerous_imports": dangerous_import_score(triage),
+        "menu_depth": menu_depth_score(challenge, findings),
+    }
+    abva = round(
+        max((f.confidence for f in findings), default=0.0),
