@@ -84,3 +84,9 @@ def triage_elf(path: str | Path) -> TriageResult:
     notes: list[str] = []
 
     if not path.is_file():
+        raise FileNotFoundError(f"Binary not found: {path}")
+
+    with path.open("rb") as f:
+        elf = ELFFile(f)
+        arch = elf.get_machine_arch()
+        bits = elf.elfclass
