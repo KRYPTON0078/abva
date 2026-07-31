@@ -84,3 +84,10 @@ def test_heuristics_c11_c15():
         == SinkType.PROTOCOL
     )
     assert (
+        _heuristic_overflow_candidates(Path("challenges/C14_canary_contrast/vuln"))[0].sink_type
+        == SinkType.CRASH
+    )
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C15_deep_fsm/vuln"))[0].sink_type
+        == SinkType.IP_OVERWRITE
+    )
