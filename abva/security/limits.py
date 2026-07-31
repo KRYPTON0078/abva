@@ -30,3 +30,9 @@ def clamp_stdin(size: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
     return max(8, min(int(size), limits.max_stdin_size))
 
 
+def clamp_mutations(n: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
+    return max(1, min(int(n), limits.max_corpus_mutations))
+
+
+def clamp_workers(n: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
+    return max(1, min(int(n), limits.max_batch_workers))
