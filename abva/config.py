@@ -30,3 +30,10 @@ class AbvaConfig:
     corpus_mutations: int = 32
     batch_workers: int = 2
     enable_cfg: bool = True
+    enable_taint: bool = True
+    enable_baselines: bool = True
+    enable_corpus: bool = False
+    enforce_sandbox: bool = True
+    audit_log: str = "out/audit/abva_audit.jsonl"
+    require_challenge_tree: bool = True
+
