@@ -50,3 +50,9 @@ def harden_config(cfg: AbvaConfig) -> AbvaConfig:
     cfg.corpus_mutations = clamp_mutations(cfg.corpus_mutations)
     cfg.batch_workers = clamp_workers(cfg.batch_workers)
     cfg.max_steps = max(100, min(cfg.max_steps, 200_000))
+    cfg.repro_retries = max(1, min(cfg.repro_retries, 5))
+    return cfg
+
+
+def load_config(path: str | Path | None = None) -> AbvaConfig:
+    """Load config from abva.toml if present; otherwise defaults. Always hardened."""
