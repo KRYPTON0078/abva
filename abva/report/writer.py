@@ -46,3 +46,10 @@ def render_markdown(
 | RELRO | {p.relro} |
 | Symbols | {result.triage.has_symbols} |
 | Dangerous imports | {dangerous} |
+| Key sections | {sections} |
+| Corpus mutants | {result.corpus_size} |
+
+### Notes
+
+{chr(10).join(f"- {n}" for n in result.triage.notes) or "- (none)"}
+
