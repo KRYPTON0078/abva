@@ -55,3 +55,10 @@ def compare_baselines(
     scores["winner"] = max(scores, key=lambda k: scores[k] if k != "winner" else -1)
     return scores
 
+
+def compare_from_binary(binary_path: str | Path, findings: list[VulnFinding]) -> dict[str, Any]:
+    from abva.triage import triage_elf
+
+    path = Path(binary_path)
+    triage = triage_elf(path)
+    return compare_baselines(path.parent.name, triage, findings)
