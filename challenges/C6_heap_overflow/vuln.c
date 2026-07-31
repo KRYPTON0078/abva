@@ -17,3 +17,9 @@ int main(void) {
     if (!fgets(line, sizeof(line), stdin)) return 0;
     if (line[0] != '1') return 0;
 
+    a = malloc(32);
+    b = malloc(32);
+    if (!a || !b) return 1;
+    memset(a, 'A', 32);
+    memset(b, 'B', 32);
+    puts("VULN heap path — enter data:");
