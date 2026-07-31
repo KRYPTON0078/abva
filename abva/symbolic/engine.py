@@ -420,3 +420,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 b"A" * 128 + b"\n",
                 "Generic oversized input heuristic (educational).",
                 0.35,
+            )
+        )
+
+    findings: list[VulnFinding] = []
+    for sink, payload, desc, conf in payloads:
+        findings.append(
