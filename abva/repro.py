@@ -32,3 +32,10 @@ def _signal_name(sig: int | None) -> str | None:
     if sig is None:
         return None
     try:
+        return signal.Signals(sig).name
+    except (ValueError, AttributeError):
+        return f"SIG_{sig}"
+
+
+def reproduce_crash(
+    binary: str | Path,
