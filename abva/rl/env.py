@@ -189,3 +189,10 @@ class BinaryIOEnv(gym.Env):
                 reward += self.crash_reward
                 info["crashed"] = True
             elif rc != 0:
+                reward += 0.5
+                info["nonzero_exit"] = rc
+
+        if self._step_count >= self.max_steps:
+            truncated = True
+
+        if terminated or truncated:
