@@ -50,3 +50,10 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
         CurriculumStage("any", (b"VULN",), 1.0),
     ]
 
+
+def reward_for_transcript(binary_path: str | Path, transcript: bytes) -> float:
+    total = 0.0
+    for stage in stages_for(binary_path):
+        if any(m in transcript for m in stage.markers):
+            total += stage.reward
+    return total
