@@ -106,3 +106,10 @@ def batch_cmd(
     challenges: Path = typer.Option(Path("challenges"), "--challenges"),
     output: Path = typer.Option(Path("out"), "--output", "-o"),
     use_rl: bool = typer.Option(False, "--rl"),
+    skip_repro: bool = typer.Option(False, "--skip-repro"),
+    triage_only: bool = typer.Option(False, "--triage-only"),
+) -> None:
+    """Analyze all challenges under a root directory."""
+    from abva.pipeline import batch_analyze
+
+    results = batch_analyze(
