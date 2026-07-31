@@ -29,3 +29,10 @@ void show_menu(void) {
     printf("Choice: ");
 }
 
+int main(void) {
+    char line[16];
+    setvbuf(stdout, NULL, _IONBF, 0);
+    while (1) {
+        show_menu();
+        if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '1') safe_echo();
