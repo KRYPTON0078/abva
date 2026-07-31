@@ -31,3 +31,9 @@ PRESETS: dict[str, ExplorePreset] = {
     "c4_format_string": ExplorePreset(
         "c4", max_steps=30_000, stdin_size=64, notes="format string"
     ),
+    "c5_guarded_path": ExplorePreset(
+        "c5", max_steps=80_000, stdin_size=200, notes="token gate"
+    ),
+    "c6_heap_overflow": ExplorePreset(
+        "c6", max_steps=50_000, stdin_size=256, notes="heap-adjacent"
+    ),
