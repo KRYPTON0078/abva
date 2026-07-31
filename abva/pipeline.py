@@ -248,3 +248,10 @@ def _rl_assist(binary: Path, name: str, timesteps: int) -> list[VulnFinding]:
         return [
             VulnFinding(
                 sink_type=SinkType.CRASH,
+                description=(
+                    "RL policy produced an interaction transcript intended to "
+                    "reach a vulnerable menu/state path (educational)."
+                ),
+                crash_input_hex=transcript.hex(),
+                constraints_summary=f"rl_timesteps={timesteps}",
+                confidence=0.35,
