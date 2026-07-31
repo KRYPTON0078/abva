@@ -66,3 +66,10 @@ def _score_candidate(payload: bytes, sink: SinkType) -> float:
 
 
 def _constraint_summary(preset: ExplorePreset, stash_n: int, scored: float) -> str:
+    return (
+        f"preset={preset.name}; stdin_size<={preset.stdin_size}; "
+        f"max_steps={preset.max_steps}; stash_candidates={stash_n}; score={scored:.2f}"
+    )
+
+
+class SymbolicEngine:
