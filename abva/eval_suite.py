@@ -12,3 +12,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
     challenges_root = Path(challenges_root)
     output_root = Path(output_root)
     eval_dir = output_root / "eval"
+    eval_dir.mkdir(parents=True, exist_ok=True)
+
+    results = []
+    detected = 0
+    repro_ok = 0
+    sink_hits = 0
+    sink_expected = 0
