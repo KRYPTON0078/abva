@@ -17,3 +17,9 @@ void vulnerable(void) {
     /* writes 65 bytes into 64-byte buffer (off-by-one) */
     if (fgets(f.buf, 65, stdin)) {
         /* force last byte if longer line handled by fgets size */
+    }
+    /* also demonstrate strcpy off-by-one style via manual copy */
+    {
+        char src[80];
+        size_t i;
+        memset(src, 'O', sizeof(src));
