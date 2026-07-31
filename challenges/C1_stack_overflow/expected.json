@@ -1,0 +1,7 @@
+{
+  "name": "C1_stack_overflow",
+  "sink_types": ["ip_overwrite", "crash"],
+  "accept_any_finding": false,
+  "repro_optional": true,
+  "notes": "Classic gets overflow; educational crash reproduction only."
+}
