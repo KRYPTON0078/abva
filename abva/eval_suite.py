@@ -115,3 +115,10 @@ def _md_scorecard(summary: dict) -> str:
     ]
     for r in summary.get("results", []):
         sc = r.get("scorecard") or {}
+        lines.append(
+            f"| {r.get('challenge','')} | {sc.get('detect')} | {sc.get('repro')} | "
+            f"{sc.get('confidence', 0):.2f} | {r.get('cfg_nodes', 0)} |"
+        )
+    lines.append("")
+    lines.append("_Educational only — no weaponized exploits._")
+    return "\n".join(lines) + "\n"
