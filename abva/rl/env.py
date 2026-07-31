@@ -134,3 +134,10 @@ class BinaryIOEnv(gym.Env):
                 stderr=subprocess.STDOUT,
                 cwd=str(self.binary_path.parent),
             )
+        except OSError as exc:
+            return self._obs(), {"error": str(exc)}
+
+        return self._obs(), {}
+
+    def step(self, action: int) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
+        self._step_count += 1
