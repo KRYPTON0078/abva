@@ -36,3 +36,9 @@ int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
     puts("1) attempt write");
     puts("2) quit");
+    printf("Choice: ");
+    if (!fgets(line, sizeof(line), stdin)) return 0;
+    if (line[0] == '1') do_write();
+    printf("toy_slot=%llu\n", (unsigned long long)toy_slot);
+    return 0;
+}
