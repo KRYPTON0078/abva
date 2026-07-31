@@ -133,3 +133,10 @@ def train_rl_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
     timesteps: int = typer.Option(5000, "--timesteps", "-t"),
     model_dir: Path = typer.Option(Path("models"), "--model-dir"),
+) -> None:
+    """Train a PPO agent to navigate menu/state challenge I/O."""
+    from abva.pipeline import resolve_challenge
+    from abva.rl.train import train_menu_agent
+
+    _, binary = resolve_challenge(challenge)
+    path = train_menu_agent(binary, total_timesteps=timesteps, model_dir=model_dir)
