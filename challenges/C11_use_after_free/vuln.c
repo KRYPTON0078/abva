@@ -25,3 +25,9 @@ int main(void) {
             }
         } else if (line[0] == '2') {
             free(p);
+            puts("FREE ok");
+            /* dangling on purpose */
+        } else if (line[0] == '3') {
+            puts("VULN UAF path");
+            if (p) {
+                printf("data=%s\n", p); /* use-after-free toy */
