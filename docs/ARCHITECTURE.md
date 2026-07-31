@@ -18,3 +18,9 @@
 | RL | `abva/rl/` | Gymnasium env, curriculum, PPO |
 | Repro | `abva/repro.py` | stdin replay with retries |
 | Report | `abva/report/` | Markdown/JSON educational artifacts |
+| Pipeline | `abva/pipeline.py` | Orchestration |
+| Eval | `abva/eval_suite.py` | expected.json scoring + scorecard |
+| CLI | `abva/cli.py` | Typer entrypoint |
+
+## Data flow
+
