@@ -27,3 +27,10 @@ def register(hook: str, fn: HookFn) -> None:
 def clear_hooks() -> None:
     for key in _HOOKS:
         _HOOKS[key].clear()
+
+
+def run_hook(hook: str, *args: Any, **kwargs: Any) -> list[Any]:
+    results: list[Any] = []
+    for fn in _HOOKS.get(hook, []):
+        try:
+            results.append(fn(*args, **kwargs))
