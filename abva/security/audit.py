@@ -12,3 +12,11 @@ from typing import Any
 _lock = threading.Lock()
 
 
+class AuditLog:
+    def __init__(self, path: str | Path = "out/audit/abva_audit.jsonl") -> None:
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.run_id = str(uuid.uuid4())
+
+    def emit(self, event: str, **fields: Any) -> None:
+        record = {
