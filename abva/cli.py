@@ -120,3 +120,10 @@ def batch_cmd(
         triage_only=triage_only,
     )
     table = Table(title="ABVA batch")
+    table.add_column("Challenge")
+    table.add_column("Findings")
+    table.add_column("Repro")
+    for r in results:
+        table.add_row(r.challenge, str(len(r.findings)), str(r.repro_ok))
+    console.print(table)
+
