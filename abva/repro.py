@@ -162,3 +162,10 @@ def main() -> int:
     try:
         p = subprocess.run([str(BINARY)], input=data, capture_output=True, timeout=5)
     except OSError as e:
+        print(f"[demo] cannot exec (use Docker): {{e}}")
+        return 2
+    print(f"[demo] returncode={{p.returncode}}")
+    if p.stdout:
+        print("[demo] stdout:", p.stdout[:500])
+    if p.stderr:
+        print("[demo] stderr:", p.stderr[:500])
