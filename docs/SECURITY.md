@@ -30,3 +30,9 @@ Findings / analysis dicts validated before report write.
 ## Doctor
 
 ```bash
+abva doctor
+```
+
+## Non-goals
+
+Still no ROP/shellcode/weaponized exploit generation.
