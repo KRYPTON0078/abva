@@ -78,3 +78,9 @@ def test_heuristics_c11_c15():
     assert (
         _heuristic_overflow_candidates(Path("challenges/C12_double_free/vuln"))[0].sink_type
         == SinkType.DOUBLE_FREE
+    )
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C13_nested_protocol/vuln"))[0].sink_type
+        == SinkType.PROTOCOL
+    )
+    assert (
