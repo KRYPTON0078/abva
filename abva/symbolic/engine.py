@@ -304,3 +304,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
             (
                 SinkType.PROTOCOL,
                 header + body,
+                "Length-prefixed protocol overflow heuristic (educational).",
+                0.42,
+            )
+        )
+    elif "nested_protocol" in name:
+        inner = b"N" * 100
+        inner_hdr = len(inner).to_bytes(2, "little")
