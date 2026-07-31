@@ -5,3 +5,10 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+void vulnerable(void) {
+    char buf[64];
+    puts("VULN canary contrast — enter data:");
+    gets(buf);
+    printf("hi %s\n", buf);
