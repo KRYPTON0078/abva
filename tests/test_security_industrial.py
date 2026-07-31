@@ -79,3 +79,10 @@ def test_doctor_runs():
     assert "checks" in report
     assert report["abva_version"]
 
+
+def test_heuristics_c16_c20():
+    assert (
+        _heuristic_overflow_candidates(Path("challenges/C16_uninit_stack/vuln"))[0].sink_type
+        == SinkType.IP_OVERWRITE
+    )
+    assert (
