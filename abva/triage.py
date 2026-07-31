@@ -117,3 +117,9 @@ def triage_elf(path: str | Path) -> TriageResult:
             pie=pie,
             canary=canary,
             relro=relro,
+        )
+
+        return TriageResult(
+            path=str(path),
+            arch=str(arch),
+            bits=int(bits),
