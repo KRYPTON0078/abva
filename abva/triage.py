@@ -123,3 +123,10 @@ def triage_elf(path: str | Path) -> TriageResult:
             path=str(path),
             arch=str(arch),
             bits=int(bits),
+            entry=int(entry),
+            protections=protections,
+            has_symbols=has_symbols,
+            dangerous_imports=dangerous,
+            sections=sections,
+            notes=notes,
+        )
