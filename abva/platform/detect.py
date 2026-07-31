@@ -5,3 +5,9 @@ from __future__ import annotations
 import os
 import platform
 import shutil
+import sys
+from dataclasses import asdict, dataclass
+from typing import Any, Literal
+
+RuntimeKind = Literal["docker", "podman", "native", "wsl2", "unavailable"]
+
