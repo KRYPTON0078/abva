@@ -13,3 +13,10 @@ Used in reports as educational structure context — not a decompiler.
 
 `abva/taint` attaches stdin → sink narratives for each finding. This is a
 **teaching annotation layer**, not a full dynamic information-flow tracker.
+
+## Corpus mutators (`abva corpus`)
+
+Deterministic bitflip / insert / havoc mutants from a seed crash input.
+Purpose: expand crash-candidate coverage for sandbox replay experiments.
+**Not** an exploit generator.
+
