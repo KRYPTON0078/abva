@@ -1,0 +1,7 @@
+{
+  "name": "C14_canary_contrast",
+  "sink_types": ["crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Built with -fstack-protector-all for contrast; overflow may abort."
+}
