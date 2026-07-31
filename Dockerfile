@@ -19,3 +19,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gdb \
     git \
     libffi-dev \
+    libssl-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY pyproject.toml README.md abva.toml ./
+COPY abva ./abva
