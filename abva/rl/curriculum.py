@@ -11,3 +11,10 @@ class CurriculumStage:
     name: str
     markers: tuple[bytes, ...]
     reward: float
+    vocab_extra: tuple[str, ...] = ()
+
+
+def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
+    name = Path(binary_path).resolve().parent.name.lower()
+    if "deep_fsm" in name:
+        return [
