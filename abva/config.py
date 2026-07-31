@@ -63,3 +63,10 @@ def load_config(path: str | Path | None = None) -> AbvaConfig:
     candidates.append(Path("abva.toml"))
     for p in candidates:
         if not p.is_file():
+            continue
+        data = tomllib.loads(p.read_text(encoding="utf-8"))
+        section = data.get("abva", data)
+        known = {f.name for f in fields(AbvaConfig)}
+        for key, value in section.items():
+            if key in known:
+                setattr(cfg, key, value)
