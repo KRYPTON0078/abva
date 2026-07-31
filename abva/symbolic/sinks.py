@@ -11,3 +11,10 @@ DANGEROUS_FUNCS = (
     "sprintf",
     "vsprintf",
     "scanf",
+    "printf",
+    "fprintf",
+    "read",
+    "memcpy",
+    "free",
+)
+
