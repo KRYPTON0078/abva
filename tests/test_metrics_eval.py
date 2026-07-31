@@ -13,3 +13,10 @@ def test_run_metrics_dict():
     d = m.as_dict()
     assert d["findings"] == 2
     assert d["repro_ok"] is True
+    assert "total_ms" in d
+
+
+def test_html_summary_contains_table():
+    html = _html_summary(
+        {
+            "detect_rate": 1.0,
