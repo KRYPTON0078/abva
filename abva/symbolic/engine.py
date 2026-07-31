@@ -188,3 +188,10 @@ def explore_for_crashes(
             sink_type=sink,
             description=(
                 f"{label_for(sink)}. Symbolic execution reached a crashing or "
+                "unconstrained state. Crash input concretized for educational "
+                "reproduction only."
+            ),
+            address=addr,
+            controlled_offsets=_controlled_offsets(payload)[:64],
+            crash_input_hex=payload.hex(),
+            constraints_summary=_constraint_summary(preset, len(candidate_stashes), score),
