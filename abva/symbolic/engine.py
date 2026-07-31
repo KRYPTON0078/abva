@@ -100,3 +100,10 @@ class SymbolicEngine:
             timeout_sec=self.timeout_sec,
             stdin_size=self.stdin_size,
             preset=self.preset,
+        )
+
+
+def explore_for_crashes(
+    binary_path: str | Path,
+    max_steps: int = 50_000,
+    timeout_sec: int = 120,
