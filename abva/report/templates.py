@@ -24,3 +24,10 @@ def mitigation_matrix(p: Protections) -> str:
     ]
     lines = [
         "## Mitigation matrix (defensive learning)",
+        "",
+        "| Mitigation | Present in binary | Why it matters |",
+        "| --- | --- | --- |",
+    ]
+    for name, present, why in rows:
+        lines.append(f"| {name} | {present} | {why} |")
+    return "\n".join(lines)
