@@ -195,3 +195,10 @@ def explore_for_crashes(
             controlled_offsets=_controlled_offsets(payload)[:64],
             crash_input_hex=payload.hex(),
             constraints_summary=_constraint_summary(preset, len(candidate_stashes), score),
+            confidence=score,
+            severity=severity_for(sink, score),
+            source="symbolic",
+        )
+        scored_rows.append((score, finding))
+
+    scored_rows.sort(key=lambda t: t[0], reverse=True)
