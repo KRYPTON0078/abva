@@ -55,3 +55,10 @@ def verify_manifest(
             continue
         if sha256_file(path) != digest:
             mismatches.append(rel)
+    ok = not mismatches and not missing
+    return {
+        "ok": ok,
+        "checked": len(expected.get("files", {})),
+        "mismatches": mismatches,
+        "missing": missing,
+    }
