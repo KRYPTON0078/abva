@@ -74,3 +74,9 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
                     "confidence": max((f.confidence for f in analysis.findings), default=0.0),
                     "baseline_abva": (analysis.baseline_scores or {}).get(
                         "abva_top_confidence", 0.0
+                    ),
+                },
+            }
+        )
+
+    total = len(dirs) or 1
