@@ -48,3 +48,10 @@ def validate_triage_dict(data: dict[str, Any]) -> dict[str, Any]:
         raise SchemaError(f"triage missing keys: {missing}")
     if not isinstance(data.get("protections"), dict):
         raise SchemaError("protections must be an object")
+    return data
+
+
+def validate_analysis_dict(data: dict[str, Any]) -> dict[str, Any]:
+    if "challenge" not in data or "triage" not in data or "findings" not in data:
+        raise SchemaError("analysis requires challenge, triage, findings")
+    validate_triage_dict(data["triage"])
