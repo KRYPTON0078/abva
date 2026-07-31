@@ -256,3 +256,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         payloads.append(
             (
                 SinkType.IP_OVERWRITE,
+                b"1\nOPEN\nSESAME\n2\n" + b"C" * 80 + b"\n",
+                "Guarded path unlock + overflow heuristic (educational).",
+                0.45,
+            )
+        )
+    elif "heap_overflow" in name:
+        payloads.append(
