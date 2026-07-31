@@ -66,3 +66,10 @@ def test_manifest_roundtrip(tmp_path: Path):
     assert result["ok"] is True
     assert build_manifest(tmp_path / "challenges")["count"] >= 2
 
+
+def test_harden_config():
+    cfg = load_config()
+    cfg.repro_timeout_sec = 999
+    cfg = harden_config(cfg)
+    assert cfg.repro_timeout_sec <= 10
+
