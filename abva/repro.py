@@ -128,3 +128,10 @@ def _once(
             stderr=f"OSError: {exc} (run inside Docker sandbox on Linux)",
             duration_sec=duration,
             attempt=attempt,
+            timed_out=False,
+        )
+
+
+def write_repro_json(path: Path, records: list[dict]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(records, indent=2), encoding="utf-8")
