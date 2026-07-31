@@ -12,3 +12,9 @@ doctor:
 	abva doctor --deploy || python -c "from abva.health import doctor; import json; print(json.dumps(doctor(), indent=2))"
 
 runtime:
+	abva runtime || python -c "from abva.platform import deploy_matrix; import json; print(json.dumps(deploy_matrix(), indent=2))"
+
+challenges:
+	$(MAKE) -C challenges all
+
+docker-build:
