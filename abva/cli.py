@@ -86,3 +86,10 @@ def analyze_cmd(
     table.add_column("Value")
     table.add_row("Findings", str(len(result.findings)))
     table.add_row(
+        "Top sink",
+        result.findings[0].sink_type.value if result.findings else "none",
+    )
+    table.add_row("Repro crashed", str(result.repro_ok))
+    table.add_row("CFG nodes", str((result.cfg_summary or {}).get("node_count", "")))
+    table.add_row("Corpus", str(result.corpus_size))
+    table.add_row("Output", result.output_dir or "")
