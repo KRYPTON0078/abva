@@ -215,3 +215,9 @@ def corpus_cmd(
     from abva.pipeline import analyze_challenge
 
     cfg = load_config()
+    cfg.corpus_mutations = mutations
+    result = analyze_challenge(
+        challenge, output_root=output, skip_repro=True, build_corpus=True, cfg=cfg
+    )
+    console.print(
+        f"[green]Corpus size[/green] {result.corpus_size} under {result.output_dir}/corpus"
