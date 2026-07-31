@@ -5,3 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1] / "challenges"
+
+EXPECTED = [f"C{i}_" for i in range(1, 21)]  # prefix check via full list below
+
+NAMES = [
+    "C1_stack_overflow",
+    "C2_menu_overflow",
