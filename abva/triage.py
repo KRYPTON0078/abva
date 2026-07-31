@@ -24,3 +24,10 @@ def _detect_relro(elf: ELFFile) -> str:
         for tag in dynamic.iter_tags():
             if tag.entry.d_tag in ("DT_BIND_NOW", "DT_FLAGS"):
                 if tag.entry.d_tag == "DT_BIND_NOW":
+                    bind_now = True
+                elif hasattr(tag, "entry") and getattr(tag.entry, "d_val", 0) & 0x8:
+                    bind_now = True
+    if has_relro and bind_now:
+        return "full"
+    if has_relro:
+        return "partial"
