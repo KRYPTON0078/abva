@@ -345,3 +345,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 SinkType.CRASH,
                 b"A" * 100 + b"\n",
                 "Canary-contrast overflow heuristic (may abort via canary).",
+                0.4,
+            )
+        )
+    elif "deep_fsm" in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
