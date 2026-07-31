@@ -168,3 +168,10 @@ def explore_for_crashes(
         payload = payload.rstrip(b"\x00")
         if len(payload) < 8:
             continue
+        key = payload.hex()
+        if key in seen:
+            continue
+        seen.add(key)
+
+        sink = _classify_sink(state_obj)
+        if sink == SinkType.CRASH and len(payload) >= 40:
