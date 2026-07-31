@@ -32,3 +32,9 @@ class PlatformInfo:
 
 
 def _is_wsl() -> bool:
+    if sys.platform != "linux":
+        return False
+    try:
+        text = Path_read("/proc/version").lower()
+    except OSError:
+        return "WSL_DISTRO_NAME" in os.environ
