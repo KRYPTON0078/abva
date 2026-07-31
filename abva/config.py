@@ -24,3 +24,9 @@ class AbvaConfig:
     max_steps: int = 50_000
     symbolic_timeout_sec: int = 120
     stdin_size: int = 256
+    repro_timeout_sec: float = 5.0
+    repro_retries: int = 2
+    rl_timesteps: int = 2_000
+    corpus_mutations: int = 32
+    batch_workers: int = 2
+    enable_cfg: bool = True
