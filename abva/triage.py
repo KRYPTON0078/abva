@@ -110,3 +110,10 @@ def triage_elf(path: str | Path) -> TriageResult:
             notes.append("Dangerous imports/symbols: " + ", ".join(dangerous))
         for sec in sections:
             if sec.name == ".text" and sec.size:
+                notes.append(f".text size={sec.size} @ {hex(sec.addr)}")
+
+        protections = Protections(
+            nx=nx,
+            pie=pie,
+            canary=canary,
+            relro=relro,
