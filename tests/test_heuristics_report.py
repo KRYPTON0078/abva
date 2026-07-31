@@ -40,3 +40,9 @@ def test_heuristic_c8_obo():
 
 def test_heuristic_c9_multi():
     findings = _heuristic_overflow_candidates(Path("challenges/C9_multistage_menu/vuln"))
+    assert findings[0].sink_type == SinkType.IP_OVERWRITE
+
+
+def test_heuristic_c10_proto():
+    findings = _heuristic_overflow_candidates(Path("challenges/C10_length_protocol/vuln"))
+    assert findings[0].sink_type == SinkType.PROTOCOL
