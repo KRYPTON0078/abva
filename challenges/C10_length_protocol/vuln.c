@@ -4,3 +4,10 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <unistd.h>
+
+int main(void) {
+    uint32_t len = 0;
+    char buf[64];
