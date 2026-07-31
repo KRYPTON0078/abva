@@ -154,3 +154,10 @@ def explore_for_crashes(
     candidate_stashes = []
     for name in ("unconstrained", "deadended", "errored"):
         if name in simgr.stashes and simgr.stashes[name]:
+            candidate_stashes.extend(simgr.stashes[name][:5])
+    for s in list(simgr.active)[:3]:
+        candidate_stashes.append(s)
+
+    seen: set[str] = set()
+    scored_rows: list[tuple[float, VulnFinding]] = []
+    for st in candidate_stashes:
