@@ -5,3 +5,10 @@ state. Rewards crash or marker strings — never builds exploit payloads.
 """
 
 from __future__ import annotations
+
+import json
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import gymnasium as gym
