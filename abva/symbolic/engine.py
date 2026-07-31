@@ -114,3 +114,9 @@ def explore_for_crashes(
     import angr
     import claripy
 
+    binary_path = Path(binary_path).resolve()
+    preset = preset or preset_for_binary(binary_path)
+    logger.info("Symbolic explore: %s (preset=%s)", binary_path, preset.name)
+
+    project = angr.Project(str(binary_path), auto_load_libs=False)
+    argv = [project.filename]
