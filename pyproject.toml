@@ -17,3 +17,9 @@ dependencies = [
   "rich>=13.7.0",
   "gymnasium>=0.29.0",
   "stable-baselines3>=2.3.0",
+  "numpy>=1.26.0",
+  "pyelftools>=0.31",
+  "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
