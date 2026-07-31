@@ -25,3 +25,10 @@ def allowed_roots(root: Path | None = None) -> list[Path]:
         (base / "out").resolve(),
         (base / "models").resolve(),
     ]
+
+
+def assert_under(path: Path, roots: list[Path] | None = None) -> Path:
+    """Resolve path and ensure it is under one of the allowed roots."""
+    resolved = path.resolve()
+    roots = roots or allowed_roots()
+    for root in roots:
