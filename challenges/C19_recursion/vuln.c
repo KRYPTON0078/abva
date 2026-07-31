@@ -20,3 +20,11 @@ int main(void) {
     char line[16];
     int d = 0;
     setvbuf(stdout, NULL, _IONBF, 0);
+    puts("enter depth:");
+    if (!fgets(line, sizeof(line), stdin)) return 0;
+    d = atoi(line);
+    if (d < 0) d = 0;
+    if (d > 64) d = 64;
+    boom(d);
+    return 0;
+}
