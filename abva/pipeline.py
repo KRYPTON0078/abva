@@ -174,3 +174,10 @@ def analyze_challenge(
         write_corpus(mutants, out_dir / "corpus")
         result.corpus_size = len(mutants)
 
+    t0 = time.monotonic()
+    plugins.run_hook("before_report", result=result)
+    result.metrics = {**metrics.as_dict(), **metrics_extra, "corpus_size": result.corpus_size}
+    validate_analysis_dict(result.model_dump(mode="json"))
+    write_reports(result, out_dir, expected_sinks=load_expected_sinks(binary.parent))
+    metrics.mark("report", t0)
+    result.output_dir = str(out_dir.resolve())
