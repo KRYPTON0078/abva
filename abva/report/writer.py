@@ -74,3 +74,10 @@ Artifacts in this directory:
 - `demo_crash.py` — safe helper that only feeds the crash input
 - `corpus/` — optional educational mutants (when enabled)
 
+{cfg_section(result)}
+{taint_section(result)}
+{baseline_section(result)}
+{mitigation_matrix(p)}
+
+{expected_compare(result, expected_sinks)}
+
