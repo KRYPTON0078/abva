@@ -4,3 +4,10 @@ ABVA analyzes **Linux ELF** challenges. Deploy paths differ by host OS.
 
 ## Recommended matrix
 
+| Host | Primary path | Notes |
+| --- | --- | --- |
+| Windows | Docker Desktop + `scripts/run_docker.ps1` | Do **not** exec `challenges/*/vuln` on Win32 |
+| Windows | WSL2 Ubuntu | Treat as Linux; Docker Engine or native `make` |
+| macOS | Docker Desktop / Colima | `./scripts/run_docker.sh` |
+| macOS | Podman machine | `./scripts/run_podman.sh` |
+| Linux | Native | `scripts/bootstrap.sh` + `make -C challenges all` |
