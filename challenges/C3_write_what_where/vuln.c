@@ -29,3 +29,10 @@ void do_write(void) {
         /* Still mark interaction for detectors */
         puts("WRITE_ATTEMPT");
     }
+}
+
+int main(void) {
+    char line[16];
+    setvbuf(stdout, NULL, _IONBF, 0);
+    puts("1) attempt write");
+    puts("2) quit");
