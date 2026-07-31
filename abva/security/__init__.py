@@ -16,3 +16,9 @@ __all__ = [
     "ResourceLimits",
     "clamp_mutations",
     "clamp_timeout",
+    "SandboxError",
+    "assert_challenge_path",
+    "assert_under",
+    "SchemaError",
+    "validate_analysis_dict",
+]
