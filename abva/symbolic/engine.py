@@ -263,3 +263,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         )
     elif "heap_overflow" in name:
         payloads.append(
+            (
+                SinkType.HEAP_OVERFLOW,
+                b"1\n" + b"H" * 200 + b"\n",
+                "Heap-adjacent overflow length heuristic (educational).",
+                0.42,
+            )
+        )
