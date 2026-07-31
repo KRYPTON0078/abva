@@ -127,3 +127,9 @@ def batch_cmd(
         table.add_row(r.challenge, str(len(r.findings)), str(r.repro_ok))
     console.print(table)
 
+
+@app.command("train-rl")
+def train_rl_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+    timesteps: int = typer.Option(5000, "--timesteps", "-t"),
+    model_dir: Path = typer.Option(Path("models"), "--model-dir"),
