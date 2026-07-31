@@ -114,3 +114,10 @@ def _once(
             stderr=(exc.stderr or b"").decode("utf-8", errors="replace")[:4000],
             duration_sec=duration,
             attempt=attempt,
+            timed_out=True,
+        )
+    except OSError as exc:
+        duration = time.monotonic() - start
+        return ReproResult(
+            ok=False,
+            crashed=False,
