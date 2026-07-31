@@ -1,0 +1,7 @@
+{
+  "name": "C2_menu_overflow",
+  "sink_types": ["ip_overwrite", "crash"],
+  "accept_any_finding": false,
+  "repro_optional": true,
+  "notes": "Overflow behind menu option 2; good RL navigation target."
+}
