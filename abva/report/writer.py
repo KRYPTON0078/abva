@@ -19,3 +19,10 @@ from abva.repro import write_demo_crash_script, write_repro_json
 
 
 def render_markdown(
+    result: AnalysisResult, expected_sinks: list[str] | None = None
+) -> str:
+    p = result.triage.protections
+    findings_md = "\n".join(
+        finding_block(f, i + 1) for i, f in enumerate(result.findings)
+    ) or "_No findings._"
+    dangerous = ", ".join(result.triage.dangerous_imports) or "(none)"
