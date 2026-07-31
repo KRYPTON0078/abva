@@ -18,3 +18,9 @@ htmlcov/
 .ruff_cache/
 
 # ABVA outputs
+out/
+*.log
+models/
+*.zip
+
+# Challenge build artifacts (rebuild in Docker)
