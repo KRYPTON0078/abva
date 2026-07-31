@@ -19,3 +19,10 @@ REQUIRED_FINDING = (
 REQUIRED_TRIAGE = (
     "path",
     "arch",
+    "bits",
+    "protections",
+)
+
+
+def validate_finding_dict(data: dict[str, Any]) -> dict[str, Any]:
+    missing = [k for k in REQUIRED_FINDING if k not in data]
