@@ -38,3 +38,9 @@ class Protections(BaseModel):
     aslr_note: str = "ASLR is a runtime OS setting; not encoded in the ELF"
 
 
+class SectionInfo(BaseModel):
+    name: str
+    size: int = 0
+    addr: int = 0
+
+
