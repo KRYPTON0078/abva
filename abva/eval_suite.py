@@ -5,3 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+
+def run_eval(challenges_root: Path, output_root: Path) -> dict:
+    from abva.pipeline import analyze_challenge
+
+    challenges_root = Path(challenges_root)
+    output_root = Path(output_root)
+    eval_dir = output_root / "eval"
