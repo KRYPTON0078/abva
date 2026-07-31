@@ -58,3 +58,9 @@ def test_baselines_and_taint():
     ]
     scores = compare_baselines("C2_menu_overflow", triage, findings)
     assert "length_heuristic" in scores
+    assert length_heuristic_score(findings) > 0
+    notes = annotate_taint(triage, findings, challenge="C2_menu_overflow")
+    assert notes and "stdin" in notes[0]["sources"]
+
+
+def test_cfg_symbol_summary_on_missing(tmp_path: Path):
