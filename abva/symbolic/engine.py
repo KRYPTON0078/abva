@@ -107,3 +107,10 @@ def explore_for_crashes(
     binary_path: str | Path,
     max_steps: int = 50_000,
     timeout_sec: int = 120,
+    stdin_size: int = 256,
+    preset: ExplorePreset | None = None,
+) -> list[VulnFinding]:
+    """Run angr exploration looking for deadended / unconstrained / crashing states."""
+    import angr
+    import claripy
+
