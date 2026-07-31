@@ -25,3 +25,10 @@ from abva.symbolic.engine import SymbolicEngine
 from abva.taint import annotate_taint
 from abva.triage import triage_elf
 
+logger = logging.getLogger(__name__)
+
+
+def resolve_challenge(
+    challenge_path: str | Path, enforce_sandbox: bool = True
+) -> tuple[str, Path]:
+    """Return (challenge_name, binary_path) for a challenge dir or ELF path."""
