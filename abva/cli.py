@@ -194,3 +194,10 @@ def eval_cmd(
 @app.command("cfg")
 def cfg_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+) -> None:
+    """Print educational CFG / symbol summary."""
+    from abva.cfg import summarize_cfg
+    from abva.pipeline import resolve_challenge
+
+    _, binary = resolve_challenge(challenge)
+    console.print_json(data=summarize_cfg(binary))
