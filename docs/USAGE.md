@@ -12,3 +12,10 @@ docker compose run --rm abva corpus challenges/C1_stack_overflow -n 16
 docker compose run --rm abva eval
 ```
 
+## CLI map
+
+| Command | Purpose |
+| --- | --- |
+| `abva triage` | Protections / imports |
+| `abva analyze` | Full pipeline |
+| `abva analyze --corpus` | Also write mutant corpus |
