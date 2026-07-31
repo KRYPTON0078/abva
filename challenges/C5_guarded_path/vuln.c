@@ -40,3 +40,10 @@ int main(void) {
         puts("2) enter vuln");
         puts("3) quit");
         printf("Choice: ");
+        if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '1') gate();
+        else if (line[0] == '2') vulnerable();
+        else if (line[0] == '3') break;
+    }
+    return 0;
+}
