@@ -11,3 +11,9 @@ void safe_echo(void) {
     puts("Safe echo:");
     if (fgets(buf, sizeof(buf), stdin)) {
         printf("Echo: %s", buf);
+    }
+}
+
+void vulnerable(void) {
+    char buf[32];
+    puts("VULN path — enter overflow data:");
