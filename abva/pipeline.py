@@ -201,3 +201,10 @@ def batch_analyze(
     cfg = cfg or load_config()
     root = Path(challenges_root)
     if cfg.enforce_sandbox:
+        assert_challenge_path(root)
+    dirs = sorted(p for p in root.iterdir() if p.is_dir() and (p / "vuln.c").exists())
+    results: list[AnalysisResult] = []
+
+    def _one(d: Path) -> AnalysisResult:
+        try:
+            return analyze_challenge(
