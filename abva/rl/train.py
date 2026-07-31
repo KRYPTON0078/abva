@@ -82,3 +82,10 @@ def rollout_policy(
     transcript = bytearray()
     for _ in range(max_steps):
         action, _ = model.predict(obs, deterministic=False)
+        token = env.vocab[int(action) % len(env.vocab)].encode()
+        transcript.extend(token)
+        obs, _, terminated, truncated, _ = env.step(int(action))
+        if terminated or truncated:
+            break
+    env.close()
+    return bytes(transcript)
