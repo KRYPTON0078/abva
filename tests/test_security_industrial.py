@@ -18,3 +18,10 @@ from abva.security.schema import SchemaError, validate_finding_dict
 from abva.symbolic.engine import _heuristic_overflow_candidates
 
 
+def test_sandbox_allows_challenges():
+    root = repo_root()
+    p = root / "challenges" / "C1_stack_overflow"
+    assert assert_challenge_path(p) == p.resolve()
+
+
+def test_sandbox_blocks_escape(tmp_path: Path):
