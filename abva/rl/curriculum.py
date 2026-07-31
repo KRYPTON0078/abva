@@ -37,3 +37,10 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
         ]
     if "menu_overflow" in name:
         return [
+            CurriculumStage("menu", (b"Menu",), 0.3, ("1\n", "2\n")),
+            CurriculumStage("vuln", (b"VULN",), 2.0, ("2\n", "B" * 64 + "\n")),
+        ]
+    if "use_after_free" in name:
+        return [
+            CurriculumStage("alloc", (b"alloc", b"ALLOC"), 0.5, ("1\n",)),
+            CurriculumStage("free", (b"free", b"FREE"), 0.8, ("2\n",)),
