@@ -18,3 +18,9 @@ void vulnerable(void) {
     gets(s.buf);
     printf("as_int=0x%llx\n", (unsigned long long)s.as_int);
 }
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
