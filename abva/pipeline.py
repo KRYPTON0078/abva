@@ -39,3 +39,9 @@ def resolve_challenge(
         binary = path / "vuln"
         name = path.name
     else:
+        binary = path
+        name = path.parent.name if path.parent.name else path.stem
+    if enforce_sandbox:
+        assert_challenge_path(binary if binary.exists() else path)
+    return name, binary
+
