@@ -32,3 +32,10 @@ def render_markdown(
 
     return f"""# ABVA Educational Report — `{result.challenge}`
 
+{ethics_banner()}
+## Binary triage
+
+| Field | Value |
+| --- | --- |
+| Path | `{result.triage.path}` |
+| Arch | {result.triage.arch} / {result.triage.bits}-bit |
