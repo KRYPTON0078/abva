@@ -48,3 +48,10 @@ def verify_manifest(
     expected = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     mismatches: list[str] = []
     missing: list[str] = []
+    for rel, digest in expected.get("files", {}).items():
+        path = root / rel
+        if not path.is_file():
+            missing.append(rel)
+            continue
+        if sha256_file(path) != digest:
+            mismatches.append(rel)
