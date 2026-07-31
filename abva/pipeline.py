@@ -86,3 +86,10 @@ def analyze_challenge(
 
     logger.info("Analyzing %s (%s)", name, binary)
     t0 = time.monotonic()
+    triage = triage_elf(binary)
+    metrics.mark("triage", t0)
+    plugins.run_hook("after_triage", triage=triage, challenge=name)
+
+    if triage_only:
+        result = AnalysisResult(
+            challenge=name,
