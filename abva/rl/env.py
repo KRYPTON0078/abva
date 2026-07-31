@@ -107,3 +107,10 @@ class BinaryIOEnv(gym.Env):
         else:
             ent = 0.0
         return np.array(
+            [
+                self._step_count / max(self.max_steps, 1),
+                length,
+                marker_seen,
+                self._last_rc,
+                ent,
+            ],
