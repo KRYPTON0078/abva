@@ -12,3 +12,10 @@ def bitflip(data: bytes, index: int) -> bytes:
     i = index % len(data)
     b = bytearray(data)
     b[i] ^= 0x01 << (index % 8)
+    return bytes(b)
+
+
+def insert_byte(data: bytes, index: int, value: int = 0x41) -> bytes:
+    i = index % (len(data) + 1)
+    return data[:i] + bytes([value & 0xFF]) + data[i:]
+
