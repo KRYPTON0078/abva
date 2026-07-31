@@ -26,3 +26,10 @@ class RunMetrics:
             setattr(self, attr, getattr(self, attr) + elapsed)
 
     def total_ms(self) -> float:
+        return (time.monotonic() - self.started_at) * 1000.0
+
+    def as_dict(self) -> dict[str, Any]:
+        return {
+            "triage_ms": round(self.triage_ms, 2),
+            "symbolic_ms": round(self.symbolic_ms, 2),
+            "rl_ms": round(self.rl_ms, 2),
