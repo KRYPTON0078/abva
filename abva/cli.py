@@ -208,3 +208,10 @@ def corpus_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
     output: Path = typer.Option(Path("out"), "--output", "-o"),
     mutations: int = typer.Option(32, "--mutations", "-n"),
+) -> None:
+    """Build educational mutant corpus from heuristic/symbolic seed input."""
+    from abva.config import load_config
+    from abva.corpus import mutate_seed, write_corpus
+    from abva.pipeline import analyze_challenge
+
+    cfg = load_config()
