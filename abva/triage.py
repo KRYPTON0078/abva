@@ -51,3 +51,9 @@ def _has_canary(names: list[str]) -> bool:
 
 def _has_nx(elf: ELFFile) -> bool:
     for seg in elf.iter_segments():
+        if seg["p_type"] == "PT_GNU_STACK":
+            return (seg["p_flags"] & 1) == 0
+    return True
+
+
+def _section_infos(elf: ELFFile) -> list[SectionInfo]:
