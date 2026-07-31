@@ -12,3 +12,10 @@ from abva.symbolic.presets import preset_for_binary
 
 def test_heuristic_c1():
     findings = _heuristic_overflow_candidates(Path("challenges/C1_stack_overflow/vuln"))
+    assert findings
+    assert findings[0].sink_type == SinkType.IP_OVERWRITE
+    assert findings[0].crash_input_hex
+
+
+def test_heuristic_c2_menu():
+    findings = _heuristic_overflow_candidates(Path("challenges/C2_menu_overflow/vuln"))
