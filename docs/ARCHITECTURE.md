@@ -11,3 +11,10 @@
 | CFG | `abva/cfg/` | Symbol / angr CFG summaries |
 | Taint | `abva/taint/` | Educational stdin→sink notes |
 | Corpus | `abva/corpus/` | Deterministic crash-candidate mutants |
+| Baselines | `abva/baselines/` | Comparative detector scores |
+| Config | `abva/config.py` | `abva.toml` settings |
+| Plugins | `abva/plugins.py` | Pipeline hooks |
+| Symbolic | `abva/symbolic/` | angr + presets + sink taxonomy + heuristics |
+| RL | `abva/rl/` | Gymnasium env, curriculum, PPO |
+| Repro | `abva/repro.py` | stdin replay with retries |
+| Report | `abva/report/` | Markdown/JSON educational artifacts |
