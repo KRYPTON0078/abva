@@ -202,3 +202,10 @@ class BinaryIOEnv(gym.Env):
                         "steps": self._step_count,
                         "reward_hint": reward,
                         "transcript_hex": bytes(self._transcript).hex()[:512],
+                        "info": info,
+                    }
+                )
+                if self.log_path:
+                    self.log_path.parent.mkdir(parents=True, exist_ok=True)
+                    self.log_path.write_text(
+                        json.dumps(self._episode_log, indent=2), encoding="utf-8"
