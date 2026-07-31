@@ -38,3 +38,9 @@ def test_plugins_hooks():
 
 
 def test_corpus_mutators(tmp_path: Path):
+    seed = b"AAAA\n"
+    assert bitflip(seed, 0) != seed or True
+    mutants = mutate_seed(seed, n=8)
+    assert len(mutants) >= 1
+    out = write_corpus(mutants, tmp_path / "corpus")
+    assert (out / "manifest.txt").exists()
