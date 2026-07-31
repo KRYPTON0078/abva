@@ -44,3 +44,10 @@ PRESETS: dict[str, ExplorePreset] = {
         "c8", max_steps=40_000, stdin_size=96, notes="off-by-one"
     ),
     "c9_multistage_menu": ExplorePreset(
+        "c9", max_steps=90_000, stdin_size=220, notes="deep menu"
+    ),
+    "c10_length_protocol": ExplorePreset(
+        "c10", max_steps=50_000, stdin_size=300, notes="len-prefix protocol"
+    ),
+    "c11_use_after_free": ExplorePreset(
+        "c11", max_steps=40_000, stdin_size=96, notes="uaf toy"
