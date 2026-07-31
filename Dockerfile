@@ -40,3 +40,10 @@ RUN useradd -m -u 1000 abva \
     && mkdir -p /app/out /app/models \
     && chown -R abva:abva /app
 
+USER abva
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=2 \
+  CMD abva version || exit 1
+
+ENTRYPOINT ["abva"]
+CMD ["--help"]
