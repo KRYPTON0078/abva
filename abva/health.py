@@ -33,3 +33,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
             importlib.import_module(mod if mod != "elftools" else "elftools.elf.elffile")
             add(f"import:{mod}", True, "ok")
         except Exception as exc:  # noqa: BLE001
+            add(f"import:{mod}", False, str(exc))
+
+    try:
+        importlib.import_module("angr")
+        add("import:angr", True, "ok")
+    except Exception as exc:  # noqa: BLE001
+        add("import:angr", False, f"optional on host: {exc}")
