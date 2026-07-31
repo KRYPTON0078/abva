@@ -23,3 +23,10 @@ def clamp_timeout(value: float, limits: ResourceLimits = DEFAULT_LIMITS) -> floa
 
 
 def clamp_steps_timeout(sec: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
+    return max(1, min(int(sec), limits.max_symbolic_timeout_sec))
+
+
+def clamp_stdin(size: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
+    return max(8, min(int(size), limits.max_stdin_size))
+
+
