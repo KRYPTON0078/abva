@@ -39,3 +39,10 @@ BASE_VOCAB = [
 
 def build_vocab(binary_path: str | Path) -> list[str]:
     vocab = list(BASE_VOCAB)
+    for stage in stages_for(binary_path):
+        for token in stage.vocab_extra:
+            if token not in vocab:
+                vocab.append(token)
+    return vocab
+
+
