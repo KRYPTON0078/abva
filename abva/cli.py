@@ -100,3 +100,9 @@ def analyze_cmd(
         "[dim]Educational only — no ROP/shellcode/weaponized exploits generated.[/dim]"
     )
 
+
+@app.command("batch")
+def batch_cmd(
+    challenges: Path = typer.Option(Path("challenges"), "--challenges"),
+    output: Path = typer.Option(Path("out"), "--output", "-o"),
+    use_rl: bool = typer.Option(False, "--rl"),
