@@ -39,3 +39,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
                     "detected": False,
                     "repro": False,
                     "sink_overlap": [],
+                    "baselines": {},
+                    "cfg_nodes": 0,
+                }
+            )
+            continue
+
+        got_sinks = {f.sink_type.value for f in analysis.findings}
