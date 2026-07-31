@@ -20,3 +20,11 @@ def test_html_summary_contains_table():
     html = _html_summary(
         {
             "detect_rate": 1.0,
+            "repro_rate": 0.5,
+            "sink_hit_rate": 0.8,
+            "pass_threshold": True,
+            "results": [
+                {
+                    "challenge": "C1_stack_overflow",
+                    "detected": True,
+                    "repro": False,
