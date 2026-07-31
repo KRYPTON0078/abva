@@ -1,0 +1,7 @@
+{
+  "name": "C10_length_protocol",
+  "sink_types": ["protocol", "crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Length-prefixed stdin protocol with unbounded read into 64-byte buf."
+}
