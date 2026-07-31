@@ -209,3 +209,10 @@ class BinaryIOEnv(gym.Env):
                     self.log_path.parent.mkdir(parents=True, exist_ok=True)
                     self.log_path.write_text(
                         json.dumps(self._episode_log, indent=2), encoding="utf-8"
+                    )
+            self._terminate_proc()
+
+        return self._obs(chunk), float(reward), terminated, truncated, info
+
+    def close(self) -> None:
+        self._terminate_proc()
