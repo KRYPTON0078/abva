@@ -36,3 +36,9 @@ int main(void) {
         show_menu();
         if (!fgets(line, sizeof(line), stdin)) break;
         if (line[0] == '1') safe_echo();
+        else if (line[0] == '2') vulnerable();
+        else if (line[0] == '3') break;
+        else puts("Unknown");
+    }
+    return 0;
+}
