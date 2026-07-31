@@ -46,3 +46,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
             continue
 
         got_sinks = {f.sink_type.value for f in analysis.findings}
+        overlap = sorted(want_sinks & got_sinks)
+        sink_hits += len(overlap)
+        hit = bool(overlap) or (
+            bool(analysis.findings) and expected.get("accept_any_finding", False)
+        )
+        if hit:
+            detected += 1
