@@ -19,3 +19,10 @@ def test_curriculum_c9():
     assert len(stages) >= 2
     reward = reward_for_transcript(
         "challenges/C9_multistage_menu/vuln", b"STAGE1 STAGE2 VULN"
+    )
+    assert reward > 0
+
+
+def test_build_vocab_includes_extras():
+    vocab = build_vocab("challenges/C5_guarded_path/vuln")
+    assert any("OPEN" in v for v in vocab)
