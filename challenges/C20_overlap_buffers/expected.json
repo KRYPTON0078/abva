@@ -1,0 +1,7 @@
+{
+  "name": "C20_overlap_buffers",
+  "sink_types": ["crash", "ip_overwrite", "heap_overflow"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Adjacent global buffers; oversized write B educational smash."
+}
