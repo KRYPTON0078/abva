@@ -119,3 +119,10 @@ def detect_platform() -> PlatformInfo:
 def platform_as_dict(info: PlatformInfo | None = None) -> dict[str, Any]:
     return asdict(info or detect_platform())
 
+
+def deploy_matrix(info: PlatformInfo | None = None) -> dict[str, Any]:
+    info = info or detect_platform()
+    return {
+        "recommended_runtime": info.recommended_runtime,
+        "invoke_hint": info.invoke_hint,
+        "paths": {
