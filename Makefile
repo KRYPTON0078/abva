@@ -18,3 +18,10 @@ challenges:
 	$(MAKE) -C challenges all
 
 docker-build:
+	docker compose build
+
+docker-analyze:
+	docker compose run --rm abva analyze challenges/C1_stack_overflow
+
+docker-eval:
+	docker compose run --rm abva eval
