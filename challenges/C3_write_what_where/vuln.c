@@ -23,3 +23,9 @@ void do_write(void) {
     /* Only allow write into toy_slot address for safety in this educational binary */
     if (where == (unsigned long)&toy_slot) {
         toy_slot = what;
+        printf("Wrote 0x%lx into toy_slot\n", what);
+    } else {
+        printf("Refused write to 0x%lx (only toy_slot allowed)\n", where);
+        /* Still mark interaction for detectors */
+        puts("WRITE_ATTEMPT");
+    }
