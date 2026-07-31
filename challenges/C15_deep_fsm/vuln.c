@@ -27,3 +27,10 @@ int main(void) {
             state = 3;
             puts("STATE3");
         } else if (line[0] == '4' && state == 3) {
+            state = 4;
+            puts("STATE4");
+        } else if (line[0] == '5' && state == 4) {
+            state = 5;
+            puts("STATE5 VULN");
+            puts("overflow:");
+            gets(buf);
