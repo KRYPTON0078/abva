@@ -39,3 +39,10 @@ def test_twenty_challenges_present():
         assert (d / "vuln.c").is_file()
         assert (d / "expected.json").is_file()
         data = json.loads((d / "expected.json").read_text(encoding="utf-8"))
+        assert "sink_types" in data
+
+
+def test_makefile_lists_all():
+    text = (ROOT / "Makefile").read_text(encoding="utf-8")
+    for n in NAMES:
+        assert n in text
