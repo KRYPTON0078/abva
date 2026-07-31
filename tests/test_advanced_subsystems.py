@@ -25,3 +25,9 @@ def test_config_defaults(tmp_path: Path):
 
 def test_plugins_hooks():
     plugins.clear_hooks()
+    seen = []
+
+    def hook(**kwargs):
+        seen.append(kwargs.get("challenge"))
+
+    plugins.register("after_triage", hook)
