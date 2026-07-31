@@ -18,3 +18,9 @@ class SinkType(str, Enum):
     PROTOCOL = "protocol"
     USE_AFTER_FREE = "use_after_free"
     DOUBLE_FREE = "double_free"
+    CRASH = "crash"
+    UNKNOWN = "unknown"
+
+
+class Severity(str, Enum):
+    INFO = "info"
