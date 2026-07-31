@@ -44,3 +44,9 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
         return [
             CurriculumStage("alloc", (b"alloc", b"ALLOC"), 0.5, ("1\n",)),
             CurriculumStage("free", (b"free", b"FREE"), 0.8, ("2\n",)),
+            CurriculumStage("uaf", (b"VULN", b"UAF"), 2.0, ("3\n",)),
+        ]
+    return [
+        CurriculumStage("any", (b"VULN",), 1.0),
+    ]
+
