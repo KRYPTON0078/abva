@@ -33,3 +33,10 @@ COPY docs ./docs
 COPY Makefile ./
 
 RUN python3.11 -m pip install --upgrade pip setuptools wheel \
+    && python3.11 -m pip install -e ".[dev]" \
+    && make -C challenges all
+
+RUN useradd -m -u 1000 abva \
+    && mkdir -p /app/out /app/models \
+    && chown -R abva:abva /app
+
