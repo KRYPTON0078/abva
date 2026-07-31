@@ -72,3 +72,10 @@ def analyze_challenge(
     out_root = Path(output_root or cfg.output_root)
     if cfg.enforce_sandbox:
         # Allow creating out/ under repo; assert parent after mkdir
+        out_root.mkdir(parents=True, exist_ok=True)
+        assert_under(out_root)
+
+    audit.emit("analyze_start", challenge=name, binary=str(binary))
+
+    if not binary.is_file():
+        audit.emit("analyze_error", challenge=name, error="missing_binary")
