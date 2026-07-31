@@ -77,3 +77,10 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
 
 
 def _angr_cfg(path: Path) -> dict[str, Any] | None:
+    try:
+        import angr
+
+        proj = angr.Project(str(path), auto_load_libs=False)
+        cfg = proj.analyses.CFGFast(normalize=True)
+        nodes = len(cfg.graph.nodes())
+        edges = len(cfg.graph.edges())
