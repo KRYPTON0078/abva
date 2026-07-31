@@ -201,3 +201,10 @@ def cfg_cmd(
 
     _, binary = resolve_challenge(challenge)
     console.print_json(data=summarize_cfg(binary))
+
+
+@app.command("corpus")
+def corpus_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+    output: Path = typer.Option(Path("out"), "--output", "-o"),
+    mutations: int = typer.Option(32, "--mutations", "-n"),
