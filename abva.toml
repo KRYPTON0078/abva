@@ -1,0 +1,6 @@
+[abva]
+output_root = "out"
+models_dir = "models"
+max_steps = 50000
+symbolic_timeout_sec = 120
+stdin_size = 256
