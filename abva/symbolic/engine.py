@@ -426,3 +426,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
     findings: list[VulnFinding] = []
     for sink, payload, desc, conf in payloads:
         findings.append(
+            VulnFinding(
+                sink_type=sink,
+                description=desc,
+                address=None,
+                controlled_offsets=list(range(min(64, len(payload)))),
+                crash_input_hex=payload.hex(),
+                constraints_summary="heuristic_fallback",
