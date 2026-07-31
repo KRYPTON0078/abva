@@ -18,3 +18,9 @@ int main(void) {
     p = malloc(64);
     if (!p) return 1;
     memset(p, 'D', 63);
+    p[63] = '\0';
+    free(p);
+    freed = 1;
+    puts("VULN first free done — freeing again");
+    if (!fgets(line, sizeof(line), stdin)) {
+        free(p); /* intentional double free */
