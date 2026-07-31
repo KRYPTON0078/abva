@@ -40,3 +40,10 @@ def train_menu_agent(
             binary_path,
             s,
             total_timesteps,
+        )
+        model = PPO(
+            "MlpPolicy",
+            env,
+            verbose=0,
+            seed=s,
+            n_steps=256,
