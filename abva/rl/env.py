@@ -87,3 +87,9 @@ class BinaryIOEnv(gym.Env):
         self._episode_log: list[dict[str, Any]] = []
 
     def _terminate_proc(self) -> None:
+        if self._proc and self._proc.poll() is None:
+            self._proc.kill()
+            try:
+                self._proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                pass
