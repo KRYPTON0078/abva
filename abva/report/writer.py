@@ -53,3 +53,10 @@ def render_markdown(
 
 {chr(10).join(f"- {n}" for n in result.triage.notes) or "- (none)"}
 
+## Findings
+
+{findings_md}
+
+## Crash reproduction
+
+| Field | Value |
