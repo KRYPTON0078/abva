@@ -55,3 +55,10 @@ def validate_analysis_dict(data: dict[str, Any]) -> dict[str, Any]:
     if "challenge" not in data or "triage" not in data or "findings" not in data:
         raise SchemaError("analysis requires challenge, triage, findings")
     validate_triage_dict(data["triage"])
+    if not isinstance(data["findings"], list):
+        raise SchemaError("findings must be a list")
+    for f in data["findings"]:
+        if not isinstance(f, dict):
+            raise SchemaError("each finding must be an object")
+        validate_finding_dict(f)
+    return data
