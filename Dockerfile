@@ -12,3 +12,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN apt-get update && apt-get install -y --no-install-recommends \
     python3.11 \
     python3.11-venv \
+    python3-pip \
+    build-essential \
+    gcc \
+    make \
+    gdb \
+    git \
+    libffi-dev \
