@@ -52,3 +52,10 @@ def triage_cmd(
 
     _, binary = resolve_challenge(challenge)
     result = triage_elf(binary)
+    console.print_json(data=result.model_dump(mode="json"))
+
+
+@app.command("analyze")
+def analyze_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+    output: Path = typer.Option(Path("out"), "--output", "-o", help="Output root"),
