@@ -19,3 +19,9 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
     repro_ok = 0
     sink_hits = 0
     sink_expected = 0
+
+    dirs = sorted(
+        p
+        for p in challenges_root.iterdir()
+        if p.is_dir() and (p / "expected.json").exists()
+    )
