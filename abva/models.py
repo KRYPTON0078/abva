@@ -71,3 +71,9 @@ class VulnFinding(BaseModel):
 
 class AnalysisResult(BaseModel):
     challenge: str
+    triage: TriageResult
+    findings: list[VulnFinding] = Field(default_factory=list)
+    repro_ok: bool = False
+    repro_signal: int | None = None
+    repro_exit_code: int | None = None
+    repro_records: list[dict[str, Any]] = Field(default_factory=list)
