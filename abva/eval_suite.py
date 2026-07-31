@@ -101,3 +101,10 @@ def _bar(value: float, width: int = 10) -> str:
     filled = int(round(max(0.0, min(1.0, value)) * width))
     return "#" * filled + "-" * (width - filled)
 
+
+def _md_scorecard(summary: dict) -> str:
+    lines = [
+        "# ABVA suite scorecard",
+        "",
+        f"- detect_rate: {summary.get('detect_rate')} `{_bar(float(summary.get('detect_rate') or 0))}`",
+        f"- repro_rate: {summary.get('repro_rate')} `{_bar(float(summary.get('repro_rate') or 0))}`",
