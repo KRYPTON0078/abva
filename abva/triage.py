@@ -38,3 +38,9 @@ def _iter_symbol_names(elf: ELFFile) -> list[str]:
     names: list[str] = []
     for section in elf.iter_sections():
         if not isinstance(section, SymbolTableSection):
+            continue
+        for sym in section.iter_symbols():
+            if sym.name:
+                names.append(sym.name)
+    return names
+
