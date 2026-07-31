@@ -126,3 +126,10 @@ def deploy_matrix(info: PlatformInfo | None = None) -> dict[str, Any]:
         "recommended_runtime": info.recommended_runtime,
         "invoke_hint": info.invoke_hint,
         "paths": {
+            "windows": "Docker Desktop or WSL2 — do not exec ELF on native Win32",
+            "macos": "Docker Desktop / Colima / Podman machine",
+            "linux": "Native pip+make or container sandbox",
+            "wsl2": "Treat as Linux; prefer Docker Engine inside WSL",
+        },
+        "capabilities": {
+            "docker": info.has_docker,
