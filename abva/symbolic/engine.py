@@ -39,3 +39,10 @@ def _stdin_bytes(state, max_len: int = 512) -> bytes | None:
             content = state.posix.dumps(0)
             return content[:max_len] if content else None
         except Exception:  # noqa: BLE001
+            return None
+
+
+def _controlled_offsets(payload: bytes) -> list[int]:
+    return [i for i, b in enumerate(payload) if b not in (0, 0x0A, 0x0D, 0x20)]
+
+
