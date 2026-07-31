@@ -4,3 +4,9 @@ Industrial-minded **educational** pipeline with **multi-platform deploy** (Docke
 
 ## Highlights
 
+- Path sandbox + resource clamps + JSONL audit
+- Challenge integrity manifests (`abva manifest` / `verify-manifest`)
+- `abva doctor --deploy` / `abva runtime` platform matrix
+- Suite **C1–C20**
+- Concurrent batch workers (clamped)
+- Scripts: `run_docker.sh` / `.ps1`, `run_podman.sh`, `bootstrap.sh` / `.ps1`
