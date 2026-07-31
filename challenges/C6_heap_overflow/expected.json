@@ -1,0 +1,7 @@
+{
+  "name": "C6_heap_overflow",
+  "sink_types": ["heap_overflow", "crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Heap-adjacent overflow toy for educational classification."
+}
