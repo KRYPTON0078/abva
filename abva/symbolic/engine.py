@@ -297,3 +297,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 0.45,
             )
         )
+    elif "length_protocol" in name:
+        body = b"P" * 120
+        header = (len(body) + 50).to_bytes(4, "little")
+        payloads.append(
+            (
+                SinkType.PROTOCOL,
+                header + body,
