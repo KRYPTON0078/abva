@@ -47,3 +47,10 @@ def train_menu_agent(
             verbose=0,
             seed=s,
             n_steps=256,
+            batch_size=64,
+            learning_rate=3e-4,
+        )
+        model.learn(total_timesteps=total_timesteps)
+        out = model_dir / f"ppo_{binary_path.parent.name}_s{s}.zip"
+        model.save(str(out.with_suffix("")))
+        env.close()
