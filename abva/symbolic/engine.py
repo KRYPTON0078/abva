@@ -175,3 +175,10 @@ def explore_for_crashes(
 
         sink = _classify_sink(state_obj)
         if sink == SinkType.CRASH and len(payload) >= 40:
+            sink = SinkType.IP_OVERWRITE
+
+        addr = None
+        try:
+            addr = state_obj.addr
+        except Exception:  # noqa: BLE001
+            pass
