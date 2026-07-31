@@ -57,3 +57,10 @@ def _has_nx(elf: ELFFile) -> bool:
 
 
 def _section_infos(elf: ELFFile) -> list[SectionInfo]:
+    out: list[SectionInfo] = []
+    for section in elf.iter_sections():
+        name = section.name or ""
+        if not name or name.startswith("\x00"):
+            continue
+        if name in (".text", ".data", ".bss", ".rodata", ".plt", ".got", ".got.plt"):
+            out.append(
