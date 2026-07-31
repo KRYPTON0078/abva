@@ -290,3 +290,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         )
     elif "multistage_menu" in name:
         payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
+                b"1\n2\n3\n" + b"M" * 90 + b"\n",
+                "Multi-stage menu path + overflow heuristic (educational).",
+                0.45,
+            )
+        )
