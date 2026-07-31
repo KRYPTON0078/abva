@@ -31,3 +31,9 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
             CurriculumStage("vuln", (b"VULN",), 2.0, ("3\n", "M" * 64 + "\n")),
         ]
     if "guarded_path" in name:
+        return [
+            CurriculumStage("gate", (b"Gate",), 0.5, ("1\n", "OPEN\n", "SESAME\n")),
+            CurriculumStage("unlock", (b"VULN unlocked", b"VULN"), 2.0, ("2\n",)),
+        ]
+    if "menu_overflow" in name:
+        return [
