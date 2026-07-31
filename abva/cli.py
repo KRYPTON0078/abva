@@ -282,3 +282,10 @@ def verify_manifest_cmd(
     """Verify challenge tree against integrity manifest."""
     from abva.security.integrity import verify_manifest
 
+    result = verify_manifest(challenges, manifest)
+    console.print_json(data=result)
+    raise typer.Exit(code=0 if result.get("ok") else 2)
+
+
+if __name__ == "__main__":
+    app()
