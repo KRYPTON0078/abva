@@ -324,3 +324,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
     elif "use_after_free" in name:
         payloads.append(
             (
+                SinkType.USE_AFTER_FREE,
+                b"1\n2\n3\n",
+                "Use-after-free interaction heuristic (educational).",
+                0.42,
+            )
+        )
+    elif "double_free" in name:
