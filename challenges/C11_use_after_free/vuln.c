@@ -18,3 +18,10 @@ int main(void) {
         if (!fgets(line, sizeof(line), stdin)) break;
         if (line[0] == '1') {
             p = malloc(32);
+            if (p) {
+                memset(p, 'A', 31);
+                p[31] = '\0';
+                puts("ALLOC ok");
+            }
+        } else if (line[0] == '2') {
+            free(p);
