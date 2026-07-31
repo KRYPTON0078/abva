@@ -11,3 +11,9 @@ ABVA analyzes **Linux ELF** challenges. Deploy paths differ by host OS.
 | macOS | Docker Desktop / Colima | `./scripts/run_docker.sh` |
 | macOS | Podman machine | `./scripts/run_podman.sh` |
 | Linux | Native | `scripts/bootstrap.sh` + `make -C challenges all` |
+| Linux | Container | Docker or Podman compose (network none) |
+
+## Quick commands
+
+```bash
+# Detect recommended runtime
