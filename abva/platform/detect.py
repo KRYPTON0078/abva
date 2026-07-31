@@ -52,3 +52,10 @@ def detect_platform() -> PlatformInfo:
     is_windows = system == "Windows"
     is_macos = system == "Darwin"
     is_linux = system == "Linux"
+    is_wsl = _is_wsl()
+    has_docker = shutil.which("docker") is not None
+    has_podman = shutil.which("podman") is not None
+    has_gcc = shutil.which("gcc") is not None
+    has_make = shutil.which("make") is not None
+    # Challenge ELFs are Linux x86_64 — only true native on Linux (incl WSL)
+    can_exec_elf = is_linux or is_wsl
