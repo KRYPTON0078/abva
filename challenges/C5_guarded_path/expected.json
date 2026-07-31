@@ -1,0 +1,7 @@
+{
+  "name": "C5_guarded_path",
+  "sink_types": ["ip_overwrite", "crash"],
+  "accept_any_finding": false,
+  "repro_optional": true,
+  "notes": "OPEN/SESAME gate then overflow; hybrid symbolic+RL target."
+}
