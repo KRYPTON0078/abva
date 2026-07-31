@@ -160,3 +160,10 @@ def analyze_challenge(
         result.repro_ok = repro.ok and repro.crashed
         result.repro_signal = repro.signal_num
         result.repro_exit_code = repro.exit_code
+        result.repro_records = [repro.to_dict()]
+        metrics.repro_ok = result.repro_ok
+        metrics.mark("repro", t0)
+        if not repro.ok:
+            logger.warning("Repro issue: %s", repro.stderr[:200])
+            metrics.errors.append(repro.stderr[:200])
+
