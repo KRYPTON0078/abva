@@ -18,3 +18,10 @@ def repo_root(start: Path | None = None) -> Path:
     return cur
 
 
+def allowed_roots(root: Path | None = None) -> list[Path]:
+    base = root or repo_root()
+    return [
+        (base / "challenges").resolve(),
+        (base / "out").resolve(),
+        (base / "models").resolve(),
+    ]
