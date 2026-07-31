@@ -12,3 +12,10 @@ def length_heuristic_score(findings: list[VulnFinding]) -> float:
     if not findings:
         return 0.0
     best = 0.0
+    for f in findings:
+        raw = bytes.fromhex(f.crash_input_hex or "")
+        best = max(best, min(1.0, len(raw) / 128.0) * 0.5 + f.confidence * 0.5)
+    return round(best, 3)
+
+
+def dangerous_import_score(triage: TriageResult) -> float:
