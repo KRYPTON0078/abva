@@ -80,3 +80,10 @@ class BinaryIOEnv(gym.Env):
             low=0.0, high=1.0, shape=(5,), dtype=np.float32
         )
 
+        self._proc: subprocess.Popen[bytes] | None = None
+        self._step_count = 0
+        self._transcript = bytearray()
+        self._last_rc = 0.0
+        self._episode_log: list[dict[str, Any]] = []
+
+    def _terminate_proc(self) -> None:
