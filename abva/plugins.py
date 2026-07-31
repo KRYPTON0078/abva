@@ -20,3 +20,10 @@ _HOOKS: dict[str, list[HookFn]] = {
 
 def register(hook: str, fn: HookFn) -> None:
     if hook not in _HOOKS:
+        raise KeyError(f"Unknown hook: {hook}")
+    _HOOKS[hook].append(fn)
+
+
+def clear_hooks() -> None:
+    for key in _HOOKS:
+        _HOOKS[key].clear()
