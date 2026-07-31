@@ -44,3 +44,10 @@ class SectionInfo(BaseModel):
     addr: int = 0
 
 
+class TriageResult(BaseModel):
+    path: str
+    arch: str = "unknown"
+    bits: int = 0
+    entry: int | None = None
+    protections: Protections = Field(default_factory=Protections)
+    has_symbols: bool = False
