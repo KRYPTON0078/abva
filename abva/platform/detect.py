@@ -85,3 +85,10 @@ def detect_platform() -> PlatformInfo:
             runtime = "native"
             hint = "pip install -e '.[dev]' && make -C challenges all && abva analyze challenges/C1_stack_overflow"
         elif has_docker:
+            runtime = "docker"
+            hint = "docker compose run --rm abva analyze challenges/C1_stack_overflow"
+        elif has_podman:
+            runtime = "podman"
+            hint = "./scripts/run_podman.sh analyze challenges/C1_stack_overflow"
+        elif is_wsl:
+            runtime = "wsl2"
