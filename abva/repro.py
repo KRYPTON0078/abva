@@ -25,3 +25,10 @@ class ReproResult:
     timed_out: bool = False
 
     def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def _signal_name(sig: int | None) -> str | None:
+    if sig is None:
+        return None
+    try:
