@@ -81,3 +81,10 @@ Artifacts in this directory:
 
 {expected_compare(result, expected_sinks)}
 
+## How ABVA found this
+
+ABVA combines ELF triage, CFG notes, educational taint annotations, angr-based
+symbolic exploration (with heuristics), optional RL navigation, comparative
+baselines, and sandboxed crash replay.
+
+---
