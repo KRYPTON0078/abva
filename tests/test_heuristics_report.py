@@ -26,3 +26,10 @@ def test_heuristic_c2_menu():
 def test_heuristic_c6_heap():
     findings = _heuristic_overflow_candidates(Path("challenges/C6_heap_overflow/vuln"))
     assert findings[0].sink_type == SinkType.HEAP_OVERFLOW
+
+
+def test_heuristic_c7_wrap():
+    findings = _heuristic_overflow_candidates(Path("challenges/C7_integer_wrap/vuln"))
+    assert findings[0].sink_type == SinkType.INTEGER_WRAP
+
+
