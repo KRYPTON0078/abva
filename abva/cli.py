@@ -72,3 +72,10 @@ def analyze_cmd(
     """Triage + symbolic (optional RL) + crash repro + educational report."""
     from abva.pipeline import analyze_challenge
 
+    result = analyze_challenge(
+        challenge,
+        output_root=output,
+        use_rl=use_rl,
+        rl_timesteps=rl_timesteps,
+        skip_repro=skip_repro,
+        triage_only=triage_only,
