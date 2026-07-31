@@ -12,3 +12,10 @@ class SchemaError(ValueError):
 REQUIRED_FINDING = (
     "sink_type",
     "description",
+    "confidence",
+    "source",
+)
+
+REQUIRED_TRIAGE = (
+    "path",
+    "arch",
