@@ -26,3 +26,11 @@ REQUIRED_TRIAGE = (
 
 def validate_finding_dict(data: dict[str, Any]) -> dict[str, Any]:
     missing = [k for k in REQUIRED_FINDING if k not in data]
+    if missing:
+        raise SchemaError(f"finding missing keys: {missing}")
+    conf = data.get("confidence")
+    if not isinstance(conf, (int, float)) or not (0.0 <= float(conf) <= 1.0):
+        raise SchemaError("confidence must be float in [0,1]")
+    if data.get("crash_input_hex") is not None:
+        hex_s = data["crash_input_hex"]
+        if not isinstance(hex_s, str) or (len(hex_s) % 2) != 0:
