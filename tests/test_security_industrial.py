@@ -73,3 +73,9 @@ def test_harden_config():
     cfg = harden_config(cfg)
     assert cfg.repro_timeout_sec <= 10
 
+
+def test_doctor_runs():
+    report = doctor()
+    assert "checks" in report
+    assert report["abva_version"]
+
