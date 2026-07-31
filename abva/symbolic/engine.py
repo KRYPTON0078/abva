@@ -352,3 +352,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         payloads.append(
             (
                 SinkType.IP_OVERWRITE,
+                b"1\n2\n3\n4\n5\n" + b"F" * 90 + b"\n",
+                "Deep FSM unlock + overflow heuristic (educational).",
+                0.45,
+            )
+        )
+    elif "uninit_stack" in name:
