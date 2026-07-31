@@ -147,3 +147,10 @@ def analyze_challenge(
 
     if cfg.enable_baselines:
         result.baseline_scores = compare_baselines(name, triage, findings)
+
+    if findings and not skip_repro:
+        t0 = time.monotonic()
+        payload = bytes.fromhex(findings[0].crash_input_hex or "")
+        repro = reproduce_crash(
+            binary,
+            payload,
