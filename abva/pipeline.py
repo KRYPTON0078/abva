@@ -188,3 +188,9 @@ def analyze_challenge(
         repro_ok=result.repro_ok,
     )
     return result
+
+
+def batch_analyze(
+    challenges_root: str | Path,
+    output_root: str | Path | None = None,
+    use_rl: bool = False,
