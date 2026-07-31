@@ -93,3 +93,10 @@ def analyze_challenge(
     if triage_only:
         result = AnalysisResult(
             challenge=name,
+            triage=triage,
+            findings=[],
+            triage_only=True,
+            metrics=metrics.as_dict(),
+        )
+        out_dir = out_root / name
+        plugins.run_hook("before_report", result=result)
