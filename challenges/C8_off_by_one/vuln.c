@@ -11,3 +11,9 @@ struct frame {
 };
 
 void vulnerable(void) {
+    struct frame f;
+    f.guard = 'G';
+    puts("VULN off-by-one — enter up to 65 chars conceptually:");
+    /* writes 65 bytes into 64-byte buffer (off-by-one) */
+    if (fgets(f.buf, 65, stdin)) {
+        /* force last byte if longer line handled by fgets size */
