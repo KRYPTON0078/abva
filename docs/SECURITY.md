@@ -4,3 +4,10 @@ ABVA is an **educational** analyzer. Hardening focuses on safe operation:
 
 ## Path sandbox
 
+Only `challenges/`, `out/`, and `models/` under the repo root are writable/readable
+for analysis targets. Arbitrary host paths are rejected (`SandboxError`).
+
+## Audit trail
+
+JSONL events under `out/audit/abva_audit.jsonl` (`analyze_start` / `analyze_done`).
+
