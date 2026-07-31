@@ -221,3 +221,10 @@ def corpus_cmd(
     )
     console.print(
         f"[green]Corpus size[/green] {result.corpus_size} under {result.output_dir}/corpus"
+    )
+
+
+@app.command("compare")
+def compare_cmd(
+    challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+) -> None:
