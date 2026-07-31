@@ -36,3 +36,10 @@ make docker-build
 make doctor
 ```
 
+## Compose profiles
+
+`docker-compose.yml` defines profiles `default`, `analyze`, `eval`, `shell`.
+Podman: `-f docker-compose.yml -f compose.podman.yml`.
+
+## Dev container
+
