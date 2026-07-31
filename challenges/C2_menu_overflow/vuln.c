@@ -4,3 +4,10 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+
+void safe_echo(void) {
+    char buf[64];
+    puts("Safe echo:");
+    if (fgets(buf, sizeof(buf), stdin)) {
+        printf("Echo: %s", buf);
