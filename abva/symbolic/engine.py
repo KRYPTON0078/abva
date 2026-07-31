@@ -399,3 +399,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 SinkType.IP_OVERWRITE,
                 b"2\n" + b"O" * 100 + b"\n",
                 "Overlapping buffer smash heuristic (educational).",
+                0.43,
+            )
+        )
+    elif "protocol" in name:
+        body = b"P" * 120
+        header = (len(body) + 50).to_bytes(4, "little")
+        payloads.append(
