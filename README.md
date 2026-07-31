@@ -17,3 +17,9 @@ abva runtime
 ./scripts/run_docker.sh analyze challenges/C1_stack_overflow
 # Windows: .\scripts\run_docker.ps1 analyze challenges/C1_stack_overflow
 ```
+
+Docs: [DEPLOY](docs/DEPLOY.md) · [SECURITY](docs/SECURITY.md) · [ADVANCED](docs/ADVANCED.md) · [USAGE](docs/USAGE.md) · [ETHICS](docs/ETHICS.md)
+
+## License
+
+MIT — see [LICENSE](LICENSE).
