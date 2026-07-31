@@ -108,3 +108,10 @@ def _md_scorecard(summary: dict) -> str:
         "",
         f"- detect_rate: {summary.get('detect_rate')} `{_bar(float(summary.get('detect_rate') or 0))}`",
         f"- repro_rate: {summary.get('repro_rate')} `{_bar(float(summary.get('repro_rate') or 0))}`",
+        f"- sink_hit_rate: {summary.get('sink_hit_rate')} `{_bar(float(summary.get('sink_hit_rate') or 0))}`",
+        "",
+        "| Challenge | Detect | Repro | Conf | CFG nodes |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for r in summary.get("results", []):
+        sc = r.get("scorecard") or {}
