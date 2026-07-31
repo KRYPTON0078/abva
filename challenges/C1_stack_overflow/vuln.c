@@ -13,3 +13,10 @@ void vulnerable(void) {
     puts("C1 stack_overflow — enter data:");
     gets(buf); /* intentional */
     printf("You said: %s\n", buf);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
