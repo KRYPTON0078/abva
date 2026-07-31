@@ -1,0 +1,7 @@
+{
+  "name": "C18_signedness",
+  "sink_types": ["integer_wrap", "crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Signedness confusion opens unbounded gets path."
+}
