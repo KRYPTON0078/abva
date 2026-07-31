@@ -71,3 +71,9 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
         "functions": uniq[:64],
         "node_count": len(uniq),
         "edge_count": max(0, len(uniq) - 1),
+        "notes": ["Symbol-derived function list (educational CFG fallback)."],
+        "engine": "symbols",
+    }
+
+
+def _angr_cfg(path: Path) -> dict[str, Any] | None:
