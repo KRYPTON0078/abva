@@ -57,3 +57,10 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
             "functions": [],
             "node_count": 0,
             "edge_count": 0,
+            "notes": [f"symbol summary failed: {exc}"],
+            "engine": "symbols",
+        }
+    seen: set[str] = set()
+    uniq: list[dict[str, Any]] = []
+    for fn in funcs:
+        if fn["name"] in seen:
