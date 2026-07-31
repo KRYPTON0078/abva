@@ -39,3 +39,10 @@ def annotate_taint(
         )
 
     if not notes and triage.dangerous_imports:
+        notes.append(
+            {
+                "sources": ["stdin"],
+                "sinks": list(triage.dangerous_imports),
+                "finding_sink": "unknown",
+                "confidence": 0.2,
+                "narrative": (
