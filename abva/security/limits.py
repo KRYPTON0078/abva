@@ -4,3 +4,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+
+@dataclass(frozen=True)
+class ResourceLimits:
+    max_repro_timeout_sec: float = 10.0
+    max_symbolic_timeout_sec: int = 300
+    max_stdin_size: int = 4096
+    max_corpus_mutations: int = 256
