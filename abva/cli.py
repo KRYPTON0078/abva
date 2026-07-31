@@ -18,3 +18,10 @@ app = typer.Typer(
     help="Autonomous Binary Vulnerability Agent — educational discovery & crash repro.",
     add_completion=False,
 )
+console = Console()
+
+
+def _setup_logging(verbose: bool) -> None:
+    level = logging.DEBUG if verbose else logging.INFO
+    logging.basicConfig(
+        level=level,
