@@ -1,0 +1,7 @@
+{
+  "name": "C4_format_string",
+  "sink_types": ["format_string", "crash"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "printf(user) format-string educational challenge."
+}
