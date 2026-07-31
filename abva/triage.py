@@ -31,3 +31,10 @@ def _detect_relro(elf: ELFFile) -> str:
         return "full"
     if has_relro:
         return "partial"
+    return "none"
+
+
+def _iter_symbol_names(elf: ELFFile) -> list[str]:
+    names: list[str] = []
+    for section in elf.iter_sections():
+        if not isinstance(section, SymbolTableSection):
