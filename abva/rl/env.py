@@ -114,3 +114,10 @@ class BinaryIOEnv(gym.Env):
                 self._last_rc,
                 ent,
             ],
+            dtype=np.float32,
+        )
+
+    def reset(
+        self, *, seed: int | None = None, options: dict[str, Any] | None = None
+    ) -> tuple[np.ndarray, dict[str, Any]]:
+        super().reset(seed=seed)
