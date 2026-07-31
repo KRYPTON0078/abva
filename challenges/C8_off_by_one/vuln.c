@@ -30,3 +30,9 @@ void vulnerable(void) {
     }
     printf("guard=%c\n", f.guard);
 }
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
