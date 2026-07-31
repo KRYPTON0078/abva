@@ -148,3 +148,9 @@ def explore_for_crashes(
 
     try:
         simgr.run(n=max_steps)
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("angr exploration interrupted: %s", exc)
+
+    candidate_stashes = []
+    for name in ("unconstrained", "deadended", "errored"):
+        if name in simgr.stashes and simgr.stashes[name]:
