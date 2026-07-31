@@ -99,3 +99,10 @@ def detect_platform() -> PlatformInfo:
 
     return PlatformInfo(
         system=system,
+        release=platform.release(),
+        machine=platform.machine(),
+        python=sys.version.split()[0],
+        is_windows=is_windows,
+        is_macos=is_macos,
+        is_linux=is_linux,
+        is_wsl=is_wsl,
