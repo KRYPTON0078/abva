@@ -28,3 +28,10 @@ def test_html_summary_contains_table():
                     "challenge": "C1_stack_overflow",
                     "detected": True,
                     "repro": False,
+                    "got_sinks": ["ip_overwrite"],
+                }
+            ],
+        }
+    )
+    assert "<table" in html
+    assert "C1_stack_overflow" in html
