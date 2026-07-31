@@ -24,3 +24,10 @@ def summarize_cfg(binary_path: str | Path) -> dict[str, Any]:
         "notes": [],
     }
     summary.update(_symbol_summary(path))
+    angr_summary = _angr_cfg(path)
+    if angr_summary:
+        summary.update(angr_summary)
+        summary["binary"] = str(path)
+    return summary
+
+
