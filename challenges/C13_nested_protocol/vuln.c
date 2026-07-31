@@ -12,3 +12,9 @@ int main(void) {
     uint32_t outer = 0;
     uint16_t inner = 0;
     char buf[48];
+    char *tmp;
+    ssize_t n;
+    setvbuf(stdout, NULL, _IONBF, 0);
+    puts("VULN nested protocol");
+    n = read(0, &outer, sizeof(outer));
+    if (n != (ssize_t)sizeof(outer) || outer < 2 || outer > 4096) return 1;
