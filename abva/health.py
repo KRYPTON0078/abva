@@ -68,3 +68,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
         "challenge_count": len(challenges),
         "platform": {
             "system": info.system,
+            "recommended_runtime": info.recommended_runtime,
+            "invoke_hint": info.invoke_hint,
+        },
+    }
+    if include_deploy:
+        result["deploy"] = deploy_matrix(info)
+    return result
