@@ -19,3 +19,10 @@ void gate(void) {
     } else {
         puts("Denied");
     }
+}
+
+void vulnerable(void) {
+    char buf[40];
+    if (!unlocked) {
+        puts("Still locked");
+        return;
