@@ -5,3 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 
+class SchemaError(ValueError):
+    pass
+
+
+REQUIRED_FINDING = (
+    "sink_type",
+    "description",
