@@ -83,3 +83,10 @@ PRESETS: dict[str, ExplorePreset] = {
 
 
 def preset_for_binary(binary_path: str | Path) -> ExplorePreset:
+    name = Path(binary_path).resolve().parent.name.lower()
+    if name in PRESETS:
+        return PRESETS[name]
+    for key, preset in PRESETS.items():
+        if key in name or name.endswith(key):
+            return preset
+    return DEFAULT
