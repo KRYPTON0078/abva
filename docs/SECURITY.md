@@ -23,3 +23,10 @@ abva manifest
 abva verify-manifest
 ```
 
+## Schema checks
+
+Findings / analysis dicts validated before report write.
+
+## Doctor
+
+```bash
