@@ -19,3 +19,10 @@ class RunMetrics:
     repro_ok: bool = False
     errors: list[str] = field(default_factory=list)
 
+    def mark(self, phase: str, started: float) -> None:
+        elapsed = (time.monotonic() - started) * 1000.0
+        attr = f"{phase}_ms"
+        if hasattr(self, attr):
+            setattr(self, attr, getattr(self, attr) + elapsed)
+
+    def total_ms(self) -> float:
