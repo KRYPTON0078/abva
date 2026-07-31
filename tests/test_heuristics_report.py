@@ -33,3 +33,10 @@ def test_heuristic_c7_wrap():
     assert findings[0].sink_type == SinkType.INTEGER_WRAP
 
 
+def test_heuristic_c8_obo():
+    findings = _heuristic_overflow_candidates(Path("challenges/C8_off_by_one/vuln"))
+    assert findings[0].sink_type == SinkType.OFF_BY_ONE
+
+
+def test_heuristic_c9_multi():
+    findings = _heuristic_overflow_candidates(Path("challenges/C9_multistage_menu/vuln"))
