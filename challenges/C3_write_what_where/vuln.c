@@ -17,3 +17,9 @@ void do_write(void) {
     printf("what (hex): ");
     if (!fgets(what_s, sizeof(what_s), stdin)) return;
     printf("where (hex): ");
+    if (!fgets(where_s, sizeof(where_s), stdin)) return;
+    what = strtoul(what_s, NULL, 16);
+    where = strtoul(where_s, NULL, 16);
+    /* Only allow write into toy_slot address for safety in this educational binary */
+    if (where == (unsigned long)&toy_slot) {
+        toy_slot = what;
