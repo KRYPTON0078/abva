@@ -16,3 +16,9 @@ services:
       - ./challenges:/app/challenges:ro
     working_dir: /app
     profiles: ["default", "analyze", "eval", "shell"]
+    command: ["--help"]
+
+  # Convenience aliases via profiles:
+  #   docker compose --profile analyze run --rm abva analyze challenges/C1_stack_overflow
+  #   docker compose --profile eval run --rm abva eval
+  #   docker compose --profile shell run --rm --entrypoint bash abva
