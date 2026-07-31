@@ -33,3 +33,10 @@ def havoc(data: bytes, seed: int, rounds: int = 4) -> bytes:
     return out[:4096]
 
 
+def mutate_seed(seed_input: bytes, n: int = 32, salt: str = "abva") -> list[bytes]:
+    """Return n deterministic mutants from a seed crash candidate."""
+    out: list[bytes] = [seed_input]
+    digest = hashlib.sha256(salt.encode() + seed_input).digest()
+    base = int.from_bytes(digest[:4], "little")
+    for i in range(1, n):
+        out.append(havoc(seed_input, base + i * 17, rounds=3 + (i % 3)))
