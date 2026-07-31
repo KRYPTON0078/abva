@@ -358,3 +358,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
             )
         )
     elif "uninit_stack" in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
+                b"U" * 80 + b"\n",
+                "Uninitialized stack + overflow heuristic (educational).",
+                0.42,
+            )
