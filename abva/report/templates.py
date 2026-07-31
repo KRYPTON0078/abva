@@ -71,3 +71,9 @@ def cfg_section(result: AnalysisResult) -> str:
     return f"""## CFG summary
 
 - **Engine:** {cfg.get('engine', 'n/a')}
+- **Nodes / edges:** {cfg.get('node_count', 0)} / {cfg.get('edge_count', 0)}
+- **Sample functions:** {sample}
+"""
+
+
+def taint_section(result: AnalysisResult) -> str:
