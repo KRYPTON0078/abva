@@ -242,3 +242,9 @@ def compare_cmd(
 @app.command("doctor")
 def doctor_cmd(
     deploy: bool = typer.Option(
+        True, "--deploy/--no-deploy", help="Include multi-platform deploy matrix"
+    ),
+) -> None:
+    """Industrial readiness / environment health checks."""
+    from abva.health import doctor
+
