@@ -18,3 +18,9 @@ class ExplorePreset:
 
 DEFAULT = ExplorePreset(name="default")
 
+PRESETS: dict[str, ExplorePreset] = {
+    "c1_stack_overflow": ExplorePreset(
+        "c1", max_steps=40_000, stdin_size=128, notes="classic overflow"
+    ),
+    "c2_menu_overflow": ExplorePreset(
+        "c2", max_steps=60_000, stdin_size=160, notes="menu gated"
