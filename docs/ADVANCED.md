@@ -28,3 +28,10 @@ Simple comparative detectors for portfolio tables:
 - dangerous-import count
 - menu-depth score
 - ABVA top confidence + deltas
+
+## Config + plugins
+
+- `abva.toml` / `abva.config.load_config`
+- Hooks: `after_triage`, `after_symbolic`, `after_cfg`, `before_report`
+
+Register with `abva.plugins.register("after_triage", fn)`.
