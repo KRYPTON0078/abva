@@ -25,3 +25,10 @@ int main(void) {
         free(tmp);
         return 1;
     }
+    memcpy(&inner, tmp, sizeof(inner));
+    /* trusts inner length */
+    memcpy(buf, tmp + 2, inner); /* may overflow buf */
+    free(tmp);
+    puts("done");
+    return 0;
+}
