@@ -1,0 +1,7 @@
+{
+  "name": "C11_use_after_free",
+  "sink_types": ["use_after_free", "crash"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Educational UAF toy via dangling pointer use."
+}
