@@ -52,3 +52,10 @@ def load_expected_sinks(challenge_dir: Path) -> list[str] | None:
         return None
     data = json.loads(expected.read_text(encoding="utf-8"))
     return list(data.get("sink_types", []))
+
+
+def analyze_challenge(
+    challenge_path: str | Path,
+    output_root: str | Path | None = None,
+    use_rl: bool = False,
+    rl_timesteps: int | None = None,
