@@ -44,3 +44,10 @@ def finding_block(f: VulnFinding, idx: int) -> str:
 - **Controlled offsets (sample):** {offsets}
 - **Constraints:** {f.constraints_summary or "n/a"}
 - **Description:** {f.description.replace("|", "\\|")}
+"""
+
+
+def expected_compare(result: AnalysisResult, expected_sinks: list[str] | None) -> str:
+    if not expected_sinks:
+        return ""
+    got = sorted({f.sink_type.value for f in result.findings})
