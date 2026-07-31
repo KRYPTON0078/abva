@@ -44,3 +44,10 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
                         continue
                     name = sym.name or ""
                     if not name or name.startswith("$"):
+                        continue
+                    funcs.append(
+                        {
+                            "name": name,
+                            "addr": int(sym["st_value"]),
+                            "size": int(sym["st_size"]),
+                        }
