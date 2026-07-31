@@ -66,3 +66,9 @@ def analyze_challenge(
 ) -> AnalysisResult:
     """Run the educational analysis pipeline on one challenge binary."""
     cfg = cfg or load_config()
+    audit = get_audit(cfg.audit_log)
+    name, binary = resolve_challenge(challenge_path, enforce_sandbox=cfg.enforce_sandbox)
+    metrics = RunMetrics()
+    out_root = Path(output_root or cfg.output_root)
+    if cfg.enforce_sandbox:
+        # Allow creating out/ under repo; assert parent after mkdir
