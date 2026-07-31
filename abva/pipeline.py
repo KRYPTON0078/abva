@@ -120,3 +120,10 @@ def analyze_challenge(
     if use_rl:
         t0 = time.monotonic()
         findings.extend(_rl_assist(binary, name, steps))
+        metrics.mark("rl", t0)
+
+    # Bound crash payload size
+    for f in findings:
+        if f.crash_input_hex and len(f.crash_input_hex) // 2 > DEFAULT_LIMITS.max_crash_input_bytes:
+            f.crash_input_hex = f.crash_input_hex[: DEFAULT_LIMITS.max_crash_input_bytes * 2]
+            f.extra["truncated_payload"] = True
