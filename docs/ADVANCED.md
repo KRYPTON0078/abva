@@ -5,3 +5,11 @@
 Lightweight control-flow / function summaries:
 
 1. Symbol table fallback (always available with `pyelftools`)
+2. Optional `angr` CFGFast when installed (Docker image)
+
+Used in reports as educational structure context — not a decompiler.
+
+## Taint notes
+
+`abva/taint` attaches stdin → sink narratives for each finding. This is a
+**teaching annotation layer**, not a full dynamic information-flow tracker.
