@@ -26,3 +26,9 @@ def render_markdown(
         finding_block(f, i + 1) for i, f in enumerate(result.findings)
     ) or "_No findings._"
     dangerous = ", ".join(result.triage.dangerous_imports) or "(none)"
+    sections = ", ".join(
+        f"{s.name}:{s.size}" for s in result.triage.sections
+    ) or "(none)"
+
+    return f"""# ABVA Educational Report — `{result.challenge}`
+
