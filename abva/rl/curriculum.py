@@ -24,3 +24,10 @@ def stages_for(binary_path: str | Path) -> list[CurriculumStage]:
             CurriculumStage("s4", (b"STATE4",), 1.0, ("4\n",)),
             CurriculumStage("vuln", (b"VULN", b"STATE5"), 2.5, ("5\n", "F" * 64 + "\n")),
         ]
+    if "multistage_menu" in name or name.endswith("c9_multistage_menu"):
+        return [
+            CurriculumStage("stage1", (b"STAGE1", b"Menu"), 0.5, ("1\n",)),
+            CurriculumStage("stage2", (b"STAGE2",), 1.0, ("2\n",)),
+            CurriculumStage("vuln", (b"VULN",), 2.0, ("3\n", "M" * 64 + "\n")),
+        ]
+    if "guarded_path" in name:
