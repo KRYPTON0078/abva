@@ -32,3 +32,10 @@ def _stdin_bytes(state, max_len: int = 512) -> bytes | None:
     """Concretize stdin content from the state if available."""
     try:
         stdin = state.posix.stdin
+        data = stdin.load(0, min(stdin.size, max_len))
+        return state.solver.eval(data, cast_to=bytes)
+    except Exception:  # noqa: BLE001
+        try:
+            content = state.posix.dumps(0)
+            return content[:max_len] if content else None
+        except Exception:  # noqa: BLE001
