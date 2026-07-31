@@ -73,3 +73,10 @@ def _once(
 ) -> ReproResult:
     start = time.monotonic()
     try:
+        proc = subprocess.run(
+            [str(binary)],
+            input=crash_input,
+            capture_output=True,
+            timeout=timeout_sec,
+            cwd=str(cwd) if cwd else str(binary.parent),
+            check=False,
