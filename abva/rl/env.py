@@ -148,3 +148,10 @@ class BinaryIOEnv(gym.Env):
         info: dict[str, Any] = {"token": token.decode(errors="replace")}
         chunk = b""
 
+        if self._proc is None or self._proc.stdin is None:
+            truncated = True
+            return self._obs(), -1.0, True, False, {"error": "no process"}
+
+        try:
+            self._proc.stdin.write(token)
+            self._proc.stdin.flush()
