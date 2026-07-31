@@ -1,0 +1,7 @@
+{
+  "name": "C13_nested_protocol",
+  "sink_types": ["protocol", "crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Nested length-prefix framing educational bug."
+}
