@@ -181,3 +181,10 @@ def analyze_challenge(
     write_reports(result, out_dir, expected_sinks=load_expected_sinks(binary.parent))
     metrics.mark("report", t0)
     result.output_dir = str(out_dir.resolve())
+    audit.emit(
+        "analyze_done",
+        challenge=name,
+        findings=len(result.findings),
+        repro_ok=result.repro_ok,
+    )
+    return result
