@@ -12,3 +12,10 @@ def test_env_spaces():
     env = BinaryIOEnv("challenges/C2_menu_overflow/vuln")
     assert env.action_space.n == len(env.vocab)
     assert env.observation_space.shape == (5,)
+
+
+def test_curriculum_c9():
+    stages = stages_for("challenges/C9_multistage_menu/vuln")
+    assert len(stages) >= 2
+    reward = reward_for_transcript(
+        "challenges/C9_multistage_menu/vuln", b"STAGE1 STAGE2 VULN"
