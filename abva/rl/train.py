@@ -26,3 +26,10 @@ def train_menu_agent(
     model_dir.mkdir(parents=True, exist_ok=True)
 
     seed_list = seeds or [seed]
+    metrics: dict = {"seeds": [], "timesteps": total_timesteps, "binary": str(binary_path)}
+
+    last_out = model_dir / f"ppo_{binary_path.parent.name}.zip"
+    for s in seed_list:
+        env = BinaryIOEnv(
+            binary_path,
+            log_episodes=True,
