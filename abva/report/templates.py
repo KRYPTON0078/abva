@@ -38,3 +38,9 @@ def finding_block(f: VulnFinding, idx: int) -> str:
     return f"""### Finding {idx}: `{f.sink_type.value}` — {label_for(f.sink_type)}
 
 - **Severity:** {f.severity.value}
+- **Source:** {f.source}
+- **Confidence:** {f.confidence:.2f}
+- **Address:** {hex(f.address) if f.address is not None else "n/a"}
+- **Controlled offsets (sample):** {offsets}
+- **Constraints:** {f.constraints_summary or "n/a"}
+- **Description:** {f.description.replace("|", "\\|")}
