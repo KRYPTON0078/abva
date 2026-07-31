@@ -34,3 +34,10 @@ def validate_finding_dict(data: dict[str, Any]) -> dict[str, Any]:
     if data.get("crash_input_hex") is not None:
         hex_s = data["crash_input_hex"]
         if not isinstance(hex_s, str) or (len(hex_s) % 2) != 0:
+            raise SchemaError("crash_input_hex must be even-length hex string")
+        try:
+            bytes.fromhex(hex_s)
+        except ValueError as exc:
+            raise SchemaError("crash_input_hex is not valid hex") from exc
+    return data
+
