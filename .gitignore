@@ -24,3 +24,9 @@ models/
 *.zip
 
 # Challenge build artifacts (rebuild in Docker)
+challenges/**/vuln
+challenges/**/*.o
+
+# IDE / OS
+.idea/
+.vscode/
