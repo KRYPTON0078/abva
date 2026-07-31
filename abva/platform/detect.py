@@ -25,3 +25,10 @@ class PlatformInfo:
     has_docker: bool
     has_podman: bool
     has_gcc: bool
+    has_make: bool
+    can_exec_elf_natively: bool
+    recommended_runtime: RuntimeKind
+    invoke_hint: str
+
+
+def _is_wsl() -> bool:
