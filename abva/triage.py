@@ -71,3 +71,9 @@ def _section_infos(elf: ELFFile) -> list[SectionInfo]:
                 )
             )
     return out
+
+
+def _dangerous_imports(names: list[str]) -> list[str]:
+    found = sorted({n for n in names if n in DANGEROUS_FUNCS})
+    return found
+
