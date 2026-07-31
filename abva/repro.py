@@ -80,3 +80,10 @@ def _once(
             timeout=timeout_sec,
             cwd=str(cwd) if cwd else str(binary.parent),
             check=False,
+        )
+        duration = time.monotonic() - start
+        rc = proc.returncode
+        sig = None
+        if rc is not None and rc < 0:
+            sig = -rc
+        crashed = sig is not None or rc not in (0, None)
