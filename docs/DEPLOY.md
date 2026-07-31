@@ -30,3 +30,9 @@ abva doctor --deploy
 
 # Host bootstrap (no ELF exec required for unit tests)
 ./scripts/bootstrap.sh          # Unix/WSL
+.\scripts\bootstrap.ps1         # Windows
+
+make docker-build
+make doctor
+```
+
