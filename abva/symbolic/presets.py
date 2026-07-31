@@ -64,3 +64,9 @@ PRESETS: dict[str, ExplorePreset] = {
     "c15_deep_fsm": ExplorePreset(
         "c15", max_steps=100_000, stdin_size=240, notes="5-state FSM"
     ),
+    "c16_uninit_stack": ExplorePreset(
+        "c16", max_steps=40_000, stdin_size=128, notes="uninit stack"
+    ),
+    "c17_type_confusion": ExplorePreset(
+        "c17", max_steps=40_000, stdin_size=96, notes="type confusion"
+    ),
