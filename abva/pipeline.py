@@ -228,3 +228,10 @@ def batch_analyze(
     if workers <= 1 or len(dirs) <= 1:
         return [_one(d) for d in dirs]
 
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        futs = {pool.submit(_one, d): d for d in dirs}
+        by_name: dict[str, AnalysisResult] = {}
+        for fut in as_completed(futs):
+            res = fut.result()
+            by_name[res.challenge] = res
+    return [by_name[d.name] for d in dirs if d.name in by_name]
