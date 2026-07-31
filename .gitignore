@@ -30,3 +30,10 @@ challenges/**/*.o
 # IDE / OS
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
+
+# Misc
+dr_keystore.json
+dr_audit.json
+*.encrypted
