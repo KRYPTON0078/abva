@@ -140,3 +140,10 @@ def analyze_challenge(
             "cfg_engine": result.cfg_summary.get("engine"),
         }
     else:
+        metrics_extra = {}
+
+    if cfg.enable_taint:
+        result.taint_notes = annotate_taint(triage, findings, challenge=name)
+
+    if cfg.enable_baselines:
+        result.baseline_scores = compare_baselines(name, triage, findings)
