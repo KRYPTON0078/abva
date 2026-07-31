@@ -77,3 +77,10 @@ def cfg_section(result: AnalysisResult) -> str:
 
 
 def taint_section(result: AnalysisResult) -> str:
+    notes = result.taint_notes or []
+    if not notes:
+        return ""
+    lines = ["## Taint notes (educational)", ""]
+    for n in notes[:8]:
+        lines.append(f"- {n.get('narrative', '')}")
+    return "\n".join(lines) + "\n"
