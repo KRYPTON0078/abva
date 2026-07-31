@@ -182,3 +182,9 @@ def explore_for_crashes(
             addr = state_obj.addr
         except Exception:  # noqa: BLE001
             pass
+
+        score = _score_candidate(payload, sink)
+        finding = VulnFinding(
+            sink_type=sink,
+            description=(
+                f"{label_for(sink)}. Symbolic execution reached a crashing or "
