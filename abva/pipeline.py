@@ -221,3 +221,10 @@ def batch_analyze(
                 challenge=d.name,
                 triage=TriageResult(path=str(d / "vuln")),
                 findings=[],
+                metrics={"error": str(exc)},
+            )
+
+    workers = cfg.batch_workers
+    if workers <= 1 or len(dirs) <= 1:
+        return [_one(d) for d in dirs]
+
