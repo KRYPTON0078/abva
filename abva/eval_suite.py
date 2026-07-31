@@ -94,3 +94,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
     (eval_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (eval_dir / "summary.html").write_text(_html_summary(summary), encoding="utf-8")
     (eval_dir / "scorecard.md").write_text(_md_scorecard(summary), encoding="utf-8")
+    return summary
+
+
+def _bar(value: float, width: int = 10) -> str:
+    filled = int(round(max(0.0, min(1.0, value)) * width))
+    return "#" * filled + "-" * (width - filled)
+
