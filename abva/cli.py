@@ -12,3 +12,9 @@ from rich.console import Console
 from rich.table import Table
 
 from abva import __version__
+
+app = typer.Typer(
+    name="abva",
+    help="Autonomous Binary Vulnerability Agent — educational discovery & crash repro.",
+    add_completion=False,
+)
