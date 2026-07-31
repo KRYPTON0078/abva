@@ -27,3 +27,10 @@ class AuditLog:
         }
         line = json.dumps(record, default=str, separators=(",", ":"))
         with _lock:
+            with self.path.open("a", encoding="utf-8") as f:
+                f.write(line + "\n")
+
+
+_default: AuditLog | None = None
+
+
