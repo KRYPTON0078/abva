@@ -45,3 +45,10 @@ def assert_under(path: Path, roots: list[Path] | None = None) -> Path:
         f"Path escapes sandbox: {resolved}. Allowed roots: "
         + ", ".join(str(r) for r in roots)
     )
+
+
+def assert_challenge_path(path: Path) -> Path:
+    """Ensure path is under challenges/ (for binaries / challenge dirs)."""
+    base = repo_root()
+    challenges = (base / "challenges").resolve()
+    resolved = path.resolve()
