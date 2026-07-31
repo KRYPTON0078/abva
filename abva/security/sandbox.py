@@ -39,3 +39,9 @@ def assert_under(path: Path, roots: list[Path] | None = None) -> Path:
             continue
     # Also allow challenge path that is the challenges root itself
     for root in roots:
+        if resolved == root:
+            return resolved
+    raise SandboxError(
+        f"Path escapes sandbox: {resolved}. Allowed roots: "
+        + ", ".join(str(r) for r in roots)
+    )
