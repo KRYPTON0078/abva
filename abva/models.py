@@ -58,3 +58,9 @@ class TriageResult(BaseModel):
 
 class VulnFinding(BaseModel):
     sink_type: SinkType
+    description: str
+    address: int | None = None
+    controlled_offsets: list[int] = Field(default_factory=list)
+    crash_input_hex: str | None = None
+    constraints_summary: str | None = None
+    confidence: float = 0.0
