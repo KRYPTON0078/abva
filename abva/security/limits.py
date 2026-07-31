@@ -17,3 +17,9 @@ class ResourceLimits:
 
 DEFAULT_LIMITS = ResourceLimits()
 
+
+def clamp_timeout(value: float, limits: ResourceLimits = DEFAULT_LIMITS) -> float:
+    return max(0.1, min(float(value), limits.max_repro_timeout_sec))
+
+
+def clamp_steps_timeout(sec: int, limits: ResourceLimits = DEFAULT_LIMITS) -> int:
