@@ -64,3 +64,10 @@ def _section_infos(elf: ELFFile) -> list[SectionInfo]:
             continue
         if name in (".text", ".data", ".bss", ".rodata", ".plt", ".got", ".got.plt"):
             out.append(
+                SectionInfo(
+                    name=name,
+                    size=int(section["sh_size"]),
+                    addr=int(section["sh_addr"]),
+                )
+            )
+    return out
