@@ -52,3 +52,9 @@ def severity_for(sink: SinkType, confidence: float) -> Severity:
         SinkType.CRASH: Severity.LOW,
         SinkType.UNKNOWN: Severity.INFO,
     }.get(sink, Severity.INFO)
+    if confidence >= 0.75 and base == Severity.MEDIUM:
+        return Severity.HIGH
+    if confidence < 0.35 and base in (Severity.HIGH, Severity.CRITICAL):
+        return Severity.MEDIUM
+    return base
+
