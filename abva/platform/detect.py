@@ -112,3 +112,10 @@ def detect_platform() -> PlatformInfo:
         has_make=has_make,
         can_exec_elf_natively=can_exec_elf,
         recommended_runtime=runtime,
+        invoke_hint=hint,
+    )
+
+
+def platform_as_dict(info: PlatformInfo | None = None) -> dict[str, Any]:
+    return asdict(info or detect_platform())
+
