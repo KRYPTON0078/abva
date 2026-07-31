@@ -79,3 +79,9 @@ def detect_platform() -> PlatformInfo:
             hint = "./scripts/run_podman.sh analyze challenges/C1_stack_overflow"
         else:
             runtime = "unavailable"
+            hint = "Install Docker Desktop, Colima, or Podman machine"
+    else:  # Linux / WSL
+        if can_exec_elf and has_gcc and has_make:
+            runtime = "native"
+            hint = "pip install -e '.[dev]' && make -C challenges all && abva analyze challenges/C1_stack_overflow"
+        elif has_docker:
