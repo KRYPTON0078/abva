@@ -32,3 +32,9 @@ SINK_LABELS: dict[SinkType, str] = {
     SinkType.UNKNOWN: "Unclassified",
 }
 
+
+def label_for(sink: SinkType) -> str:
+    return SINK_LABELS.get(sink, SINK_LABELS[SinkType.UNKNOWN])
+
+
+def severity_for(sink: SinkType, confidence: float) -> Severity:
