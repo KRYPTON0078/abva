@@ -133,3 +133,10 @@ def analyze_challenge(
 
     if cfg.enable_cfg:
         result.cfg_summary = summarize_cfg(binary)
+        plugins.run_hook("after_cfg", cfg_summary=result.cfg_summary)
+        metrics_extra = {
+            "cfg_nodes": result.cfg_summary.get("node_count", 0),
+            "cfg_edges": result.cfg_summary.get("edge_count", 0),
+            "cfg_engine": result.cfg_summary.get("engine"),
+        }
+    else:
