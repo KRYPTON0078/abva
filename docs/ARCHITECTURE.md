@@ -30,3 +30,10 @@ ELF → Triage → Symbolic → CFG/Taint/Baselines → optional RL/Corpus → R
 ```
 
 ## Sandbox / deploy
+
+`docker-compose.yml`: `network_mode: none`, dropped caps, read-only root FS.
+Multi-platform entrypoints: see [DEPLOY.md](DEPLOY.md).
+
+## Non-goals
+
+ROP / shellcode / weaponized exploit generation; remote targeting; PE/Mach-O in v1.
