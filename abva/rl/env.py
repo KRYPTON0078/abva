@@ -196,3 +196,9 @@ class BinaryIOEnv(gym.Env):
             truncated = True
 
         if terminated or truncated:
+            if self.log_episodes:
+                self._episode_log.append(
+                    {
+                        "steps": self._step_count,
+                        "reward_hint": reward,
+                        "transcript_hex": bytes(self._transcript).hex()[:512],
