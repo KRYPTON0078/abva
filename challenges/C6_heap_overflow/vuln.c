@@ -23,3 +23,9 @@ int main(void) {
     memset(a, 'A', 32);
     memset(b, 'B', 32);
     puts("VULN heap path — enter data:");
+    gets(a); /* intentional overflow into adjacent chunk metadata/data */
+    printf("b[0]=%c\n", b[0]);
+    free(b);
+    free(a);
+    return 0;
+}
