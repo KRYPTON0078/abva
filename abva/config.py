@@ -56,3 +56,10 @@ def harden_config(cfg: AbvaConfig) -> AbvaConfig:
 
 def load_config(path: str | Path | None = None) -> AbvaConfig:
     """Load config from abva.toml if present; otherwise defaults. Always hardened."""
+    cfg = default_config()
+    candidates: list[Path] = []
+    if path:
+        candidates.append(Path(path))
+    candidates.append(Path("abva.toml"))
+    for p in candidates:
+        if not p.is_file():
