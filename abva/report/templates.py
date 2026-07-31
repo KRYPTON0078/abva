@@ -90,3 +90,10 @@ def baseline_section(result: AnalysisResult) -> str:
     scores = result.baseline_scores or {}
     if not scores:
         return ""
+    rows = "\n".join(f"| {k} | {v} |" for k, v in scores.items())
+    return f"""## Baseline comparison
+
+| Detector | Score |
+| --- | --- |
+{rows}
+"""
