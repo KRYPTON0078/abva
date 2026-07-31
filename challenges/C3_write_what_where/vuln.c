@@ -11,3 +11,9 @@
 static volatile uint64_t toy_slot = 0;
 
 void do_write(void) {
+    char what_s[32], where_s[32];
+    unsigned long what = 0, where = 0;
+    puts("VULN write-what-where toy");
+    printf("what (hex): ");
+    if (!fgets(what_s, sizeof(what_s), stdin)) return;
+    printf("where (hex): ");
