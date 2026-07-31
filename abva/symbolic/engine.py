@@ -73,3 +73,10 @@ def _constraint_summary(preset: ExplorePreset, stash_n: int, scored: float) -> s
 
 
 class SymbolicEngine:
+    """Wrapper around angr with challenge-tuned presets."""
+
+    def __init__(
+        self,
+        binary_path: str | Path,
+        max_steps: int | None = None,
+        timeout_sec: int | None = None,
