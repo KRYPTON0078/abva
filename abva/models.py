@@ -11,3 +11,10 @@ from pydantic import BaseModel, Field
 class SinkType(str, Enum):
     IP_OVERWRITE = "ip_overwrite"
     WRITE_WHAT_WHERE = "write_what_where"
+    FORMAT_STRING = "format_string"
+    HEAP_OVERFLOW = "heap_overflow"
+    INTEGER_WRAP = "integer_wrap"
+    OFF_BY_ONE = "off_by_one"
+    PROTOCOL = "protocol"
+    USE_AFTER_FREE = "use_after_free"
+    DOUBLE_FREE = "double_free"
