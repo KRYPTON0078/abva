@@ -5,3 +5,9 @@ from __future__ import annotations
 from abva.models import Severity, SinkType
 
 DANGEROUS_FUNCS = (
+    "gets",
+    "strcpy",
+    "strcat",
+    "sprintf",
+    "vsprintf",
+    "scanf",
