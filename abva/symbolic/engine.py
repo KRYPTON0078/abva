@@ -284,3 +284,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
             (
                 SinkType.OFF_BY_ONE,
                 b"O" * 65 + b"\n",
+                "Off-by-one / partial overwrite heuristic (educational).",
+                0.42,
+            )
+        )
+    elif "multistage_menu" in name:
+        payloads.append(
