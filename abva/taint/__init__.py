@@ -46,3 +46,10 @@ def annotate_taint(
                 "finding_sink": "unknown",
                 "confidence": 0.2,
                 "narrative": (
+                    "No findings yet; dangerous imports suggest possible sinks: "
+                    + ", ".join(triage.dangerous_imports)
+                ),
+            }
+        )
+    return notes
+
