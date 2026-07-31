@@ -64,3 +64,10 @@ class VulnFinding(BaseModel):
     crash_input_hex: str | None = None
     constraints_summary: str | None = None
     confidence: float = 0.0
+    severity: Severity = Severity.MEDIUM
+    source: str = "symbolic"  # symbolic | rl | hybrid | heuristic
+    extra: dict[str, Any] = Field(default_factory=dict)
+
+
+class AnalysisResult(BaseModel):
+    challenge: str
