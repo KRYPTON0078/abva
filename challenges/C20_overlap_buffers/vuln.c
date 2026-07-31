@@ -5,3 +5,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+static char g1[40];
+static char g2[40];
+
+int main(void) {
+    char line[16];
