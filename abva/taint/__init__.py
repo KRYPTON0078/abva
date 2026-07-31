@@ -53,3 +53,10 @@ def annotate_taint(
         )
     return notes
 
+
+def taint_from_binary(binary_path: str | Path, findings: list[VulnFinding]) -> list[dict[str, Any]]:
+    from abva.triage import triage_elf
+
+    path = Path(binary_path)
+    triage = triage_elf(path)
+    return annotate_taint(triage, findings, challenge=path.parent.name)
