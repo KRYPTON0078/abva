@@ -25,3 +25,9 @@ def test_deploy_matrix_keys():
     assert "recommended_runtime" in matrix
     assert "capabilities" in matrix
     assert "paths" in matrix
+    assert "windows" in matrix["paths"]
+    d = platform_as_dict()
+    assert "is_windows" in d
+
+
+def test_doctor_includes_deploy():
