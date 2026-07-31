@@ -26,3 +26,11 @@ def build_manifest(challenges_root: str | Path) -> dict[str, Any]:
             rel = path.relative_to(root).as_posix()
             entries[rel] = sha256_file(path)
     return {
+        "algorithm": "sha256",
+        "root": "challenges",
+        "files": entries,
+        "count": len(entries),
+    }
+
+
+def write_manifest(challenges_root: str | Path, out: str | Path) -> Path:
