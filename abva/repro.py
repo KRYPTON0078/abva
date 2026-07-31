@@ -135,3 +135,10 @@ def _once(
 def write_repro_json(path: Path, records: list[dict]) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(records, indent=2), encoding="utf-8")
+    return path
+
+
+def write_demo_crash_script(output_dir: Path, binary_rel: str, crash_path: str) -> Path:
+    """Emit a safe demo script that only feeds crash input and prints status."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    script = output_dir / "demo_crash.py"
