@@ -84,3 +84,9 @@ def taint_section(result: AnalysisResult) -> str:
     for n in notes[:8]:
         lines.append(f"- {n.get('narrative', '')}")
     return "\n".join(lines) + "\n"
+
+
+def baseline_section(result: AnalysisResult) -> str:
+    scores = result.baseline_scores or {}
+    if not scores:
+        return ""
