@@ -75,3 +75,10 @@ def rollout_policy(
 ) -> bytes:
     """Run a trained policy and return the concatenated stdin transcript."""
     from stable_baselines3 import PPO
+
+    env = BinaryIOEnv(binary_path, max_steps=max_steps)
+    model = PPO.load(str(model_path))
+    obs, _ = env.reset()
+    transcript = bytearray()
+    for _ in range(max_steps):
+        action, _ = model.predict(obs, deterministic=False)
