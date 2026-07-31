@@ -26,3 +26,10 @@ WORKDIR /app
 
 COPY pyproject.toml README.md abva.toml ./
 COPY abva ./abva
+COPY challenges ./challenges
+COPY scripts ./scripts
+COPY tests ./tests
+COPY docs ./docs
+COPY Makefile ./
+
+RUN python3.11 -m pip install --upgrade pip setuptools wheel \
