@@ -90,3 +90,10 @@ def triage_elf(path: str | Path) -> TriageResult:
         elf = ELFFile(f)
         arch = elf.get_machine_arch()
         bits = elf.elfclass
+        entry = elf.header["e_entry"]
+        pie = elf.header["e_type"] == "ET_DYN"
+        names = _iter_symbol_names(elf)
+        nx = _has_nx(elf)
+        canary = _has_canary(names)
+        relro = _detect_relro(elf)
+        has_symbols = elf.get_section_by_name(".symtab") is not None
