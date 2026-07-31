@@ -32,3 +32,10 @@ def annotate_taint(
                 "confidence": f.confidence,
                 "narrative": (
                     f"Educational taint: attacker-controlled {', '.join(sources)} "
+                    f"may reach {f.sink_type.value} "
+                    f"({label_for(f.sink_type)})."
+                ),
+            }
+        )
+
+    if not notes and triage.dangerous_imports:
