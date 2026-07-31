@@ -68,3 +68,10 @@ def train_menu_agent(
     return canonical if canonical.exists() else last_out
 
 
+def rollout_policy(
+    binary_path: str | Path,
+    model_path: str | Path,
+    max_steps: int = 16,
+) -> bytes:
+    """Run a trained policy and return the concatenated stdin transcript."""
+    from stable_baselines3 import PPO
