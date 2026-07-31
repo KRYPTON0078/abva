@@ -11,3 +11,10 @@ class ExplorePreset:
     name: str
     max_steps: int = 50_000
     timeout_sec: int = 120
+    stdin_size: int = 256
+    prefer_printable: bool = True
+    notes: str = ""
+
+
+DEFAULT = ExplorePreset(name="default")
+
