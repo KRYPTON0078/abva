@@ -77,3 +77,9 @@ PRESETS: dict[str, ExplorePreset] = {
         "c19", max_steps=50_000, stdin_size=160, notes="recursion"
     ),
     "c20_overlap_buffers": ExplorePreset(
+        "c20", max_steps=60_000, stdin_size=160, notes="overlap buffers"
+    ),
+}
+
+
+def preset_for_binary(binary_path: str | Path) -> ExplorePreset:
