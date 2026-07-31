@@ -51,3 +51,9 @@ def _symbol_summary(path: Path) -> dict[str, Any]:
                             "addr": int(sym["st_value"]),
                             "size": int(sym["st_size"]),
                         }
+                    )
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "functions": [],
+            "node_count": 0,
+            "edge_count": 0,
