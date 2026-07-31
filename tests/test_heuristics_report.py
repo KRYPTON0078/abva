@@ -46,3 +46,10 @@ def test_heuristic_c9_multi():
 def test_heuristic_c10_proto():
     findings = _heuristic_overflow_candidates(Path("challenges/C10_length_protocol/vuln"))
     assert findings[0].sink_type == SinkType.PROTOCOL
+
+
+def test_presets():
+    p = preset_for_binary("challenges/C9_multistage_menu/vuln")
+    assert p.name == "c9"
+    assert p.max_steps >= 50_000
+
