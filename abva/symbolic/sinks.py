@@ -38,3 +38,10 @@ def label_for(sink: SinkType) -> str:
 
 
 def severity_for(sink: SinkType, confidence: float) -> Severity:
+    """Map sink + confidence to an educational severity band."""
+    base = {
+        SinkType.IP_OVERWRITE: Severity.HIGH,
+        SinkType.WRITE_WHAT_WHERE: Severity.HIGH,
+        SinkType.FORMAT_STRING: Severity.MEDIUM,
+        SinkType.HEAP_OVERFLOW: Severity.HIGH,
+        SinkType.INTEGER_WRAP: Severity.MEDIUM,
