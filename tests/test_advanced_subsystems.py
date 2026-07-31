@@ -31,3 +31,10 @@ def test_plugins_hooks():
         seen.append(kwargs.get("challenge"))
 
     plugins.register("after_triage", hook)
+    plugins.run_hook("after_triage", challenge="C1")
+    assert seen == ["C1"]
+    assert plugins.list_hooks()["after_triage"] == 1
+    plugins.clear_hooks()
+
+
+def test_corpus_mutators(tmp_path: Path):
