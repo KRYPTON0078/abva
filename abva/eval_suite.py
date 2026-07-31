@@ -32,3 +32,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
         try:
             analysis = analyze_challenge(challenge_dir, output_root=output_root)
         except FileNotFoundError as exc:
+            results.append(
+                {
+                    "challenge": challenge_dir.name,
+                    "error": str(exc),
+                    "detected": False,
+                    "repro": False,
+                    "sink_overlap": [],
