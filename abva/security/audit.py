@@ -20,3 +20,10 @@ class AuditLog:
 
     def emit(self, event: str, **fields: Any) -> None:
         record = {
+            "ts": time.time(),
+            "run_id": self.run_id,
+            "event": event,
+            **fields,
+        }
+        line = json.dumps(record, default=str, separators=(",", ":"))
+        with _lock:
