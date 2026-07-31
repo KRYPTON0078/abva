@@ -127,3 +127,10 @@ def explore_for_crashes(
         stdin=stdin,
         add_options={
             angr.options.ZERO_FILL_UNCONSTRAINED_MEMORY,
+            angr.options.ZERO_FILL_UNCONSTRAINED_REGISTERS,
+        },
+    )
+
+    for i in range(stdin_size):
+        byte = stdin.get_byte(i)
+        if preset.prefer_printable:
