@@ -41,3 +41,10 @@ def write_manifest(challenges_root: str | Path, out: str | Path) -> Path:
     return out_path
 
 
+def verify_manifest(
+    challenges_root: str | Path, manifest_path: str | Path
+) -> dict[str, Any]:
+    root = Path(challenges_root)
+    expected = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+    mismatches: list[str] = []
+    missing: list[str] = []
