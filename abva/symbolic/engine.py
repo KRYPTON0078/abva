@@ -413,3 +413,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 0.42,
             )
         )
+    else:
+        payloads.append(
+            (
+                SinkType.CRASH,
+                b"A" * 128 + b"\n",
+                "Generic oversized input heuristic (educational).",
+                0.35,
