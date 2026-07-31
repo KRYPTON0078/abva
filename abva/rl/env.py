@@ -141,3 +141,10 @@ class BinaryIOEnv(gym.Env):
 
     def step(self, action: int) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
         self._step_count += 1
+        token = self.vocab[int(action) % len(self.vocab)].encode()
+        reward = -0.05
+        terminated = False
+        truncated = False
+        info: dict[str, Any] = {"token": token.decode(errors="replace")}
+        chunk = b""
+
