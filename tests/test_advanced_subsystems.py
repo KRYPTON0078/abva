@@ -51,3 +51,10 @@ def test_baselines_and_taint():
     findings = [
         VulnFinding(
             sink_type=SinkType.IP_OVERWRITE,
+            description="d",
+            crash_input_hex="41" * 80,
+            confidence=0.5,
+        )
+    ]
+    scores = compare_baselines("C2_menu_overflow", triage, findings)
+    assert "length_heuristic" in scores
