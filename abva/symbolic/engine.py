@@ -250,3 +250,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 b"%x.%x.%x.%n\n",
                 "Format-string style input candidate (educational).",
                 0.4,
+            )
+        )
+    elif "guarded_path" in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
