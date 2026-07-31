@@ -32,3 +32,10 @@ BASE_VOCAB = [
     "M" * 64 + "\n",
     "H" * 64 + "\n",
     "%x\n",
+    "quit\n",
+    "\n",
+]
+
+
+def build_vocab(binary_path: str | Path) -> list[str]:
+    vocab = list(BASE_VOCAB)
