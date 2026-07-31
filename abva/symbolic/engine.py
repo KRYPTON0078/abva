@@ -318,3 +318,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
                 SinkType.PROTOCOL,
                 outer_hdr + outer_body,
                 "Nested length-prefix protocol heuristic (educational).",
+                0.43,
+            )
+        )
+    elif "use_after_free" in name:
+        payloads.append(
+            (
