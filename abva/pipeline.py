@@ -127,3 +127,9 @@ def analyze_challenge(
         if f.crash_input_hex and len(f.crash_input_hex) // 2 > DEFAULT_LIMITS.max_crash_input_bytes:
             f.crash_input_hex = f.crash_input_hex[: DEFAULT_LIMITS.max_crash_input_bytes * 2]
             f.extra["truncated_payload"] = True
+
+    result = AnalysisResult(challenge=name, triage=triage, findings=findings)
+    metrics.findings = len(findings)
+
+    if cfg.enable_cfg:
+        result.cfg_summary = summarize_cfg(binary)
