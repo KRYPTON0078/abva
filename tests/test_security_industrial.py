@@ -52,3 +52,10 @@ def test_schema_finding():
             "crash_input_hex": "410a",
         }
     )
+    with pytest.raises(SchemaError):
+        validate_finding_dict({"sink_type": "crash"})
+
+
+def test_manifest_roundtrip(tmp_path: Path):
+    chal = tmp_path / "challenges" / "C1"
+    chal.mkdir(parents=True)
