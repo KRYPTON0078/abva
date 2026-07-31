@@ -135,3 +135,10 @@ def _html_summary(summary: dict) -> str:
             f"<td>{', '.join(r.get('got_sinks', []))}</td>"
             "</tr>"
         )
+    body = "\n".join(rows)
+    return f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>ABVA eval</title></head>
+<body>
+<h1>ABVA evaluation</h1>
+<p>detect_rate={summary.get('detect_rate')} repro_rate={summary.get('repro_rate')}
+sink_hit_rate={summary.get('sink_hit_rate')} pass={summary.get('pass_threshold')}</p>
