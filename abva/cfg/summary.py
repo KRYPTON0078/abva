@@ -11,3 +11,10 @@ from elftools.elf.sections import SymbolTableSection
 
 logger = logging.getLogger(__name__)
 
+
+def summarize_cfg(binary_path: str | Path) -> dict[str, Any]:
+    """Build a lightweight CFG/call summary; prefer angr CFGFast, fallback to symbols."""
+    path = Path(binary_path).resolve()
+    summary: dict[str, Any] = {
+        "binary": str(path),
+        "engine": "symbols",
