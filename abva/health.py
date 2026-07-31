@@ -61,3 +61,10 @@ def doctor(*, include_deploy: bool = True) -> dict[str, Any]:
         if not c["name"].startswith(skip_prefixes) and c["name"] not in optional_names
     )
 
+    result: dict[str, Any] = {
+        "abva_version": __version__,
+        "ok": ok and deploy_ok,
+        "checks": checks,
+        "challenge_count": len(challenges),
+        "platform": {
+            "system": info.system,
