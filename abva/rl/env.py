@@ -155,3 +155,10 @@ class BinaryIOEnv(gym.Env):
         try:
             self._proc.stdin.write(token)
             self._proc.stdin.flush()
+            self._proc.wait(timeout=0.05)
+        except subprocess.TimeoutExpired:
+            pass
+        except BrokenPipeError:
+            terminated = True
+
+        if self._proc.stdout and self._proc.poll() is not None:
