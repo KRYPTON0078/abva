@@ -275,3 +275,10 @@ def manifest_cmd(
 
 
 @app.command("verify-manifest")
+def verify_manifest_cmd(
+    challenges: Path = typer.Option(Path("challenges"), "--challenges"),
+    manifest: Path = typer.Option(Path("challenges/MANIFEST.sha256.json"), "--manifest", "-m"),
+) -> None:
+    """Verify challenge tree against integrity manifest."""
+    from abva.security.integrity import verify_manifest
+
