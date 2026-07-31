@@ -45,3 +45,10 @@ def version_cmd() -> None:
 @app.command("triage")
 def triage_cmd(
     challenge: Path = typer.Argument(..., help="Challenge directory or ELF path"),
+) -> None:
+    """ELF triage only (protections, sections, dangerous imports)."""
+    from abva.pipeline import resolve_challenge
+    from abva.triage import triage_elf
+
+    _, binary = resolve_challenge(challenge)
+    result = triage_elf(binary)
