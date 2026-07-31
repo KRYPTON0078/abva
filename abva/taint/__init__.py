@@ -12,3 +12,10 @@ from abva.symbolic.sinks import label_for
 def annotate_taint(
     triage: TriageResult,
     findings: list[VulnFinding],
+    challenge: str = "",
+) -> list[dict[str, Any]]:
+    """Produce educational taint notes (not a full DIFT engine)."""
+    notes: list[dict[str, Any]] = []
+    sources = ["stdin"]
+    if any(x in (challenge or "").lower() for x in ("protocol", "length")):
+        sources.append("length_prefix")
