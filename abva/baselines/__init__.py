@@ -19,3 +19,10 @@ def length_heuristic_score(findings: list[VulnFinding]) -> float:
 
 
 def dangerous_import_score(triage: TriageResult) -> float:
+    if not triage.dangerous_imports:
+        return 0.0
+    return round(min(1.0, 0.2 * len(triage.dangerous_imports)), 3)
+
+
+def menu_depth_score(challenge: str, findings: list[VulnFinding]) -> float:
+    name = challenge.lower()
