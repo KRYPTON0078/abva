@@ -79,3 +79,10 @@ def analyze_cmd(
         rl_timesteps=rl_timesteps,
         skip_repro=skip_repro,
         triage_only=triage_only,
+        build_corpus=build_corpus,
+    )
+    table = Table(title=f"ABVA analysis: {result.challenge}")
+    table.add_column("Field")
+    table.add_column("Value")
+    table.add_row("Findings", str(len(result.findings)))
+    table.add_row(
