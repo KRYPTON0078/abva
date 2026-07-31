@@ -20,3 +20,10 @@ int main(void) {
         if (line[0] == '1' && state == 0) {
             state = 1;
             puts("STATE1");
+        } else if (line[0] == '2' && state == 1) {
+            state = 2;
+            puts("STATE2");
+        } else if (line[0] == '3' && state == 2) {
+            state = 3;
+            puts("STATE3");
+        } else if (line[0] == '4' && state == 3) {
