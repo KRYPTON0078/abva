@@ -39,3 +39,10 @@ def _signal_name(sig: int | None) -> str | None:
 
 def reproduce_crash(
     binary: str | Path,
+    crash_input: bytes,
+    timeout_sec: float = 5.0,
+    cwd: str | Path | None = None,
+    retries: int = 2,
+) -> ReproResult:
+    """Run binary with crash_input on stdin; report crash/exit. Educational only."""
+    binary = Path(binary).resolve()
