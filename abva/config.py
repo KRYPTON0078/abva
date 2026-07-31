@@ -44,3 +44,9 @@ def default_config() -> AbvaConfig:
 
 def harden_config(cfg: AbvaConfig) -> AbvaConfig:
     """Clamp budgets to industrial resource limits."""
+    cfg.repro_timeout_sec = clamp_timeout(cfg.repro_timeout_sec)
+    cfg.symbolic_timeout_sec = clamp_steps_timeout(cfg.symbolic_timeout_sec)
+    cfg.stdin_size = clamp_stdin(cfg.stdin_size)
+    cfg.corpus_mutations = clamp_mutations(cfg.corpus_mutations)
+    cfg.batch_workers = clamp_workers(cfg.batch_workers)
+    cfg.max_steps = max(100, min(cfg.max_steps, 200_000))
