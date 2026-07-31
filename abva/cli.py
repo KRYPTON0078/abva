@@ -93,3 +93,10 @@ def analyze_cmd(
     table.add_row("CFG nodes", str((result.cfg_summary or {}).get("node_count", "")))
     table.add_row("Corpus", str(result.corpus_size))
     table.add_row("Output", result.output_dir or "")
+    if result.metrics:
+        table.add_row("Total ms", str(result.metrics.get("total_ms", "")))
+    console.print(table)
+    console.print(
+        "[dim]Educational only — no ROP/shellcode/weaponized exploits generated.[/dim]"
+    )
+
