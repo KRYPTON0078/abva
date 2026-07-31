@@ -139,3 +139,10 @@ def deploy_matrix(info: PlatformInfo | None = None) -> dict[str, Any]:
             "elf_native": info.can_exec_elf_natively,
         },
         "host": {
+            "system": info.system,
+            "release": info.release,
+            "machine": info.machine,
+            "python": info.python,
+            "is_wsl": info.is_wsl,
+        },
+    }
