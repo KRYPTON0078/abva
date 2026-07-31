@@ -11,3 +11,10 @@ void stage1(void) {
     puts("STAGE1 ok");
     stage = 1;
 }
+
+void stage2(void) {
+    if (stage < 1) {
+        puts("need stage1");
+        return;
+    }
+    puts("STAGE2 ok");
