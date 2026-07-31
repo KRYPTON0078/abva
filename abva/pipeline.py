@@ -100,3 +100,9 @@ def analyze_challenge(
         )
         out_dir = out_root / name
         plugins.run_hook("before_report", result=result)
+        write_reports(result, out_dir, expected_sinks=load_expected_sinks(binary.parent))
+        result.output_dir = str(out_dir.resolve())
+        audit.emit("analyze_done", challenge=name, triage_only=True)
+        return result
+
+    t0 = time.monotonic()
