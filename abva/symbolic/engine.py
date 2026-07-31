@@ -406,3 +406,10 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
         body = b"P" * 120
         header = (len(body) + 50).to_bytes(4, "little")
         payloads.append(
+            (
+                SinkType.PROTOCOL,
+                header + body,
+                "Length-prefixed protocol overflow heuristic (educational).",
+                0.42,
+            )
+        )
