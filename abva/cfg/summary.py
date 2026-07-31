@@ -84,3 +84,9 @@ def _angr_cfg(path: Path) -> dict[str, Any] | None:
         cfg = proj.analyses.CFGFast(normalize=True)
         nodes = len(cfg.graph.nodes())
         edges = len(cfg.graph.edges())
+        funcs = []
+        for addr, func in list(cfg.kb.functions.items())[:48]:
+            funcs.append({"name": func.name, "addr": int(addr), "size": int(func.size)})
+        return {
+            "engine": "angr_cfgfast",
+            "node_count": nodes,
