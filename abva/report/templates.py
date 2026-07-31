@@ -64,3 +64,10 @@ def expected_compare(result: AnalysisResult, expected_sinks: list[str] | None) -
 
 def cfg_section(result: AnalysisResult) -> str:
     cfg = result.cfg_summary or {}
+    if not cfg:
+        return ""
+    funcs = cfg.get("functions") or []
+    sample = ", ".join(f.get("name", "?") for f in funcs[:12]) or "(none)"
+    return f"""## CFG summary
+
+- **Engine:** {cfg.get('engine', 'n/a')}
