@@ -24,3 +24,10 @@ int main(void) {
     puts("VULN first free done — freeing again");
     if (!fgets(line, sizeof(line), stdin)) {
         free(p); /* intentional double free */
+        return 0;
+    }
+    if (line[0] == '1' && freed) {
+        free(p); /* intentional double free */
+    }
+    return 0;
+}
