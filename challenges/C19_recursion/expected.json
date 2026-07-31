@@ -1,0 +1,7 @@
+{
+  "name": "C19_recursion",
+  "sink_types": ["crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Recursive frames + gets at base; educational crash path."
+}
