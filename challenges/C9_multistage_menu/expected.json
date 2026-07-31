@@ -1,0 +1,7 @@
+{
+  "name": "C9_multistage_menu",
+  "sink_types": ["ip_overwrite", "crash"],
+  "accept_any_finding": false,
+  "repro_optional": true,
+  "notes": "Three-stage menu then overflow; RL-friendly."
+}
