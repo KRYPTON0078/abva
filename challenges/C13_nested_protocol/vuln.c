@@ -18,3 +18,10 @@ int main(void) {
     puts("VULN nested protocol");
     n = read(0, &outer, sizeof(outer));
     if (n != (ssize_t)sizeof(outer) || outer < 2 || outer > 4096) return 1;
+    tmp = malloc(outer);
+    if (!tmp) return 1;
+    n = read(0, tmp, outer);
+    if (n <= 2) {
+        free(tmp);
+        return 1;
+    }
