@@ -115,3 +115,10 @@ def write_reports(
         crash_txt.write_text(
             crash_bytes.decode("latin-1", errors="replace"), encoding="utf-8"
         )
+
+    finding_path = out / "finding.json"
+    finding_path.write_text(
+        json.dumps(result.model_dump(mode="json"), indent=2),
+        encoding="utf-8",
+    )
+
