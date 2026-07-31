@@ -87,3 +87,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
         "detect_rate": detected / total,
         "repro_rate": repro_ok / total,
         "sink_hit_rate": (sink_hits / sink_expected) if sink_expected else 0.0,
+        "pass_threshold": detected >= max(1, int(0.8 * len(dirs))),
+        "results": results,
+    }
+
+    (eval_dir / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    (eval_dir / "summary.html").write_text(_html_summary(summary), encoding="utf-8")
+    (eval_dir / "scorecard.md").write_text(_md_scorecard(summary), encoding="utf-8")
