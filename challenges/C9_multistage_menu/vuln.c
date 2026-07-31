@@ -18,3 +18,9 @@ void stage2(void) {
         return;
     }
     puts("STAGE2 ok");
+    stage = 2;
+}
+
+void vulnerable(void) {
+    char buf[40];
+    if (stage < 2) {
