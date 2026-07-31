@@ -57,3 +57,10 @@ PRESETS: dict[str, ExplorePreset] = {
     ),
     "c13_nested_protocol": ExplorePreset(
         "c13", max_steps=60_000, stdin_size=400, prefer_printable=False, notes="nested framing"
+    ),
+    "c14_canary_contrast": ExplorePreset(
+        "c14", max_steps=40_000, stdin_size=128, notes="canary contrast"
+    ),
+    "c15_deep_fsm": ExplorePreset(
+        "c15", max_steps=100_000, stdin_size=240, notes="5-state FSM"
+    ),
