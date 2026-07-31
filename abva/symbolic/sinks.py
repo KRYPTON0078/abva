@@ -45,3 +45,10 @@ def severity_for(sink: SinkType, confidence: float) -> Severity:
         SinkType.FORMAT_STRING: Severity.MEDIUM,
         SinkType.HEAP_OVERFLOW: Severity.HIGH,
         SinkType.INTEGER_WRAP: Severity.MEDIUM,
+        SinkType.OFF_BY_ONE: Severity.MEDIUM,
+        SinkType.PROTOCOL: Severity.MEDIUM,
+        SinkType.USE_AFTER_FREE: Severity.HIGH,
+        SinkType.DOUBLE_FREE: Severity.HIGH,
+        SinkType.CRASH: Severity.LOW,
+        SinkType.UNKNOWN: Severity.INFO,
+    }.get(sink, Severity.INFO)
