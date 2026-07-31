@@ -51,3 +51,10 @@ class TriageResult(BaseModel):
     entry: int | None = None
     protections: Protections = Field(default_factory=Protections)
     has_symbols: bool = False
+    dangerous_imports: list[str] = Field(default_factory=list)
+    sections: list[SectionInfo] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
+
+
+class VulnFinding(BaseModel):
+    sink_type: SinkType
