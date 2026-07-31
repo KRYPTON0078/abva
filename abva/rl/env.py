@@ -182,3 +182,10 @@ class BinaryIOEnv(gym.Env):
             info["marker"] = True
 
         rc = self._proc.poll()
+        if rc is not None:
+            terminated = True
+            self._last_rc = min(abs(rc), 128) / 128.0
+            if rc < 0 or rc > 128:
+                reward += self.crash_reward
+                info["crashed"] = True
+            elif rc != 0:
