@@ -44,3 +44,10 @@ def _iter_symbol_names(elf: ELFFile) -> list[str]:
                 names.append(sym.name)
     return names
 
+
+def _has_canary(names: list[str]) -> bool:
+    return any(n in ("__stack_chk_fail", "__stack_chk_guard") for n in names)
+
+
+def _has_nx(elf: ELFFile) -> bool:
+    for seg in elf.iter_segments():
