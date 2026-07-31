@@ -127,3 +127,10 @@ class BinaryIOEnv(gym.Env):
         self._last_rc = 0.0
 
         try:
+            self._proc = subprocess.Popen(
+                [str(self.binary_path)],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                cwd=str(self.binary_path.parent),
+            )
