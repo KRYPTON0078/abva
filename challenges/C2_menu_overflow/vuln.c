@@ -23,3 +23,9 @@ void vulnerable(void) {
 
 void show_menu(void) {
     puts("=== Menu ===");
+    puts("1) Safe echo");
+    puts("2) Advanced (vuln)");
+    puts("3) Quit");
+    printf("Choice: ");
+}
+
