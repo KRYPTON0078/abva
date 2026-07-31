@@ -176,3 +176,10 @@ def main() -> int:
 if __name__ == "__main__":
     sys.exit(main())
 ''',
+        encoding="utf-8",
+    )
+    try:
+        os.chmod(script, 0o755)
+    except OSError:
+        pass
+    return script
