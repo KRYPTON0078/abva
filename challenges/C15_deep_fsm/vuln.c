@@ -34,3 +34,10 @@ int main(void) {
             puts("STATE5 VULN");
             puts("overflow:");
             gets(buf);
+            printf("data=%s\n", buf);
+        } else {
+            puts("invalid transition");
+        }
+    }
+    return 0;
+}
