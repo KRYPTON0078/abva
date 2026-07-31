@@ -113,3 +113,10 @@ def analyze_challenge(
         stdin_size=cfg.stdin_size,
     )
     findings = engine.explore()
+    metrics.mark("symbolic", t0)
+    plugins.run_hook("after_symbolic", findings=findings, challenge=name)
+
+    steps = rl_timesteps if rl_timesteps is not None else cfg.rl_timesteps
+    if use_rl:
+        t0 = time.monotonic()
+        findings.extend(_rl_assist(binary, name, steps))
