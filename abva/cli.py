@@ -167,3 +167,10 @@ def eval_cmd(
     output: Path = typer.Option(Path("out"), "--output", "-o"),
 ) -> None:
     """Score the curated suite against expected.json manifests."""
+    from abva.eval_suite import run_eval
+    from rich.table import Table as RTable
+
+    summary = run_eval(challenges_root, output)
+    table = RTable(title="ABVA eval")
+    table.add_column("Challenge")
+    table.add_column("Detected")
