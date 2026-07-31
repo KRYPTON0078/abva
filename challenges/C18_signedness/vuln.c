@@ -20,3 +20,11 @@ void vulnerable(void) {
     } else {
         fgets(buf, (n > 31 ? 31 : n) + 1, stdin);
     }
+    printf("n=%d\n", n);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
