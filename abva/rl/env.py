@@ -52,3 +52,10 @@ ACTION_VOCAB = BASE_VOCAB
 
 class BinaryIOEnv(gym.Env):
     """Send vocabulary tokens to a binary; observe stdout hash features."""
+
+    metadata = {"render_modes": []}
+
+    def __init__(
+        self,
+        binary_path: str | Path,
+        max_steps: int = 16,
