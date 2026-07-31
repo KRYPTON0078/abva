@@ -97,3 +97,10 @@ def triage_elf(path: str | Path) -> TriageResult:
         canary = _has_canary(names)
         relro = _detect_relro(elf)
         has_symbols = elf.get_section_by_name(".symtab") is not None
+        sections = _section_infos(elf)
+        dangerous = _dangerous_imports(names)
+
+        if pie:
+            notes.append("PIE enabled — addresses are relative at load time")
+        if canary:
+            notes.append("Stack canary detected (__stack_chk_fail)")
