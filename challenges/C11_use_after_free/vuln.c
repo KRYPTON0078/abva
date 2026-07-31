@@ -11,3 +11,10 @@ int main(void) {
     setvbuf(stdout, NULL, _IONBF, 0);
     while (1) {
         puts("1) ALLOC");
+        puts("2) FREE");
+        puts("3) USE (UAF)");
+        puts("4) quit");
+        printf("Choice: ");
+        if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '1') {
+            p = malloc(32);
