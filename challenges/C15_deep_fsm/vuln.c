@@ -12,3 +12,11 @@ int main(void) {
     char buf[40];
     setvbuf(stdout, NULL, _IONBF, 0);
     while (1) {
+        printf("state=%d\n", state);
+        puts("1..5 advance / 9 quit");
+        printf("Choice: ");
+        if (!fgets(line, sizeof(line), stdin)) break;
+        if (line[0] == '9') break;
+        if (line[0] == '1' && state == 0) {
+            state = 1;
+            puts("STATE1");
