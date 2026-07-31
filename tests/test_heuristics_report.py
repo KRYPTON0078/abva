@@ -53,3 +53,10 @@ def test_presets():
     assert p.name == "c9"
     assert p.max_steps >= 50_000
 
+
+def test_write_reports(tmp_path: Path):
+    result = AnalysisResult(
+        challenge="C1_stack_overflow",
+        triage=TriageResult(path="x", arch="x64", bits=64),
+        findings=[
+            VulnFinding(
