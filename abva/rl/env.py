@@ -175,3 +175,10 @@ class BinaryIOEnv(gym.Env):
 
         reward += reward_for_transcript(
             self.binary_path, bytes(self._transcript) + chunk
+        ) * 0.1
+
+        if self.marker in chunk or self.marker in self._transcript:
+            reward += 1.0
+            info["marker"] = True
+
+        rc = self._proc.poll()
