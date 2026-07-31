@@ -194,3 +194,10 @@ def batch_analyze(
     challenges_root: str | Path,
     output_root: str | Path | None = None,
     use_rl: bool = False,
+    skip_repro: bool = False,
+    triage_only: bool = False,
+    cfg: AbvaConfig | None = None,
+) -> list[AnalysisResult]:
+    cfg = cfg or load_config()
+    root = Path(challenges_root)
+    if cfg.enforce_sandbox:
