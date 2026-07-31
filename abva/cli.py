@@ -160,3 +160,10 @@ def report_cmd(
 
 
 @app.command("eval")
+def eval_cmd(
+    challenges_root: Path = typer.Option(
+        Path("challenges"), "--challenges", help="Challenges root"
+    ),
+    output: Path = typer.Option(Path("out"), "--output", "-o"),
+) -> None:
+    """Score the curated suite against expected.json manifests."""
