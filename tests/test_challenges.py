@@ -25,3 +25,10 @@ NAMES = [
     "C13_nested_protocol",
     "C14_canary_contrast",
     "C15_deep_fsm",
+    "C16_uninit_stack",
+    "C17_type_confusion",
+    "C18_signedness",
+    "C19_recursion",
+    "C20_overlap_buffers",
+]
+
