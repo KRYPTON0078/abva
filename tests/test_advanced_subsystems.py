@@ -64,3 +64,10 @@ def test_baselines_and_taint():
 
 
 def test_cfg_symbol_summary_on_missing(tmp_path: Path):
+    fake = tmp_path / "missing"
+    fake.write_bytes(b"not-an-elf")
+    summary = _symbol_summary(fake)
+    assert "notes" in summary
+
+
+def test_heuristics_c11_c15():
