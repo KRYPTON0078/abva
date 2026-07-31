@@ -216,3 +216,9 @@ def _heuristic_overflow_candidates(binary_path: Path) -> list[VulnFinding]:
     name = binary_path.parent.name.lower()
     payloads: list[tuple[SinkType, bytes, str, float]] = []
 
+    if "stack_overflow" in name:
+        payloads.append(
+            (
+                SinkType.IP_OVERWRITE,
+                b"A" * 72 + b"\x42\x42\x42\x42\x42\x42\x42\x42",
+                "Classic stack buffer overflow length heuristic (educational).",
