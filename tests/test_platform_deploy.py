@@ -11,3 +11,10 @@ def test_detect_platform_fields():
     assert info.system
     assert info.python
     assert info.recommended_runtime in {
+        "docker",
+        "podman",
+        "native",
+        "wsl2",
+        "unavailable",
+    }
+    assert isinstance(info.invoke_hint, str) and len(info.invoke_hint) > 5
