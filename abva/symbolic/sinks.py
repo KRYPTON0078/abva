@@ -18,3 +18,10 @@ DANGEROUS_FUNCS = (
     "free",
 )
 
+SINK_LABELS: dict[SinkType, str] = {
+    SinkType.IP_OVERWRITE: "Instruction-pointer overwrite candidate",
+    SinkType.WRITE_WHAT_WHERE: "Write-what-where style candidate",
+    SinkType.FORMAT_STRING: "Format-string influenced sink",
+    SinkType.HEAP_OVERFLOW: "Heap-adjacent overflow candidate",
+    SinkType.INTEGER_WRAP: "Integer wrap / length confusion",
+    SinkType.OFF_BY_ONE: "Off-by-one / partial overwrite",
