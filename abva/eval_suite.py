@@ -25,3 +25,10 @@ def run_eval(challenges_root: Path, output_root: Path) -> dict:
         for p in challenges_root.iterdir()
         if p.is_dir() and (p / "expected.json").exists()
     )
+    for challenge_dir in dirs:
+        expected = json.loads((challenge_dir / "expected.json").read_text(encoding="utf-8"))
+        want_sinks = set(expected.get("sink_types", []))
+        sink_expected += len(want_sinks)
+        try:
+            analysis = analyze_challenge(challenge_dir, output_root=output_root)
+        except FileNotFoundError as exc:
