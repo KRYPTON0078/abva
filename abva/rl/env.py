@@ -73,3 +73,10 @@ class BinaryIOEnv(gym.Env):
         self.marker = marker
         self.log_episodes = log_episodes
         self.log_path = Path(log_path) if log_path else None
+        self.vocab = build_vocab(self.binary_path)
+
+        self.action_space = spaces.Discrete(len(self.vocab))
+        self.observation_space = spaces.Box(
+            low=0.0, high=1.0, shape=(5,), dtype=np.float32
+        )
+
