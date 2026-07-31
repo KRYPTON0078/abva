@@ -34,3 +34,10 @@ class AuditLog:
 _default: AuditLog | None = None
 
 
+def get_audit(path: str | Path | None = None) -> AuditLog:
+    global _default
+    if path is not None:
+        return AuditLog(path)
+    if _default is None:
+        _default = AuditLog()
+    return _default
