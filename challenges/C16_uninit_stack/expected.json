@@ -1,0 +1,7 @@
+{
+  "name": "C16_uninit_stack",
+  "sink_types": ["crash", "ip_overwrite"],
+  "accept_any_finding": true,
+  "repro_optional": true,
+  "notes": "Uninitialized stack read + gets overflow toy."
+}
