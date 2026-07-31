@@ -20,3 +20,10 @@ void vulnerable(void) {
     puts("enter data:");
     gets(buf); /* still unbounded — educational */
     printf("n=%u data=%s\n", n, buf);
+}
+
+int main(void) {
+    setvbuf(stdout, NULL, _IONBF, 0);
+    vulnerable();
+    return 0;
+}
